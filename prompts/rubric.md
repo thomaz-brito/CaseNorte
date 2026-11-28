@@ -9,5 +9,8 @@ An idea is better when, in this order:
    (a law with a date, a patent expiry, a cost curve, a demographic crossing). "AI gets better" or "sensors get cheap" do not count.
 3. **Someone pays, with a reason to.** A concrete buyer whose pain is costly enough today-in-2035 to pay for the fix.
 4. **Big enough to matter** to a venture investor.
-5. **Can be shown working**: a small prototype can make the core mechanism tangible.
+5. **Can be shown working**: the core mechanism can be made tangible (a demo, a simulation, a mock product).
+
+No constraint on capital, team or regulation access: a capital-heavy, deep-expertise or even conservative company is fine
+if the problem and the 2035 logic are strong. Do not penalise an idea for needing a hard-to-build MVP.
 Polish of the writing does not count. Length does not count.

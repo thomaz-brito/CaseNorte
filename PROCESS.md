@@ -18,3 +18,9 @@
   is a signal to show a human, not an answer. Top of the ensemble: stacked Pix Automático salary pulls outside the consignado cap;
   GLP-1 side effects (life underwriting on drug-dependent BMI, hidden pre-op aspiration risk, catering portions); betting churn
   poisoning automated income checks. GLP-1 "inversion" produced 3 of the top 8 → a vein worth mining.
+- 2026-11-28 — Human loop, round 1: of the top 10, 6 "maybe" and 4 "no" (`data/feedback/round1.jsonl`). The recurring human question
+  was "how big is it, how bad, and who already solves it?", which the pipeline did not answer → added a due-diligence stage
+  (`prompts/deepdive.md`), run on the four "maybe" ideas that lacked evidence. Human ranking of 10 anchor ideas recorded
+  (`data/anchors.jsonl`); calibration run started (each judge role ranks the anchors pairwise; Kendall tau vs the human).
+  Rubric updated: no constraint on capital/team; a conservative company is fine.
+  The human declined to supply personal "seeds": everyday problems are either already crowded or blocked by infrastructure.
