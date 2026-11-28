@@ -9,3 +9,7 @@
   Emergent themes nobody asked for: the dead and inheritance in a digital, aging Brazil (Pix keys of the deceased, orphan agents,
   cemeteries, pets of the elderly); tax credits trapped by the tax reform; crypto signatures that stop being valid evidence.
   Screening judge flagged 33 as fatally flawed. Shortlist of 24 (screen + novelty, max 3 per cluster) → 4-role pairwise tournament (94 ordered comparisons per role).
+- 2026-11-28 — **What didn't work:** the first 4 judges took a shortcut. Instead of comparing pairs, they scored each idea once and
+  templated 94 verdicts (17 seconds, 1-21% distinct reasons, 100% identical winners in both orders). Added a shortcut detector to
+  the tournament diagnostics and re-ran: judges forbidden to write code, each judge sees each pair only once (swapped orders go to a
+  different judge instance, so position bias is measured across instances), reasons must cite both ideas. Old runs kept in `runs/discarded/`.

@@ -63,6 +63,15 @@ def diagnostics(judgments):
     print(f"position consistency: {consistent}/{len(both)} pairs gave the same winner in both orders")
     print(f"first-position win rate: {first_wins / max(len(judgments), 1):.0%} (50% = no position bias)")
     judges = sorted({j["judge"] for j in judgments})
+    for jd in judges:  # shortcut detector: a judge that scored ideas once and templated the pairs
+        js = [j for j in judgments if j["judge"] == jd]
+        uniq = len({j.get("reason", "") for j in js}) / max(len(js), 1)
+        pairs = defaultdict(list)
+        for j in js:
+            pairs[j["pair_id"]].append(j["winner"])
+        cons = sum(len(set(v)) == 1 for v in pairs.values() if len(v) == 2) / max(len(pairs), 1)
+        flag = "  <-- SUSPICIOUS: templated or not really pairwise" if uniq < 0.5 or cons == 1.0 else ""
+        print(f"{jd}: distinct reasons {uniq:.0%}, order-consistency {cons:.0%}{flag}")
     if len(judges) > 1:
         verdict = defaultdict(dict)
         for j in judgments:
