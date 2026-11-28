@@ -24,3 +24,12 @@
   (`data/anchors.jsonl`); calibration run started (each judge role ranks the anchors pairwise; Kendall tau vs the human).
   Rubric updated: no constraint on capital/team; a conservative company is fine.
   The human declined to supply personal "seeds": everyday problems are either already crowded or blocked by infrastructure.
+- 2026-11-28 — **Calibration failed, usefully.** Kendall tau between each judge role's ranking of the 10 anchors and the human's:
+  customer -0.20, vc +0.07, engineer +0.16, originality +0.42 (n=10, none significant), ensemble +0.11. The role judges do not
+  predict this human's taste; only the originality judge leans his way. Consequence: the round-1 ranking cannot be trusted as a
+  proxy for the decision maker → next: a judge conditioned on the human's own feedback, validated on held-out feedback.
+- 2026-11-28 — Due diligence on 4 "maybe" ideas: betting churn in income checks → premise wrong (CadÚnico checks don't read Pix;
+  the e-Financeira Pix rule was revoked in 2025; bets blocked for Bolsa Família/BPC) → kill. Orphan inverters → no orphan wave
+  in evidence, big vendors alive → reshape/narrow. Stacked Pix Automático salary pulls → mechanism not yet in use (salary-account
+  Pix Automático only from 2027-07, optional) but the gap is real: 74% of private-payroll borrowers hold 2+ loans, household debt
+  service at a record 29% of income → reshape into a cross-institution view of payroll commitment.

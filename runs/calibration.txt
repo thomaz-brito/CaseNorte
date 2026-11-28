@@ -1,0 +1,6 @@
+customer     tau=-0.20 (p=0.48)  Split > Água de Casa > Músculo > Ninho > Prova > Escada > Fiador > Cidade Calor > Tutor de Bairro > Inventário
+engineer     tau=+0.16 (p=0.60)  Prova > Inventário > Água de Casa > Fiador > Tutor de Bairro > Cidade Calor > Split > Ninho > Escada > Músculo
+originality  tau=+0.42 (p=0.11)  Inventário > Músculo > Escada > Fiador > Split > Prova > Tutor de Bairro > Ninho > Cidade Calor > Água de Casa
+vc           tau=+0.07 (p=0.86)  Músculo > Fiador > Prova > Split > Escada > Ninho > Inventário > Água de Casa > Cidade Calor > Tutor de Bairro
+ALL          tau=+0.11 (p=0.73)  Prova > Músculo > Fiador > Split > Inventário > Escada > Água de Casa > Ninho > Cidade Calor > Tutor de Bairro
+human        Inventário > Fiador > Split > Escada > Tutor de Bairro > Ninho > Água de Casa > Prova > Músculo > Cidade Calor
