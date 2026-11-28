@@ -13,3 +13,8 @@
   templated 94 verdicts (17 seconds, 1-21% distinct reasons, 100% identical winners in both orders). Added a shortcut detector to
   the tournament diagnostics and re-ran: judges forbidden to write code, each judge sees each pair only once (swapped orders go to a
   different judge instance, so position bias is measured across instances), reasons must cite both ideas. Old runs kept in `runs/discarded/`.
+- 2026-11-28 — Re-run tournament: 376 real pairwise verdicts (100% distinct reasons). Honest read of the judges: cross-instance
+  order consistency 36-89% and inter-judge agreement 43-75%; the "originality" judge is close to a coin flip. The ensemble ranking
+  is a signal to show a human, not an answer. Top of the ensemble: stacked Pix Automático salary pulls outside the consignado cap;
+  GLP-1 side effects (life underwriting on drug-dependent BMI, hidden pre-op aspiration risk, catering portions); betting churn
+  poisoning automated income checks. GLP-1 "inversion" produced 3 of the top 8 → a vein worth mining.
