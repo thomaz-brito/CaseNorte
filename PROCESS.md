@@ -5,3 +5,7 @@
   position-bias checks, generation prompts (cascade / collision / inversion), Codex script to add a GPT-family baseline.
   First map: 45 ideas → 19 clusters; the "fresh-looking" ideas (Inventário, Fiador) landed in the biggest cluster (AI-era trust).
 - 2026-11-28 — World 2035: 5 research agents (demography/health, Brazil regulation, technology, work/behaviour, finance/climate) → 68 dated premises with sources (most checked via search snippets only; flagged in text). Round 1 plan: 34 jobs (12 cascade, 14 collision between distant premises, max 2 uses each, 8 inversion), run by 6 parallel workers.
+- 2026-11-28 — Round 1: 126 ideas from 6 workers. Median novelty vs the no-context baseline rose from 0.47 (baseline vs itself) to 0.57.
+  Emergent themes nobody asked for: the dead and inheritance in a digital, aging Brazil (Pix keys of the deceased, orphan agents,
+  cemeteries, pets of the elderly); tax credits trapped by the tax reform; crypto signatures that stop being valid evidence.
+  Screening judge flagged 33 as fatally flawed. Shortlist of 24 (screen + novelty, max 3 per cluster) → 4-role pairwise tournament (94 ordered comparisons per role).
