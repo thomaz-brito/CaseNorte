@@ -4,3 +4,4 @@
 - 2026-11-28 — Built the engine skeleton: embeddings-based novelty vs the baseline, pairwise tournament with Bradley-Terry and
   position-bias checks, generation prompts (cascade / collision / inversion), Codex script to add a GPT-family baseline.
   First map: 45 ideas → 19 clusters; the "fresh-looking" ideas (Inventário, Fiador) landed in the biggest cluster (AI-era trust).
+- 2026-11-28 — World 2035: 5 research agents (demography/health, Brazil regulation, technology, work/behaviour, finance/climate) → 68 dated premises with sources (most checked via search snippets only; flagged in text). Round 1 plan: 34 jobs (12 cascade, 14 collision between distant premises, max 2 uses each, 8 inversion), run by 6 parallel workers.
