@@ -66,3 +66,11 @@
   systematically: "when a regulation or a socio-economic shift is scheduled, someone is already building for it; who?" →
   added a competitive-landscape stage (`prompts/landscape.md`, 6 research agents), each also answering his specific doubt
   (`data/feedback/round2.jsonl`).
+- 2026-11-28 — Landscape results (`data/landscape/`): the human's prior ("scheduled changes already have builders") was right
+  for 4 of 6. Inference forwards: exchanges are already racing (CME/Silicon Data, ICE/Ornn, Nodal, Kalshi, Compute Exchange token
+  forwards) → reshape into the reference curve/index for capability tiers (the Platts/Argus role in jet fuel). Grid PQC: the
+  hardware argument holds (immutable boot ROM/fuse roots of trust, 20-40x larger signatures, ~3 ms GOOSE budgets) but daughterboards
+  need OEM cooperation → narrow to inventory, triage and bump-in-the-wire with OEM partners; nobody does it in Brazil. Anode retrofit:
+  anode-effect control is mature and owned by 2-3 smelters → kill. Mandate ledger: banks already list/cancel their own mandates;
+  cross-bank read scope not found → weak. Contract rebalancing: legal route exists, one-off 2027-33 wave → weak. IBS destination
+  audit: 80-90% of municipal IBS stays tied to 2019-26 history; destination drives ~10% in 2033 → weak before ~2040.

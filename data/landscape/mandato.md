@@ -1,0 +1,26 @@
+# Landscape: mandate envelope layer (Pix Automático)
+
+Date: 2026-11-28. Web search summaries plus a few fetches; "unverified" = not confirmed at a primary source.
+
+## 1. Who does it or something close
+- **Decade** (the reviewer's reference): São Paulo AI wealth adviser, out of stealth 2026-08-04 with an $85M seed (Greenoaks, Benchmark, Diffusion). Founders are ex-Nubank (Vitor Olivier, Felipe Meneses). A human adviser plus a proprietary AI hold the client's full picture via Open Finance and watch spending and portfolios. Waitlist, no launched product. The article says nothing on subscriptions or Pix Automático. It is a wealth advisor (CVM license, ~R$200/month), not a mandate tool. https://thenextweb.com/news/decade-85m-seed-ai-wealth-brazil-nubank ; https://monocular.substack.com/p/decade-raises-us85m-for-ai-wealth . The reviewer's "reminded me of Decade" is about the Open Finance + AI-watching-spending framing.
+- **Nubank**: Assistente de Pagamentos lists active recurring charges and lets the user pause, cancel or change Pix Automático authorizations (own account only). "Minhas Assinaturas" covers credit-card recurrences. https://www.nubank.com.br/nu/conta/assistente-de-pagamentos ; https://tecnoblog.net/noticias/nubank-lanca-ferramenta-para-visualizar-assinaturas-recorrentes/
+- **Itaú**: authorize and cancel under Pagamentos > Pagamentos Automáticos; no dedicated subscription analytics found. https://www.itau.com.br/pix/pix-automatico
+- **Rocket Money (ex-Truebill, US)**: finds recurring charges, cancels for the user, negotiates bills, has an AI assistant "Rowan". No spending envelope found. https://rocketmoney.com/feature/manage-subscriptions
+- **Mobills / Organizze**: found no announcement of Pix Automático mandate tracking (unverified, absence of evidence only).
+- **Pluggy, Belvo, Iniciador**: infrastructure (payment initiators, data aggregators) for businesses, not consumer envelopes. Belvo supports Pix Automático initiation. Iniciador launched an agentic-payments MCP on Pix (May 2026) with biometric approval per transaction. https://belvo.com/blog/intelligent-pix-how-automatic-transfers-work/ ; https://iniciador.com.br/en/conteudos/iniciador-anuncia-pagamentos-agenticos-full-stack-ai-toolkit
+
+## 2. Who is planning for it
+- BCB: Res. BCB 587 (2026-09-18) allows Pix Automático initiation from salary accounts from 2027-07-01 (initiation only, no other Pix inflows). https://legismap.com.br/leis-e-normas/resolucao-bcb-n-587-de-18-09-2026 ; https://cesconbarrieu.com.br/resolucao-bcb-no-587-2026-novas-obrigacoes-e-impactos-para-participantes-do-pix/
+- BCB guide: payer manages authorizations in their own bank's app and is notified before each charge. https://www.bcb.gov.br/content/estabilidadefinanceira/pix/automatico/guia_pix_automatico.pdf
+- Open Finance Brasil: Pix Automático uses long-lived recurring consents (POST /recurring-consents, "Pagamentos Automáticos" API v2+). These are payment-initiation consents; the payer's PSP sees upcoming charges 2-10 days ahead. I found no data-sharing endpoint that lists a user's mandates across institutions (unverified; the spec was truncated). https://openfinancebrasil.atlassian.net/wiki/spaces/OF/pages/628457473/Pix+Autom+tico . Another page says creating the authorization is "not applicable to Open Finance" in the Payments API v5 scope.
+- Agentic payments: Visa ran agent-made purchases in Brazil (2026-03); Bradesco is studying agents plus Pix (Febraban Tech, 2026-08); BCB regulation still pending, and I found no rule on agent spending limits. https://istoedinheiro.com.br/agentes-de-ia-ja-fazem-compras-no-brasil-e-aceleram-corrida-tecnologica-das-bandeiras ; https://timesbrasil.com.br/empresas-e-negocios/febraban-tech-pix-pode-ganhar-nova-camada-com-ia-agentica-diz-diretor-de-produtos-do-bradesco-marcos-cavagnoli/
+
+## 3. Reviewer's question
+Decade is not a competitor: it is a high-touch wealth adviser, and nothing in the sources shows it handles mandates. The "superficial" charge is fair for the visibility half: each bank already lists and cancels its own Pix Automático mandates, and Nubank-style assistants exist. What nobody shows is a cross-institution view or any ceiling on the total. Whether a third party can even read mandates held elsewhere is the open technical question (see Gap).
+
+## 4. Gap
+Not covered: (a) a cross-bank sum of mandate max values against income, (b) a binding envelope (queue-for-approval) rather than a passive list, (c) a policy interface for AI agents. Each bank has the data for its own mandates only, so the cross-bank part needs either an Open Finance read scope that I could not find, or the bank itself taking part. The envelope check is cheap for a bank to build on its own side, so the incumbent-feature risk is high for the single-bank version. Agent-side policies are real but are being absorbed by the networks and initiators (Visa, Iniciador). Mandate-risk scoring for lenders is a plausible different buyer, but no evidence of demand was found.
+
+## 5. Verdict
+Reshape. As a consumer mapper it is a feature banks will ship (Nubank is already close); the defensible slice is the cross-institution policy layer (envelope plus agent approval), sold as infrastructure or to lenders, and it hinges on confirming that mandate data is readable via Open Finance.
