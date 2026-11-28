@@ -1,0 +1,96 @@
+{"id":"r2-017","nonobvious":3,"trigger":3,"payer":4,"size":4,"demo":4,"fatal":""}
+{"id":"r2-027","nonobvious":2,"trigger":3,"payer":2,"size":3,"demo":5,"fatal":"Banks can add mandate views and cancellation links directly"}
+{"id":"r2-020","nonobvious":3,"trigger":3,"payer":2,"size":3,"demo":4,"fatal":"No clear mechanism lets a third party reorder authorized Pix debits"}
+{"id":"r2-025","nonobvious":2,"trigger":2,"payer":3,"size":4,"demo":4,"fatal":"Cash-flow underwriting and flexible repayment already exist"}
+{"id":"r2-022","nonobvious":4,"trigger":3,"payer":3,"size":3,"demo":4,"fatal":"Open Finance does not provide a universal bank-level betting block"}
+{"id":"r2-083","nonobvious":4,"trigger":5,"payer":4,"size":3,"demo":5,"fatal":""}
+{"id":"r2-086","nonobvious":3,"trigger":4,"payer":3,"size":3,"demo":4,"fatal":"Selective Tax rates and used-car price effects remain too uncertain to underwrite"}
+{"id":"r2-091","nonobvious":2,"trigger":3,"payer":3,"size":3,"demo":5,"fatal":"Ordinary product lifecycle and tax software can absorb this"}
+{"id":"r2-069","nonobvious":5,"trigger":4,"payer":4,"size":4,"demo":4,"fatal":"NIST 2035 disallowance premise is unverified and incompatible legacy devices may not be wrappable"}
+{"id":"r2-030","nonobvious":2,"trigger":2,"payer":3,"size":3,"demo":4,"fatal":"Routine lender restructuring can address this without a new intermediary"}
+{"id":"r2-016","nonobvious":3,"trigger":4,"payer":4,"size":4,"demo":5,"fatal":""}
+{"id":"r2-000","nonobvious":3,"trigger":3,"payer":3,"size":4,"demo":5,"fatal":"Open Finance mandate visibility and cross-bank debit sequencing are not assured"}
+{"id":"r2-081","nonobvious":4,"trigger":4,"payer":2,"size":3,"demo":4,"fatal":"Independent proxies cannot establish tax attribution errors or compel recovery"}
+{"id":"r2-001","nonobvious":4,"trigger":3,"payer":4,"size":4,"demo":5,"fatal":"Automated claim volume and default losses are speculative"}
+{"id":"r2-052","nonobvious":3,"trigger":3,"payer":2,"size":3,"demo":4,"fatal":"Returns and resale economics likely overwhelm size-change credit"}
+{"id":"r2-024","nonobvious":2,"trigger":3,"payer":3,"size":4,"demo":4,"fatal":"Combines features already available from banking and payroll tools"}
+{"id":"r2-028","nonobvious":2,"trigger":2,"payer":3,"size":4,"demo":4,"fatal":"Income-linked repayment is an established lending feature"}
+{"id":"r2-056","nonobvious":2,"trigger":2,"payer":3,"size":2,"demo":5,"fatal":"Uniform alterations and reuse are ordinary facilities services"}
+{"id":"r2-054","nonobvious":3,"trigger":4,"payer":4,"size":4,"demo":4,"fatal":"Employer control of medication adherence and lean-mass checks is intrusive and hard to enforce"}
+{"id":"r2-064","nonobvious":4,"trigger":4,"payer":4,"size":4,"demo":3,"fatal":"CBAM treatment of PFCs and retrofit readiness are uncertain"}
+{"id":"r2-080","nonobvious":4,"trigger":4,"payer":3,"size":3,"demo":4,"fatal":"Transferability and state disallowance risk may prevent insurable title"}
+{"id":"r2-087","nonobvious":2,"trigger":4,"payer":3,"size":3,"demo":5,"fatal":"Tax and hospital billing software incumbents can extend into package repricing"}
+{"id":"r2-031","nonobvious":2,"trigger":3,"payer":3,"size":3,"demo":4,"fatal":"Billers need not support date changes or split payments"}
+{"id":"r2-095","nonobvious":2,"trigger":3,"payer":3,"size":3,"demo":5,"fatal":"Enterprise tax and document platforms already preserve searchable audit records"}
+{"id":"r2-019","nonobvious":5,"trigger":3,"payer":4,"size":4,"demo":3,"fatal":"No credible liquid market or hedge instrument for occupation-level layoff risk"}
+{"id":"r2-071","nonobvious":3,"trigger":2,"payer":3,"size":3,"demo":4,"fatal":"Humanoid fleet forecast is highly uncertain and OEMs control repair access"}
+{"id":"r2-059","nonobvious":2,"trigger":2,"payer":3,"size":3,"demo":4,"fatal":"Retail analytics vendors already model tax and category demand"}
+{"id":"r2-049","nonobvious":3,"trigger":3,"payer":3,"size":3,"demo":5,"fatal":"Employers may face privacy and discrimination risks from GLP-1 screening"}
+{"id":"r2-089","nonobvious":2,"trigger":4,"payer":3,"size":3,"demo":5,"fatal":"Tax firms and ERP providers can add refund tracking and evidence workflows"}
+{"id":"r2-004","nonobvious":4,"trigger":2,"payer":3,"size":4,"demo":4,"fatal":"Inference is not a fungible commodity with standardized forward contracts"}
+{"id":"r2-090","nonobvious":2,"trigger":4,"payer":3,"size":3,"demo":4,"fatal":"Tax is only one factor in long-term site selection and existing firms model it"}
+{"id":"r2-023","nonobvious":4,"trigger":2,"payer":3,"size":4,"demo":4,"fatal":"Platforms can block assignment of payouts and worker earnings are volatile"}
+{"id":"r2-063","nonobvious":2,"trigger":2,"payer":3,"size":2,"demo":5,"fatal":"Existing pharmaceutical take-back and sharps disposal can handle this stream"}
+{"id":"r2-061","nonobvious":2,"trigger":2,"payer":2,"size":2,"demo":5,"fatal":"Adjustable equipment already serves varied body sizes"}
+{"id":"r2-078","nonobvious":2,"trigger":2,"payer":3,"size":3,"demo":4,"fatal":"OEMs and industrial maintenance firms can extend existing service networks"}
+{"id":"r2-084","nonobvious":4,"trigger":4,"payer":4,"size":4,"demo":5,"fatal":"Requires tax authority and payment-rail integration for netting reversals"}
+{"id":"r2-088","nonobvious":3,"trigger":4,"payer":3,"size":3,"demo":4,"fatal":"State-by-state transfer approval may keep the market fragmented"}
+{"id":"r2-039","nonobvious":3,"trigger":4,"payer":3,"size":3,"demo":4,"fatal":"Employer-of-record and temp staffing firms already handle retiree hiring"}
+{"id":"r2-026","nonobvious":2,"trigger":2,"payer":3,"size":3,"demo":4,"fatal":"Lenders can restructure after payroll change using existing channels"}
+{"id":"r2-065","nonobvious":4,"trigger":4,"payer":4,"size":4,"demo":3,"fatal":"Sustainable charcoal supply and CBAM zero-rating assumptions are unverified"}
+{"id":"r2-074","nonobvious":2,"trigger":3,"payer":4,"size":3,"demo":4,"fatal":"Transformer repair and reserve fleets are established utility services"}
+{"id":"r2-057","nonobvious":2,"trigger":2,"payer":3,"size":2,"demo":5,"fatal":"Workplace strength programs and ergonomic screening are already available"}
+{"id":"r2-077","nonobvious":3,"trigger":4,"payer":4,"size":5,"demo":3,"fatal":"Hydrogen and renewable economics may not support competitive export HBI"}
+{"id":"r2-051","nonobvious":3,"trigger":2,"payer":3,"size":3,"demo":4,"fatal":"Whey processing is established and GLP-1 demand is not required for its economics"}
+{"id":"r2-093","nonobvious":2,"trigger":4,"payer":4,"size":4,"demo":5,"fatal":"ERP, payment and tax vendors can provide transaction reconciliation"}
+{"id":"r2-029","nonobvious":2,"trigger":2,"payer":2,"size":3,"demo":5,"fatal":"Household coordination has weak willingness to pay and high consent friction"}
+{"id":"r2-055","nonobvious":2,"trigger":3,"payer":3,"size":3,"demo":4,"fatal":"Elective surgery financing and clinic matching are established markets"}
+{"id":"r2-062","nonobvious":2,"trigger":2,"payer":2,"size":2,"demo":5,"fatal":"Flexible health benefit accounts are an existing benefits product"}
+{"id":"r2-094","nonobvious":2,"trigger":4,"payer":4,"size":4,"demo":5,"fatal":"Procurement and tax platforms already reconcile invoice and delivery evidence"}
+{"id":"r2-053","nonobvious":4,"trigger":2,"payer":3,"size":3,"demo":4,"fatal":"Pharmacy dispensing data may be unavailable or too coarse for postal-area inference"}
+{"id":"r2-050","nonobvious":4,"trigger":3,"payer":3,"size":4,"demo":4,"fatal":"Bottling lines may not convert economically to aseptic protein production"}
+{"id":"r2-037","nonobvious":4,"trigger":4,"payer":3,"size":3,"demo":4,"fatal":"Long-term condo liens and deferred settlement may lack enforceable financing structure"}
+{"id":"r2-060","nonobvious":2,"trigger":2,"payer":2,"size":2,"demo":4,"fatal":"Retail procurement can address neighborhood nutrition gaps without a new company"}
+{"id":"r2-007","nonobvious":4,"trigger":2,"payer":3,"size":4,"demo":4,"fatal":"Supplier coordination tools and demand sensing already mitigate herding"}
+{"id":"r2-003","nonobvious":3,"trigger":2,"payer":3,"size":4,"demo":5,"fatal":"Deposits and waitlists already address no-shows; agents do not create a unique moat"}
+{"id":"r2-021","nonobvious":4,"trigger":4,"payer":3,"size":3,"demo":3,"fatal":"Employer-funded bridge income is costly and pension rules may not permit this structure"}
+{"id":"r2-092","nonobvious":2,"trigger":4,"payer":3,"size":3,"demo":4,"fatal":"Pharma ERP and market-access teams already model net product proceeds"}
+{"id":"r2-075","nonobvious":2,"trigger":4,"payer":4,"size":3,"demo":4,"fatal":"Inverter OEMs and power-electronics repair firms can serve this lifecycle"}
+{"id":"r2-008","nonobvious":3,"trigger":2,"payer":3,"size":4,"demo":4,"fatal":"Marketplaces and payment providers already resolve transaction exceptions"}
+{"id":"r2-034","nonobvious":4,"trigger":3,"payer":2,"size":2,"demo":4,"fatal":"Municipal success-fee authority and estate administrator appointment are uncertain"}
+{"id":"r2-073","nonobvious":3,"trigger":3,"payer":4,"size":4,"demo":4,"fatal":"Ancillary-service procurement and compensation are not yet established at required scale"}
+{"id":"r2-009","nonobvious":3,"trigger":2,"payer":3,"size":4,"demo":4,"fatal":"Cross-platform commitment coordination lacks a common authority and data standard"}
+{"id":"r2-043","nonobvious":2,"trigger":3,"payer":3,"size":3,"demo":4,"fatal":"Business succession brokers and lenders already support small-firm transfers"}
+{"id":"r2-010","nonobvious":3,"trigger":2,"payer":3,"size":4,"demo":5,"fatal":"Industrial capacity marketplaces exist and continuous agent bidding is not a 2035 trigger"}
+{"id":"r2-082","nonobvious":4,"trigger":4,"payer":3,"size":4,"demo":3,"fatal":""}
+{"id":"r2-044","nonobvious":3,"trigger":3,"payer":2,"size":3,"demo":4,"fatal":"Education spending rules and local politics may prevent reuse despite spare capacity"}
+{"id":"r2-002","nonobvious":4,"trigger":2,"payer":3,"size":4,"demo":5,"fatal":"A compliance attestation cannot establish absence of tacit collusion or satisfy CADE"}
+{"id":"r2-041","nonobvious":2,"trigger":2,"payer":3,"size":3,"demo":5,"fatal":"Equipment rental and refurbishment networks already serve hospitals"}
+{"id":"r2-014","nonobvious":3,"trigger":2,"payer":3,"size":4,"demo":4,"fatal":"Netting requires legal consent and multilateral settlement infrastructure"}
+{"id":"r2-047","nonobvious":2,"trigger":3,"payer":2,"size":3,"demo":4,"fatal":"Shared neighborhood service hubs have thin margins and fragmented demand"}
+{"id":"r2-085","nonobvious":4,"trigger":4,"payer":4,"size":4,"demo":4,"fatal":""}
+{"id":"r2-046","nonobvious":3,"trigger":3,"payer":2,"size":2,"demo":4,"fatal":"Pet boarding and emergency care networks already solve this for a fee"}
+{"id":"r2-013","nonobvious":3,"trigger":2,"payer":3,"size":4,"demo":4,"fatal":"Delivery routing and rescheduling are incumbent logistics functions"}
+{"id":"r2-038","nonobvious":3,"trigger":3,"payer":3,"size":3,"demo":4,"fatal":"Donor eligibility and supply are constrained by health rules, not only workforce size"}
+{"id":"r2-036","nonobvious":4,"trigger":3,"payer":2,"size":3,"demo":4,"fatal":"Legal education-spending requirements may block school conversion and savings capture"}
+{"id":"r2-018","nonobvious":4,"trigger":3,"payer":4,"size":4,"demo":4,"fatal":"Lender consent and eSocial access may prevent a multi-creditor auction"}
+{"id":"r2-042","nonobvious":2,"trigger":3,"payer":3,"size":2,"demo":4,"fatal":"Consulting and maintenance firms already sell expert time on demand"}
+{"id":"r2-045","nonobvious":3,"trigger":2,"payer":3,"size":4,"demo":3,"fatal":"Lifetime home-equity contracts face adverse selection and weak consumer trust"}
+{"id":"r2-012","nonobvious":2,"trigger":2,"payer":3,"size":4,"demo":5,"fatal":"Reverse-logistics providers already classify and route returns"}
+{"id":"r2-066","nonobvious":4,"trigger":4,"payer":4,"size":4,"demo":4,"fatal":"Ancillary-service market rules may not compensate synchronous inertia at this scale"}
+{"id":"r2-006","nonobvious":4,"trigger":3,"payer":3,"size":4,"demo":5,"fatal":"Seller-side age-band signals do not reliably identify the actual child or establish consent"}
+{"id":"r2-048","nonobvious":5,"trigger":3,"payer":4,"size":4,"demo":3,"fatal":"GLP-1 longevity effect may be too small or confounded for a credible hedge index"}
+{"id":"r2-011","nonobvious":2,"trigger":2,"payer":3,"size":4,"demo":5,"fatal":"Enterprise procurement and cost allocation software already captures resource consumption"}
+{"id":"r2-033","nonobvious":4,"trigger":3,"payer":3,"size":2,"demo":4,"fatal":"Lifetime-care funding and pet custody transfer lack clear enforceable legal structure"}
+{"id":"r2-067","nonobvious":4,"trigger":4,"payer":4,"size":4,"demo":4,"fatal":"Utility rate-base recovery and retrofit economics may not reward third-party hosting-capacity service"}
+{"id":"r2-015","nonobvious":2,"trigger":2,"payer":3,"size":4,"demo":5,"fatal":"Workflow approval and exception tools already provide this function"}
+{"id":"r2-070","nonobvious":4,"trigger":4,"payer":4,"size":5,"demo":3,"fatal":"Retired battery feedstock may be insufficient by 2035 for refinery utilization"}
+{"id":"r2-072","nonobvious":4,"trigger":3,"payer":4,"size":4,"demo":4,"fatal":"Curtailment is location- and contract-specific; industrial heat retrofits are costly"}
+{"id":"r2-079","nonobvious":2,"trigger":2,"payer":3,"size":3,"demo":4,"fatal":"Power-quality equipment and service are established electrical engineering offerings"}
+{"id":"r2-040","nonobvious":3,"trigger":2,"payer":3,"size":3,"demo":3,"fatal":"Redevelopment requires resident relocation consent and complex property assembly"}
+{"id":"r2-005","nonobvious":4,"trigger":2,"payer":3,"size":4,"demo":4,"fatal":"Counterparties can refuse collective-agent negotiation and shared benchmarks risk collusion"}
+{"id":"r2-058","nonobvious":3,"trigger":2,"payer":3,"size":3,"demo":4,"fatal":"GLP-1 effects may not justify new underwriting models beyond standard claims data"}
+{"id":"r2-035","nonobvious":4,"trigger":2,"payer":3,"size":4,"demo":3,"fatal":"Lifetime usufruct swaps require major capital and face adverse selection"}
+{"id":"r2-068","nonobvious":4,"trigger":3,"payer":4,"size":4,"demo":4,"fatal":"Battery augmentation cost and contract treatment may not support capacity guarantees"}
+{"id":"r2-032","nonobvious":4,"trigger":3,"payer":3,"size":3,"demo":4,"fatal":"Brazilian durable power and fiduciary authority may not support the proposed trigger-based delegation"}
+{"id":"r2-076","nonobvious":3,"trigger":2,"payer":3,"size":4,"demo":4,"fatal":"Brazil's retired battery volumes may be too small by 2035 to sustain dedicated plants"}

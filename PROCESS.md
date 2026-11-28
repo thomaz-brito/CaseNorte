@@ -46,3 +46,8 @@
 - 2026-11-28 — Round 2 generation by six veins (AI-agent economy off-centre, household credit/payroll, tax-reform transition,
   demographic turn, GLP-1 outside the clinic, heavy infrastructure), each run by Claude AND GPT, with diligence facts as ground
   truth, an explicit avoid-list (obvious clusters + round-1 kills), and no constraint on capital or MVP.
+- 2026-11-28 — Round 2: 96 ideas (48 Claude, 48 GPT). Novelty vs the 120-idea baseline: baseline vs itself 0.35, round 1 0.52,
+  round 2 0.51 (steering into veins costs a little novelty, buys relevance). Two screeners, Claude and GPT, agree strongly
+  (Spearman 0.84) and **both** rate Claude-generated ideas higher, so no self-preference by GPT here. GPT as screener is a harsh
+  critic: it attached a specific objection to 91 of 96 ideas; kept as critic text, not as a kill switch (kill only if both screeners
+  flag). Shortlist 24 → fact-check stage (6 web-research agents check premises and whether the critics' objections hold).
