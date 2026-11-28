@@ -17,7 +17,19 @@ def main():
     ap.add_argument("--per-cluster", type=int, default=3)
     a = ap.parse_args()
     ideas = read_jsonl(f"data/candidates/{a.round}.jsonl")
-    screen = {s["id"]: s for s in read_jsonl(f"data/candidates/{a.round}-screen.jsonl")}
+    # one or more screening judges (e.g. -screen.jsonl, -screen-claude.jsonl, -screen-gpt.jsonl): average scores, any fatal flag counts
+    screen = {}
+    for s in read_jsonl(f"data/candidates/{a.round}-screen*.jsonl"):
+        cur = screen.setdefault(s["id"], {"n": 0, "fatal": [], **{k: 0 for k in WEIGHTS}})
+        cur["n"] += 1
+        for k in WEIGHTS:
+            cur[k] += s[k]
+        if s.get("fatal"):
+            cur["fatal"].append(s["fatal"])
+    for cur in screen.values():
+        for k in WEIGHTS:
+            cur[k] /= cur["n"]
+        cur["fatal"] = " | ".join(cur["fatal"]) if len(cur["fatal"]) == cur["n"] else ""  # fatal only if every screener says so
     labels = cluster(embed(ideas), 0.5)
     for i, l in zip(ideas, labels):
         s = screen[i["id"]]

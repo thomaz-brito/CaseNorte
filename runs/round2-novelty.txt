@@ -1,0 +1,96 @@
+0.695  Garantia Recorrente          nearest: Segunda Carga, Split, Fiador
+0.681  Mandato Claro                nearest: Split, Última Milha de Remédio, Lastro
+0.666  Fila do Pagamento            nearest: Split, Fiador, Segunda Carga
+0.646  Renda de Bolso               nearest: Recife Resiliente, Casa de Reparo, Split
+0.643  Pacto Sem Bet                nearest: Seguro de Safra Miúda, Casa de Reparo, Split
+0.639  Reequilibrio                 nearest: Split, Volta à Rede, Músculo
+0.625  Residual                     nearest: Volta à Rede, Recarga Comum, Segunda Carga
+0.623  Selective Product Lab        nearest: Split, Conta Clara, Músculo
+0.618  Raiz Pos-Quantica            nearest: Reparo Já, Conta Certa, Cofre de Agente
+0.616  Acordo de Saída              nearest: Split, Casa de Reparo, Retorno
+0.610  Mandato Ledger               nearest: Split, Conta Certa, Cadência
+0.600  Mandato                      nearest: Fiador, Inventário, Split
+0.600  Destino                      nearest: Split, Chuva de Volta, Lençol
+0.598  Contraprova                  nearest: Fiador, Cofre de Agente, Safra Combinada
+0.597  Grade Viva                   nearest: Músculo, Costa em Movimento, Fio de Reuso
+0.587  Margem Viva                  nearest: Split, Conta Certa, Cota
+0.586  Parcela Sazonal              nearest: Fio de Energia, Split, Conta Clara
+0.580  Trajetória de Uniformes      nearest: Músculo, Memória de Ofício, Sono Seguro
+0.577  Ponte 2036                   nearest: Músculo, Última Milha de Remédio, Remédio Certo
+0.565  AnodoZero                    nearest: Volta à Rede, Lastro, Lençol
+0.562  Lastro                       nearest: Split, Fiador, Conta Certa
+0.562  Pacote                       nearest: Volta do Remédio, Músculo, Remédio Certo
+0.561  Conta de Respiro             nearest: Fio de Energia, Conta Clara, Split
+0.561  Transition Systems Custodian nearest: Split, Volta à Rede, Conta Certa
+0.560  Indice de Demissao           nearest: Conta Certa, Contraprova, Solo Seguro
+0.560  Remanufatura de Atuadores    nearest: Memória de Ofício, Fio Vivo, Volta à Rede
+0.556  Mapa de Demanda Alimentar    nearest: Músculo, Split, Prova de Origem
+0.554  Forca Ocupacional            nearest: Músculo, Memória de Ofício, Ponte de Cuidado
+0.554  Refund Clock                 nearest: Split, Rio Aberto, Safra Combinada
+0.550  Termo                        nearest: Safra Combinada, Fiador, Inventário
+0.548  Tax Route Foundry            nearest: Split, Safra Combinada, Energia de Quintal
+0.547  Registro de Ganhos           nearest: Ofício em Rede, Retorno, Cota
+0.545  Reuso de Embalagens Farmacêuticas nearest: Músculo, Volta do Remédio, Água de Casa
+0.542  Mercado de Equipamentos Ajustáveis nearest: Músculo, Ponte de Cuidado, Cadência
+0.542  Robotics uptime and component exchange nearest: Última Milha de Remédio, Retorno, Casa que Cresce
+0.541  Estorno                      nearest: Split, Fiador, Conta Certa
+0.540  LedgerMosaic                 nearest: Split, Conta Certa, Fiador
+0.538  Segundo Turno                nearest: Cadência, Segunda Voz, Split
+0.537  Folha de Troca               nearest: Retorno, Ofício em Rede, Split
+0.536  Carvao Metalurgico Continuo  nearest: Volta à Rede, Obra Circular, Reforma Circular
+0.536  Transformer life-extension works nearest: Energia de Rua, Mutirão Energia, Ofício
+0.535  Reserva de Capacidade Física nearest: Sono Seguro, Retorno, Memória de Ofício
+0.533  CBAM-ready low-carbon iron plants nearest: Memória de Ofício, Gota Certa, Fio Vivo
+0.525  Soro Proteico                nearest: Músculo, Remédio de Bairro, Volta do Remédio
+0.524  Tax Settlement Reconciler    nearest: Split, Fiador, Verdict
+0.521  Dívida em Comum              nearest: Fio de Energia, Casa de Reparo, Split
+0.516  Contorno Credito             nearest: Músculo, Remédio de Bairro, Última Milha de Remédio
+0.512  Caixa de Continuidade        nearest: Músculo, Split, Última Milha de Remédio
+0.508  Credit Chain Auditor         nearest: Split, Fiador, Raiz Rastreada
+0.506  Mapa de Apetite              nearest: Comida de Bairro, Split, Comida de Segunda
+0.505  Linha Nova                   nearest: Músculo, Split, Volta à Rede
+0.503  Sindico Pro                  nearest: Segunda Voz, Casa Fresca, Cadência
+0.499  Proteína de Bairro           nearest: Comida de Bairro, Comida de Segunda, Fio de Energia
+0.496  Fila Visível                 nearest: Fiador, Safra Combinada, Inventário
+0.495  Sinal                        nearest: Inventário, Fiador, Última Milha de Remédio
+0.495  Ponte INSS                   nearest: Retorno, Segunda Voz, Escada
+0.493  Medicine Netback Exchange    nearest: Última Milha de Remédio, Remédio Certo, Volta do Remédio
+0.492  Solar inverter remanufacturing and spares nearest: Volta à Rede, Energia de Quintal, Energia de Aluguel
+0.486  Cartório de Exceções         nearest: Inventário, Fiador, Safra Combinada
+0.486  Jacente                      nearest: Ninho, Cuidado em Rede, Ponte de Cuidado
+0.486  Grid-forming inverter fleets nearest: Mutirão Energia, Energia de Rua, Energia de Quintal
+0.483  Compensadora de Intenções    nearest: Fiador, Inventário, Split
+0.483  Sucessão de Pequenos Negócios nearest: Cadência, Split, Energia de Rua
+0.478  Leilão de Capacidade Ociosa  nearest: Safra Combinada, Última Milha de Remédio, Último Quilômetro Saúde
+0.477  Pos-Guerra                   nearest: Volta à Rede, Reforma Circular, Fio Vivo
+0.472  Mercado de Casas Escolares   nearest: Cadência, Voz de Rua, Fio de Energia
+0.467  Cartel Zero                  nearest: Contraprova, Fiador, Fio Vivo
+0.466  Reuso Clínico de Equipamentos nearest: Última Milha de Remédio, Ponte de Cuidado, Rede de Respiro
+0.465  Câmara de Compensação de Créditos Comerciais nearest: Fio Vivo, Volta do Remédio, Split
+0.463  Reuso de Espaços Comerciais de Bairro nearest: Cadência, Energia de Rua, Ponte de Cuidado
+0.462  Liquido                      nearest: Fio Vivo, Split, Energia de Aluguel
+0.461  Cuidado Compartilhado de Pets nearest: Tempo de Volta, Cuidado em Rede, Ninho
+0.458  Corretora de Janelas de Entrega nearest: Safra Combinada, Inventário, Fiador
+0.453  Hemovida                     nearest: Ponte de Cuidado, Ninho, Cuidado de Turno
+0.447  Patio                        nearest: Aprendizagem de Bolso, Calor de Bairro, Ponte de Cuidado
+0.443  Margem de Transicao          nearest: Retorno, Escada, Ofício em Rede
+0.441  Condomínio de Ateliês 60+    nearest: Cadência, Ponte de Cuidado, Segunda Voz
+0.437  Garantia de Renda Habitacional nearest: Fio de Energia, Cadência, Casa Fresca
+0.433  Despachante de Devoluções Reutilizáveis nearest: Safra Combinada, Plástico de Volta, Prova de Origem
+0.425  Inercia SA                   nearest: Energia de Quintal, Mutirão Energia, Volta à Rede
+0.424  Tutela                       nearest: Cofre de Agente, Inventário, Fiador
+0.415  Coorte Longevity Index       nearest: Músculo, Ninho, Ponte de Cuidado
+0.414  Motor de Rateio de Custos de Agentes nearest: Fiador, Safra Combinada, Inventário
+0.413  Herdeiro de Patas            nearest: Ninho, Cuidado em Rede, Cuidado de Turno
+0.410  Fluxo Reverso                nearest: Mutirão Energia, Energia de Rua, Energia de Quintal
+0.407  Gestora de Sobrecarga de Decisão nearest: Cuidado de Turno, Contraprova, Memória de Ofício
+0.390  Refino Circular de Baterias  nearest: Volta à Rede, Segunda Carga, Mutirão Energia
+0.384  Curtailment-to-heat industrial parks nearest: Mutirão Energia, Energia de Rua, Fio de Energia
+0.383  Substation power-quality remediation nearest: Mutirão Energia, Energia de Rua, Fio de Energia
+0.382  Moradia em Ciclos            nearest: Cadência, Segunda Voz, Casa Fresca
+0.375  Mesa Coletiva                nearest: Escada, Retorno, Ofício em Rede
+0.369  Reprecifica Vida             nearest: Músculo, Remédio de Bairro, Volta do Remédio
+0.352  Troca de Casa                nearest: Ninho, Cuidado em Rede, Cuidado de Turno
+0.348  Capacidade Garantida         nearest: Volta à Rede, Energia de Quintal, Mutirão Energia
+0.316  Procura                      nearest: Cuidado em Rede, Ninho, Ponte de Cuidado
+0.302  Battery cell grading and second-life utility nearest: Volta à Rede, Segunda Carga, Energia de Quintal
