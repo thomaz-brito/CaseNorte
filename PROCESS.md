@@ -1,0 +1,6 @@
+# Process log
+- 2026-11-27 — Baseline: same no-context prompt to three Claude models (Opus, Sonnet, Haiku), 15 ideas each. Most ideas fell into
+  themes shared by all three; two models named an idea "Prova". Lesson: the good ones were second-order effects with a dated trigger.
+- 2026-11-28 — Built the engine skeleton: embeddings-based novelty vs the baseline, pairwise tournament with Bradley-Terry and
+  position-bias checks, generation prompts (cascade / collision / inversion), Codex script to add a GPT-family baseline.
+  First map: 45 ideas → 19 clusters; the "fresh-looking" ideas (Inventário, Fiador) landed in the biggest cluster (AI-era trust).
