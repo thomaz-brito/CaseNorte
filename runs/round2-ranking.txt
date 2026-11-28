@@ -1,0 +1,218 @@
+
+== customer ==
++2.76  Reequilibrio
++0.59  Ponte 2036
++0.01  Raiz Pos-Quantica
+-0.40  Carvao Metalurgico Continuo
+-0.57  Indice de Demissao
+-0.64  AnodoZero
+-1.73  Mandato Ledger
+-2.04  Liquido
+-2.18  Pacote
+-2.35  Termo
+-3.34  Destino
+-3.42  Sindico Pro
+-4.35  Acordo de Saída
+-4.38  Forca Ocupacional
+-4.41  Garantia Recorrente
+
+== engineer ==
++2.30  Carvao Metalurgico Continuo
++2.11  AnodoZero
+-0.33  Reequilibrio
+-0.69  Raiz Pos-Quantica
+-0.99  Pacote
+-1.08  Ponte 2036
+-1.38  Liquido
+-1.82  Termo
+-1.93  Mandato
+-1.97  Sindico Pro
+-2.13  Mandato Ledger
+-3.83  Indice de Demissao
+-3.86  Garantia Recorrente
+-4.16  Ponte INSS
+-5.20  Destino
+
+== gpt-customer ==
++2.32  Raiz Pos-Quantica
++1.14  Ponte 2036
++0.58  Termo
++0.31  Mandato
++0.05  Reequilibrio
+-0.06  AnodoZero
+-0.39  Mandato Ledger
+-0.52  Destino
+-0.83  Liquido
+-1.65  Carvao Metalurgico Continuo
+-2.07  Sindico Pro
+-2.14  Pacote
+-2.34  Residual
+-2.66  Segundo Turno
+-2.74  Garantia Recorrente
+
+== gpt-engineer ==
++2.46  Raiz Pos-Quantica
++0.74  AnodoZero
++0.43  Mandato
++0.26  Liquido
+-0.30  Termo
+-0.42  Reequilibrio
+-0.57  Ponte 2036
+-0.75  Destino
+-0.98  Carvao Metalurgico Continuo
+-1.08  Mandato Ledger
+-1.15  Pacote
+-1.43  Residual
+-1.81  Garantia Recorrente
+-2.00  Forca Ocupacional
+-2.24  Segundo Turno
+
+== gpt-originality ==
++2.27  Indice de Demissao
++1.38  Raiz Pos-Quantica
++0.79  Destino
+-0.45  AnodoZero
+-0.46  Ponte 2036
+-0.47  Pacote
+-0.75  Segundo Turno
+-0.76  Termo
+-0.86  Residual
+-0.86  Sindico Pro
+-1.09  Mandato
+-1.36  Reequilibrio
+-1.58  Garantia Recorrente
+-1.74  Forca Ocupacional
+-1.96  Mandato Ledger
+
+== gpt-vc ==
++1.92  Reequilibrio
++1.35  AnodoZero
++0.88  Raiz Pos-Quantica
++0.77  Destino
++0.58  Mandato
++0.36  Carvao Metalurgico Continuo
+-0.05  Pacote
+-0.79  Ponte 2036
+-1.20  Termo
+-1.59  Linha Nova
+-2.00  Segundo Turno
+-2.43  Mandato Ledger
+-2.44  Liquido
+-2.47  Indice de Demissao
+-2.57  Ponte INSS
+
+== human-proxy ==
++2.54  Termo
++1.62  Mandato
+-0.49  Grade Viva
+-0.76  Ponte INSS
+-0.86  Garantia Recorrente
+-0.88  Liquido
+-0.90  AnodoZero
+-0.90  Linha Nova
+-1.01  Destino
+-3.37  Sindico Pro
+-3.72  Mandato Ledger
+-4.00  Reequilibrio
+-4.07  Carvao Metalurgico Continuo
+-4.15  Indice de Demissao
+-4.39  Ponte 2036
+
+== originality ==
++2.21  Destino
++1.85  Linha Nova
++1.33  Termo
+-1.15  Garantia Recorrente
+-1.30  Grade Viva
+-1.33  Raiz Pos-Quantica
+-1.36  AnodoZero
+-1.38  Forca Ocupacional
+-1.40  Mandato
+-4.32  Ponte INSS
+-4.35  Liquido
+-4.43  Pacote
+-4.44  Reequilibrio
+-4.57  Ponte 2036
+-4.61  Mandato Ledger
+
+== vc ==
++2.15  Termo
++1.39  Carvao Metalurgico Continuo
++0.64  Garantia Recorrente
++0.52  Raiz Pos-Quantica
++0.32  Indice de Demissao
++0.28  AnodoZero
++0.14  Ponte 2036
+-1.18  Mandato Ledger
+-1.36  Sindico Pro
+-1.44  Mandato
+-2.68  Liquido
+-3.00  Residual
+-3.63  Acordo de Saída
+-3.65  Segundo Turno
+-4.08  Reequilibrio
+
+== ALL ==
++1.18  Termo
++1.08  Raiz Pos-Quantica
++1.02  AnodoZero
++0.40  Mandato
++0.33  Reequilibrio
++0.29  Destino
++0.08  Liquido
++0.06  Carvao Metalurgico Continuo
++0.01  Ponte 2036
+-0.18  Mandato Ledger
+-0.23  Garantia Recorrente
+-0.59  Sindico Pro
+-0.91  Pacote
+-0.95  Indice de Demissao
+-0.96  Linha Nova
+
+position consistency: 251/348 pairs gave the same winner in both orders
+first-position win rate: 58% (50% = no position bias)
+customer: distinct reasons 100%, order-consistency 87%
+engineer: distinct reasons 100%, order-consistency 79%
+gpt-customer: distinct reasons 100%, order-consistency 69%
+gpt-engineer: distinct reasons 100%, order-consistency 60%
+gpt-originality: distinct reasons 100%, order-consistency 48%
+gpt-vc: distinct reasons 100%, order-consistency 59%
+human-proxy: distinct reasons 100%, order-consistency 77%
+originality: distinct reasons 100%, order-consistency 77%
+vc: distinct reasons 100%, order-consistency 82%
+agreement customer vs engineer: 57/78
+agreement customer vs gpt-customer: 57/78
+agreement customer vs gpt-engineer: 53/74
+agreement customer vs gpt-originality: 48/74
+agreement customer vs gpt-vc: 53/78
+agreement customer vs human-proxy: 34/78
+agreement customer vs originality: 36/78
+agreement customer vs vc: 55/77
+agreement engineer vs gpt-customer: 56/78
+agreement engineer vs gpt-engineer: 53/74
+agreement engineer vs gpt-originality: 47/74
+agreement engineer vs gpt-vc: 52/78
+agreement engineer vs human-proxy: 43/78
+agreement engineer vs originality: 37/78
+agreement engineer vs vc: 58/77
+agreement gpt-customer vs gpt-engineer: 63/74
+agreement gpt-customer vs gpt-originality: 54/74
+agreement gpt-customer vs gpt-vc: 64/78
+agreement gpt-customer vs human-proxy: 45/78
+agreement gpt-customer vs originality: 43/78
+agreement gpt-customer vs vc: 57/77
+agreement gpt-engineer vs gpt-originality: 55/72
+agreement gpt-engineer vs gpt-vc: 56/74
+agreement gpt-engineer vs human-proxy: 39/74
+agreement gpt-engineer vs originality: 41/74
+agreement gpt-engineer vs vc: 53/74
+agreement gpt-originality vs gpt-vc: 54/74
+agreement gpt-originality vs human-proxy: 38/74
+agreement gpt-originality vs originality: 44/74
+agreement gpt-originality vs vc: 45/73
+agreement gpt-vc vs human-proxy: 41/78
+agreement gpt-vc vs originality: 51/78
+agreement gpt-vc vs vc: 47/77
+agreement human-proxy vs originality: 58/78
+agreement human-proxy vs vc: 49/77
+agreement originality vs vc: 41/77
