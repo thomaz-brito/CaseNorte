@@ -51,3 +51,7 @@
   (Spearman 0.84) and **both** rate Claude-generated ideas higher, so no self-preference by GPT here. GPT as screener is a harsh
   critic: it attached a specific objection to 91 of 96 ideas; kept as critic text, not as a kill switch (kill only if both screeners
   flag). Shortlist 24 → fact-check stage (6 web-research agents check premises and whether the critics' objections hold).
+- 2026-11-28 — Fact-check of the 24: premises ok 7, partly 14, wrong 3 (the "wrong" ones killed: anti-bet pact via Open Finance,
+  ICMS-credit market in 2033 (transfer only from 2038 in the bill texts), Pix Automático refund guarantee (the 80-day window is
+  fraud-only MED)). Critics' objections held fully in 3, partly in 19. Each surviving card now carries its fact-check note, so judges
+  rank corrected ideas. Round-2 tournament: 21 ideas, 78 ordered comparisons, judges = 4 Claude roles + 4 GPT roles + human proxy.
