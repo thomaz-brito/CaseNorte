@@ -37,3 +37,12 @@
   Selic; live angle is ICMS balance monetisation (transfer to third parties from 2033) or audit-risk-priced refund advances.
   **Lesson:** all four survivors carried a confident but wrong or untested factual premise. Generation needs a fact-check stage
   before the tournament, otherwise judges rank fiction.
+- 2026-11-28 — GPT joined the loop: Codex CLI logged in inside the cloud container (device auth), called from Python with prompts
+  via stdin. Baseline now 120 ideas from 4 sources (3 Claude + GPT x5 runs): GPT lands in the same top clusters (AI-era trust, elder
+  care, water, heat; all 4 sources) and even repeats its own names across independent runs ("Safra de Sombra" x3).
+- 2026-11-28 — Human-proxy judge validated on held-out data: built only from the profile + anchor ranking, it predicted the human's
+  round-1 maybe/no verdicts 6/10, exactly the always-"maybe" baseline. It over-learned "dislikes GLP-1" from the anchors.
+  Kept as one perspective with no special weight, as the human asked ("my opinion is not absolute truth").
+- 2026-11-28 — Round 2 generation by six veins (AI-agent economy off-centre, household credit/payroll, tax-reform transition,
+  demographic turn, GLP-1 outside the clinic, heavy infrastructure), each run by Claude AND GPT, with diligence facts as ground
+  truth, an explicit avoid-list (obvious clusters + round-1 kills), and no constraint on capital or MVP.
