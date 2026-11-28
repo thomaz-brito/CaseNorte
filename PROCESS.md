@@ -33,3 +33,7 @@
   in evidence, big vendors alive → reshape/narrow. Stacked Pix Automático salary pulls → mechanism not yet in use (salary-account
   Pix Automático only from 2027-07, optional) but the gap is real: 74% of private-payroll borrowers hold 2+ loans, household debt
   service at a record 29% of income → reshape into a cross-institution view of payroll commitment.
+- 2026-11-28 — CBS credit factoring → reshape: no CBS credit stock before 2027 and LC 214 already sets 30/60/180-day refunds with
+  Selic; live angle is ICMS balance monetisation (transfer to third parties from 2033) or audit-risk-priced refund advances.
+  **Lesson:** all four survivors carried a confident but wrong or untested factual premise. Generation needs a fact-check stage
+  before the tournament, otherwise judges rank fiction.
