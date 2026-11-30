@@ -102,3 +102,10 @@
   behind it, people who run grids or PQC know far more and have more leverage, and the copy and design read as AI-generic. The
   human agreed: the gap between him and Raiz is too large. The engine had flagged this (Raiz #1 for both model families, #17 for
   his proxy judge), and the choice went against his own ranking. Pivot to an AI thesis grounded in what he believes; Raiz parked.
+- 2026-11-30 — New base, the human's own belief: with the full context and without emotional interference, an AI decides more
+  fairly than a judge. Rejected along the way: "invisible talent" (AI finds outliers in public schools), killed by him because the
+  payers are the talent buyers (biased advice) and it serves only the gifted. Second-order step: if deciding becomes cheap and
+  unbiased, justice quality becomes context quality. His idea: a neutral AI that finds bias and gaps in both parties' context.
+  First check: lawyers are partial by design; Brazilian judges may order evidence (CPC art. 370) but face 75.5M pending cases
+  (CNJ, end of 2025); Brazilian ODR startups (Resolva AI, Justto, KOR) and consumidor.gov.br close settlements, they do not audit
+  context; litigation AI tools serve one side. No neutral two-sided context auditor found in a short search.
