@@ -5,3 +5,5 @@ __pycache__/
 share/
 site/node_modules/
 site/dist/
+.agents/
+.claude/skills/
