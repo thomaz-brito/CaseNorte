@@ -55,8 +55,8 @@ button{font:inherit;cursor:pointer}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:var(--ink);overflow:hidden;padding-top:110px}
 .hero__media{position:absolute;inset:0}
-.hero__img{position:absolute;inset:-6% 0 0 0;width:100%;height:112%;object-fit:cover;object-position:70% 50%}
-.hero__veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,15,20,.9) 0%,rgba(12,15,20,.62) 42%,rgba(12,15,20,.1) 75%),linear-gradient(0deg,rgba(12,15,20,.85) 0%,rgba(12,15,20,0) 40%)}
+.hero__flow{position:absolute;inset:0;width:100%;height:100%}
+.hero__veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,15,20,.92) 0%,rgba(12,15,20,.55) 40%,rgba(12,15,20,0) 70%),linear-gradient(0deg,rgba(12,15,20,.85) 0%,rgba(12,15,20,0) 40%)}
 .hero__in{position:relative;padding-bottom:clamp(40px,8vh,90px)}
 .hero__kicker{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-d);margin-bottom:18px}
 .hero__title{font-size:clamp(44px,7.4vw,108px);line-height:.96;letter-spacing:-.04em;font-weight:700;max-width:13ch}
@@ -189,7 +189,14 @@ button{font:inherit;cursor:pointer}
 /* promise */
 .promise{padding:130px 0;background:var(--paper)}
 .promise__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px);align-items:center}
-.promise__media{margin:0;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;background:var(--paper-2)}
+.promise__media{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;background:radial-gradient(80% 60% at 70% 20%,#5b7bff 0%,#2f5bff 35%,#13205e 100%);display:grid;place-items:center}
+.promise__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.receipt{position:relative;z-index:1;width:min(300px,78%);background:#fff;border-radius:20px;padding:26px 24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:6px}
+.receipt__t{font-size:14px;color:var(--money);font-weight:600;margin-top:10px}
+.receipt__v{font-size:34px;font-weight:700;letter-spacing:-.03em}
+.receipt dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13px;border-top:1px dashed var(--line);padding-top:14px}
+.receipt dt{color:var(--muted)}
+.receipt dd{margin:0;text-align:right;font-weight:500}
 .promise__media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .promise__media:hover img{transform:scale(1.03)}
 .plist{list-style:none;padding:0;margin:36px 0 0;display:flex;flex-direction:column}
@@ -251,3 +258,7 @@ button{font:inherit;cursor:pointer}
 .phone__bar img{width:20px;height:20px;object-fit:contain}
 .phone__bar span{font-family:var(--mono);color:var(--muted)}
 .app__body>*{min-width:0}
+
+.promise__media .receipt img{width:36px;height:36px;object-fit:contain;transition:none}
+.promise__media:hover .receipt img{transform:none}
+@media (max-width:900px){.promise__media{aspect-ratio:auto;padding:40px 0}}

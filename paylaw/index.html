@@ -8,7 +8,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta name="theme-color" content="#0c0f14">
-<link rel="icon" href="./img/favicon.png">
+<link rel="icon" href="./img/logo-mark.svg" type="image/svg+xml">
 <meta property="og:title" content="PayLaw · Adiante o valor do seu processo">
 <meta property="og:description" content="Proposta em minutos. Se você perder, não deve nada.">
 <meta property="og:image" content="./img/og.jpg">
@@ -20,7 +20,7 @@
 <header class="nav" data-nav>
   <div class="wrap nav__in">
     <a class="brand" href="#top" aria-label="PayLaw, início">
-      <img class="brand__mark" src="./img/logo-mark.png" alt="" width="28" height="28">
+      <img class="brand__mark" src="./img/logo-mark.svg" alt="" width="28" height="28">
       <span class="brand__word">PayLaw</span>
     </a>
     <nav class="nav__links" aria-label="Seções">
@@ -38,7 +38,7 @@
 <!-- 1. HERO -->
 <section class="hero" id="top" data-screen="1">
   <div class="hero__media" aria-hidden="true">
-    <img class="hero__img" src="./img/hero.jpg" alt="" data-parallax>
+    <canvas class="hero__flow" data-flow></canvas>
     <div class="hero__veil"></div>
   </div>
   <div class="wrap hero__in">
@@ -78,7 +78,7 @@
       <div class="story__stage" aria-hidden="true">
         <div class="phone">
           <div class="phone__screen">
-            <div class="phone__bar"><img src="./img/logo-mark.png" alt=""><span>09:41</span></div>
+            <div class="phone__bar"><img src="./img/logo-mark.svg" alt=""><span>09:41</span></div>
             <div class="scene is-on" data-scene="0">
               <p class="ui-label">Número do processo</p>
               <p class="ui-cnj" data-type-cnj>1042318-77.2034.8.26.0100</p>
@@ -150,7 +150,14 @@
 <!-- 4. PROMISES -->
 <section class="promise" aria-labelledby="pr-h">
   <div class="wrap promise__grid">
-    <figure class="promise__media"><img src="./img/promise.jpg" alt="Pessoa olhando o celular numa estação de metrô ao fim da tarde" loading="lazy" data-reveal-img></figure>
+    <figure class="promise__media">
+      <div class="receipt" aria-hidden="true">
+        <img src="./img/logo-mark.svg" alt="" width="36" height="36">
+        <p class="receipt__t">Pix recebido</p>
+        <p class="receipt__v">R$ 4.380,00</p>
+        <dl><dt>De</dt><dd>PayLaw Cessões</dd><dt>Referente a</dt><dd>Processo 1042318-77.2034</dd><dt>Se a ação for perdida</dt><dd>Você não deve nada</dd></dl>
+      </div>
+    </figure>
     <div class="promise__copy">
       <h2 id="pr-h" class="h2" data-split>O risco da ação passa a ser nosso</h2>
       <ul class="plist">
@@ -206,7 +213,7 @@
 
 <footer class="foot">
   <div class="wrap foot__in">
-    <a class="brand" href="#top"><img class="brand__mark" src="./img/logo-mark.png" alt="" width="24" height="24"><span class="brand__word">PayLaw</span></a>
+    <a class="brand" href="#top"><img class="brand__mark" src="./img/logo-mark.svg" alt="" width="24" height="24"><span class="brand__word">PayLaw</span></a>
     <p>Cessão de crédito judicial · São Paulo, Faria Lima</p>
     <p>© 2035 PayLaw · contato@paylaw.example</p>
   </div>

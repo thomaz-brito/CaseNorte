@@ -1,6 +1,7 @@
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { startFlow } from './flow.js';
 import { analyse, EXAMPLES, formatCNJ, isCNJ, brl } from './model.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -28,31 +29,26 @@ function split(el) {
   return $$('.split-w > span', el);
 }
 
+/* ---------- hero flow ---------- */
+startFlow(document.querySelector('[data-flow]'), { reduce });
+
 /* ---------- nav ---------- */
 const nav = $('[data-nav]');
-ScrollTrigger.create({ start: () => innerHeight * 0.85, onToggle: (s) => nav.classList.toggle('is-solid', s.isActive) });
+const navCheck = () => nav.classList.toggle('is-solid', scrollY > innerHeight * 0.8);
+addEventListener('scroll', navCheck, { passive: true });
+navCheck();
 
 /* ---------- hero entrance ---------- */
 const heroWords = split($('.hero__title'));
 if (!reduce) {
   const tl = gsap.timeline({ delay: 0.15 });
-  tl.from('.hero__img', { scale: 1.12, opacity: 0, duration: 2.2, ease: 'expo.out' }, 0)
+  tl.from('.hero__flow', { opacity: 0, duration: 2.4, ease: 'power2.out' }, 0)
     .from('.hero__kicker', { y: 16, opacity: 0, duration: 0.8 }, 0.2)
     .from(heroWords, { yPercent: 110, duration: 1.1, stagger: 0.06, ease: 'expo.out' }, 0.3)
     .from('.hero__lead', { y: 20, opacity: 0 }, 0.85)
     .from('.cnj', { y: 20, opacity: 0 }, 1.0)
     .from('.hero__ticker', { opacity: 0, duration: 1.2 }, 1.2);
   gsap.from('.nav__in', { opacity: 0, duration: 1 , delay: 0.5});
-  gsap.to('[data-parallax]', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
-  // pointer drift on the hero image
-  const img = $('.hero__img');
-  const qx = gsap.quickTo(img, 'x', { duration: 1.2, ease: 'power3' });
-  const qy = gsap.quickTo(img, 'y', { duration: 1.2, ease: 'power3' });
-  $('.hero').addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    qx((e.clientX / innerWidth - 0.5) * -18);
-    qy((e.clientY / innerHeight - 0.5) * -12);
-  });
 }
 
 /* ---------- section headings reveal ---------- */
@@ -66,9 +62,9 @@ $$('.h2[data-split]').forEach((h) => {
 if (!reduce) {
   $$('.plist li, .acc details, .sim__lead, .law__copy p, .law__copy .btn').forEach((el) =>
     gsap.from(el, { y: 26, opacity: 0, scrollTrigger: { trigger: el, start: 'top 88%' } }));
-  $$('[data-reveal-img]').forEach((img) => {
-    gsap.fromTo(img.parentElement, { clipPath: 'inset(18% 10% 18% 10% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: img, start: 'top 80%' } });
-    gsap.fromTo(img, { scale: 1.2 }, { scale: 1, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: img, start: 'top 80%' } });
+  gsap.from('.receipt', { y: 80, rotate: -4, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.promise__media', start: 'top 75%' } });
+  $$('.promise__media').forEach((img) => {
+    gsap.fromTo(img, { clipPath: 'inset(18% 10% 18% 10% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: img, start: 'top 80%' } });
   });
   gsap.from('.app', { y: 60, opacity: 0, duration: 1.2, scrollTrigger: { trigger: '.app', start: 'top 85%' } });
   gsap.from('.board', { y: 50, opacity: 0, duration: 1.2, scrollTrigger: { trigger: '.board', start: 'top 85%' } });
