@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#0f1420;--panel:#161d2c;--line:#283246;--fg:#eef2f8;--muted:#a3afc2;--acc:#b9a3ec;--acc2:#7fc4e8;--warn:#e9bb67}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;font-size:21px;line-height:1.5;width:900px}
+.page{padding:56px 52px 48px;display:flex;flex-direction:column;gap:30px}
+.eyebrow{color:var(--acc);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:15px}
+h1{font-family:Fraunces,Georgia,serif;font-size:54px;line-height:1.05;margin:10px 0 14px}
+.sub{font-size:24px;color:var(--muted);max-width:760px}
+h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc2);margin:0 0 10px;font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+p{margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stat{font-family:Fraunces,Georgia,serif;font-size:40px;color:var(--acc);line-height:1}
+.statlab{color:var(--muted);font-size:17px;margin-top:6px}
+ol,ul{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:8px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.num{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#191326;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:19px}
+.steps{display:flex;flex-direction:column;gap:16px}
+.steps b{color:var(--fg)}
+.muted{color:var(--muted)}
+.diagram{display:flex;align-items:center;gap:10px;font-size:17px;margin-top:14px}
+.node{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#1d2638;text-align:center}
+.node.box{border-color:var(--acc);color:var(--acc);font-weight:600}
+.arrow{color:var(--muted)}
+.money{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.money .panel{padding:18px 18px}
+.money b{display:block;color:var(--acc);margin-bottom:4px}
+.warn h2{color:var(--warn)}
+.foot{color:var(--muted);font-size:15px;border-top:1px solid var(--line);padding-top:16px}
+</style></head><body><div class="page">
+
+<div>
+  <div class="eyebrow">Tese · empresa de 2035</div>
+  <h1>Raiz</h1>
+  <p class="sub">A empresa que prepara a rede elétrica já instalada para a era da criptografia pós-quântica: descobre o que vai ficar inseguro, decide o que fazer com cada equipamento e fabrica a proteção.</p>
+</div>
+
+<div class="panel">
+  <h2>O problema</h2>
+  <p>Toda ordem enviada na rede elétrica ("abra este disjuntor", "atualize este medidor") é autenticada por criptografia, para que ninguém consiga falsificá-la. Computadores quânticos vão quebrar a criptografia usada hoje (RSA e curvas elípticas). Por isso o NIST, o órgão que define o padrão usado no mundo inteiro, marcou a data: <b>obsoleta depois de 2030, proibida depois de 2035</b>.</p>
+  <p style="margin-top:12px">O nó: relés de proteção, medidores inteligentes e controladores de usina duram <b>15 a 30 anos</b>, e muitos têm a "fechadura" gravada no próprio chip. Não dá para resolver com atualização de software.</p>
+</div>
+
+<div class="grid2">
+  <div class="panel"><div class="stat">2035</div><div class="statlab">criptografia atual proibida no padrão NIST (IR 8547)</div></div>
+  <div class="panel"><div class="stat">20–40×</div><div class="statlab">maiores são as assinaturas pós-quânticas, pesadas para equipamentos antigos</div></div>
+  <div class="panel"><div class="stat">~3 ms</div><div class="statlab">prazo de alguns comandos de proteção em subestação: a proteção não pode atrasar</div></div>
+  <div class="panel"><div class="stat">0</div><div class="statlab">empresas encontradas fazendo isso para a rede brasileira</div></div>
+</div>
+
+<div class="panel">
+  <h2>Por que atualizar o software não basta</h2>
+  <p>Ao ligar, o equipamento confere a assinatura do próprio software com um código e uma chave gravados de fábrica, em memória que não muda. Se essa "raiz de confiança" só entende a criptografia antiga, um software novo nem é reconhecido, e qualquer "conserto" por software continua conferido pela criptografia que vai ser quebrada. Equipamentos mais novos, com processador sobrando, conseguem ser atualizados. Separar uns dos outros já é parte do trabalho.</p>
+</div>
+
+<div class="panel">
+  <h2>A solução</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div><b>Inventário.</b> <span class="muted">Mapeia cada equipamento da concessionária: que criptografia usa e onde a chave está gravada.</span></div></div>
+    <div class="step"><div class="num">2</div><div><b>Triagem.</b> <span class="muted">Classifica cada um em "atualiza por software", "protege com módulo" ou "precisa trocar", com cronograma pelos desligamentos programados.</span></div></div>
+    <div class="step"><div class="num">3</div><div><b>Módulo Raiz (hardware próprio).</b> <span class="muted">Uma caixa instalada entre o equipamento antigo e a rede, que protege tudo o que entra e sai dele com criptografia pós-quântica, com hardware dedicado para não atrasar os comandos de proteção. Não abre nem altera o equipamento.</span></div></div>
+    <div class="step"><div class="num">4</div><div><b>Gestão de chaves.</b> <span class="muted">Administra as chaves novas de todos os módulos como serviço contínuo.</span></div></div>
+  </div>
+  <div class="diagram">
+    <div class="node">Centro de operação</div><div class="arrow">⟷ rede ⟷</div><div class="node box">Módulo Raiz</div><div class="arrow">⟷</div><div class="node">Relé / medidor antigo</div>
+  </div>
+</div>
+
+<div>
+  <h2>Modelo de negócio</h2>
+  <div class="money">
+    <div class="panel"><b>Avaliação</b><span class="muted">Inventário e triagem por concessionária ou subestação. Produto de entrada e canal de venda do hardware.</span></div>
+    <div class="panel"><b>Hardware</b><span class="muted">Módulo vendido e instalado por subestação. Maior receita, com margem de produto.</span></div>
+    <div class="panel"><b>Recorrente</b><span class="muted">Assinatura anual por módulo para gestão de chaves. Continua depois de 2035.</span></div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Quem paga e por quê</h2>
+  <p>Distribuidoras, transmissoras e geradoras conectadas ao ONS. A pressão vem de regras de cibersegurança (ANEEL e ONS já exigem política de segurança), de seguradoras e de financiadores, que vão exigir prova de que um comando na rede não pode ser falsificado. A troca física leva anos, porque só pode ser feita em desligamentos programados, então o ciclo de compra começa por volta de 2030.</p>
+</div>
+
+<div class="panel">
+  <h2>Quem está perto</h2>
+  <ul>
+    <li><b>SEALSQ</b>: chip com criptografia pós-quântica para dispositivos de energia, voltado a equipamentos novos.</li>
+    <li><b>Landis+Gyr</b>: certificados digitais em medidores, ainda sem medidor pós-quântico.</li>
+    <li><b>Sitehop</b> (Reino Unido): caixa pós-quântica para redes industriais, lançada em 2026, a mais próxima do Módulo Raiz.</li>
+    <li><b>Fabricantes de relé</b>: vão atender obra nova; a base já instalada fica sem dono.</li>
+  </ul>
+</div>
+
+<div class="panel warn">
+  <h2>Riscos</h2>
+  <ul>
+    <li>Fabricantes de equipamentos podem decidir ocupar o espaço da base instalada.</li>
+    <li>Certificações de hardware para subestação e de módulo criptográfico levam anos e capital.</li>
+    <li>Mercado concentrado: poucas dezenas de clientes grandes no Brasil.</li>
+    <li>O Brasil pode adotar o prazo do NIST mais tarde que os EUA e a Europa.</li>
+  </ul>
+</div>
+
+<div class="foot">Tese em desenvolvimento para o case "Invent a company for 2035". Fatos checados por pesquisa com IA em nov/2026: NIST IR 8547, produtos da SEALSQ, Landis+Gyr e Sitehop, regras da ANEEL e do ONS.</div>
+</div></body></html>

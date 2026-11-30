@@ -1,0 +1,214 @@
+<title>Termo ou Raiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: coluna de leitura; duas teses lado a lado só na tabela de comparação; cada tese em seção própria */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#5a6676; --line:#dde2ea;
+  --termo:#1f5f8b; --termo-soft:#e6eff6; --raiz:#6b4fa3; --raiz-soft:#efeaf7;
+  --warn:#9a6a12; --warn-soft:#f8f0de;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10151c; --surface:#171e27; --fg:#e7ecf2; --muted:#9aa7b7; --line:#2a3441;
+  --termo:#7fb6dd; --termo-soft:#1b2b39; --raiz:#b7a2e3; --raiz-soft:#261f35;
+  --warn:#e0b45e; --warn-soft:#2c2414; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10151c; --surface:#171e27; --fg:#e7ecf2; --muted:#9aa7b7; --line:#2a3441;
+  --termo:#7fb6dd; --termo-soft:#1b2b39; --raiz:#b7a2e3; --raiz-soft:#261f35;
+  --warn:#e0b45e; --warn-soft:#2c2414; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,2.8rem)}
+h2{font-size:clamp(1.45rem,4.5vw,1.85rem)}
+h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px;font-weight:600}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:6px}
+.lead{color:var(--muted);font-size:1.05rem}
+header{display:flex;flex-direction:column;gap:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:.85rem;color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--surface)}
+nav a:hover,nav a:focus-visible{border-color:var(--fg);outline:none}
+section{display:flex;flex-direction:column;gap:20px;border-top:1px solid var(--line);padding-top:32px;scroll-margin-top:16px}
+.tag{font-weight:600;font-size:.85rem;letter-spacing:.04em}
+.t{color:var(--termo)} .r{color:var(--raiz)}
+.pitch{font-size:1.1rem;font-weight:500}
+.block{display:flex;flex-direction:column;gap:8px}
+.box{border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.box.t{background:var(--termo-soft);color:var(--fg)} .box.r{background:var(--raiz-soft);color:var(--fg)}
+.box.w{background:var(--warn-soft)} .box.w h3{color:var(--warn)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.flow .row{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.flow .who{font-weight:600}
+.flow .what{color:var(--muted);min-width:0}
+@media (max-width:560px){.flow .row{grid-template-columns:1fr;gap:4px}}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+th.t,th.r{font-size:.8rem}
+th.t{color:var(--termo)} th.r{color:var(--raiz)}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;width:22%}
+.verdict{display:inline-block;font-size:.78rem;font-weight:600;border-radius:999px;padding:1px 9px;margin-right:6px}
+.v-good{background:var(--termo-soft);color:var(--termo)}
+.v-mid{background:var(--warn-soft);color:var(--warn)}
+.v-raiz{background:var(--raiz-soft);color:var(--raiz)}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:20px}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Termo ou Raiz</h1>
+  <p class="lead">As duas teses que sobreviveram à pesquisa de concorrência, já na forma reformulada, para decidir qual vira o case. Primeiro cada uma sozinha, com o modelo de negócio explicado; depois a comparação lado a lado e o que teria de ser verdade para cada uma dar certo.</p>
+  <nav aria-label="Seções"><a href="#termo">Termo</a><a href="#raiz">Raiz Pós-Quântica</a><a href="#comparacao">Comparação</a><a href="#apostas">O que teria de ser verdade</a></nav>
+</header>
+
+<section id="termo">
+  <span class="tag t">Tese 1 · Termo</span>
+  <h2>O preço de referência da inteligência artificial</h2>
+  <p class="pitch">A empresa que publica, todo dia, quanto custa cada "nível" de IA, e que todo contrato do setor passa a usar como referência.</p>
+
+  <div class="block"><h3>O problema, em uma frase</h3>
+    <p>Em 2035, empresas gastam com IA como gastam com energia, mas não existe um preço de referência confiável: cada fornecedor vende "modelos" com nomes diferentes, os preços caem em ritmos diferentes ao longo da vida do modelo, e comprador e vendedor não têm um número neutro para amarrar um contrato.</p>
+  </div>
+
+  <div class="block"><h3>A comparação que explica a empresa</h3>
+    <p>No mercado de petróleo e querosene, quase ninguém negocia na bolsa o produto exato. Uma companhia aérea compra querosene de uma distribuidora num contrato que diz algo como "preço = cotação Platts do mês, mais um ajuste". A Platts não vende querosene, não intermedeia e não garante nada: ela <strong>mede e publica o preço</strong>. Por ser neutra, os dois lados aceitam o número, e ele vira a régua do mercado inteiro, inclusive para bancos e bolsas.</p>
+    <p>A Termo faz isso para IA. Em vez de "querosene de aviação", ela define <strong>níveis de capacidade</strong> (por exemplo: nível A, o que resolve tarefas simples de atendimento; nível C, o que faz análise jurídica com qualidade de especialista), mede diariamente quais modelos entregam cada nível e quanto custa usá-los, e publica o preço de cada nível e a curva esperada para os próximos meses.</p>
+  </div>
+
+  <div class="box t"><h3>Exemplo de contrato em 2035</h3>
+    <p>Um banco contrata um provedor para rodar seus agentes de atendimento por três anos. Em vez de um preço fixo, que vira caro em seis meses, o contrato diz: <em>"o banco paga, a cada mês, o índice Termo do nível B menos 8%, com teto e piso"</em>. Se o mercado cai, o banco paga menos; o provedor sabe que nunca recebe abaixo do piso. Os dois aceitam porque o número não é de nenhum deles.</p>
+  </div>
+
+  <div class="block"><h3>Como a Termo ganha dinheiro</h3>
+    <p>É o mesmo modelo das agências de preço (Platts, Argus) e das empresas de índice (S&amp;P, MSCI). Três fontes de receita:</p>
+  </div>
+  <div class="flow">
+    <div class="row"><div class="who">1. Assinatura de dados</div><div class="what">Quem toma decisão com o preço paga para ver os índices e as curvas todo dia: diretores financeiros e áreas de compras de empresas com muitos agentes, provedores de IA, data centers, bancos e fundos que financiam data centers. Receita recorrente, cobrada por usuário ou por empresa, como um terminal.</div></div>
+    <div class="row"><div class="who">2. Licença do índice</div><div class="what">Quando um contrato usa o índice como referência, alguém paga pelo uso. Uma bolsa que lista um contrato futuro liquidado no índice Termo paga uma taxa por contrato negociado. Um banco que vende uma proteção de preço baseada no índice paga licença. Provedores que escrevem contratos indexados pagam licença por volume. Quanto mais o mercado cresce, mais essa receita cresce, sem a Termo correr risco de preço.</div></div>
+    <div class="row"><div class="who">3. Serviços de avaliação</div><div class="what">Testes independentes para dizer em que nível um modelo específico se encaixa (útil para contratos e para compras corporativas) e ferramentas que dizem a um comprador quando vale mudar tarefas para um nível mais barato.</div></div>
+  </div>
+  <div class="block"><p>Ponto importante: a Termo não compra nem vende IA, não garante contrato e não precisa de licença de bolsa nem de muito capital. O produto é a <strong>metodologia</strong> e a <strong>credibilidade</strong> do número.</p></div>
+
+  <div class="block"><h3>De onde vem o número (a parte técnica)</h3>
+    <ul>
+      <li>Um pacote fixo de tarefas de teste, rodado todo dia em todos os modelos disponíveis, que classifica cada modelo em um nível.</li>
+      <li>Os preços de tabela e, com o tempo, os preços de contratos reais informados pelos participantes, como a Platts coleta negócios fechados.</li>
+      <li>Um modelo da curva de preço que considera que a queda desacelera com a idade do modelo (≈75 vezes por ano logo após o lançamento, ≈4,7 vezes por ano dois anos depois, segundo a Epoch AI).</li>
+      <li>Regras públicas para revisar os níveis quando os testes ficam velhos, porque isso decide se o índice merece confiança.</li>
+    </ul>
+  </div>
+
+  <div class="block"><h3>Quem já está perto</h3>
+    <ul>
+      <li><strong>Bolsas de computação</strong> (CME com Silicon Data, ICE com Ornn, Nodal, Kalshi): negociam o preço da hora de GPU, o "insumo". Isso protege mal quem compra IA, porque o preço por tarefa pode despencar enquanto o da GPU não cai.</li>
+      <li><strong>Silicon Data</strong> já publica um índice de gasto com tokens de modelos de linguagem. É o concorrente mais direto. A diferença da Termo seria medir preço <strong>por nível de qualidade</strong>, e não por token de qualquer modelo, e publicar a curva futura.</li>
+      <li><strong>Compute Exchange</strong> negocia contratos futuros de tokens, ainda sem câmara de garantia.</li>
+    </ul>
+  </div>
+
+  <div class="box w"><h3>Riscos reais</h3>
+    <ul>
+      <li>Definir nível de capacidade é difícil: os modelos melhoram rápido e os testes envelhecem. Se a metodologia for contestável, ninguém usa o índice.</li>
+      <li>Índice é um mercado em que o vencedor leva quase tudo: se a Silicon Data ou uma bolsa grande fizer primeiro, a segunda referência vale pouco.</li>
+      <li>Precisa de adoção dos dois lados. Até ser referência, a receita é pequena.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="raiz">
+  <span class="tag r">Tese 2 · Raiz Pós-Quântica</span>
+  <h2>Preparar a rede elétrica brasileira para a criptografia nova</h2>
+  <p class="pitch">Um serviço que descobre quais equipamentos da rede vão ficar inseguros em 2035, decide o que fazer com cada um e instala a proteção.</p>
+
+  <div class="block"><h3>O problema, em uma frase</h3>
+    <p>A criptografia que garante que um comando na rede elétrica é legítimo vai ser proibida no padrão internacional depois de 2035 (NIST), e boa parte dos equipamentos instalados não consegue trocar de criptografia por atualização de software, porque a "fechadura" está gravada no chip.</p>
+  </div>
+
+  <div class="block"><h3>Por que atualização de software não basta</h3>
+    <p>Ao ligar, o equipamento confere a assinatura do próprio software usando um código e uma chave gravados de fábrica, em memória que não pode ser alterada. Se esse código só entende a criptografia antiga, um software novo assinado com a criptografia nova não é reconhecido, e um "conserto" por software continua sendo conferido pela criptografia antiga. Além disso, as assinaturas novas são de 20 a 40 vezes maiores, e certos comandos de proteção em subestação precisam chegar em cerca de 3 milissegundos. Equipamentos mais novos, com processador e memória sobrando, podem sim ser atualizados. Por isso o primeiro serviço é separar quem dá e quem não dá.</p>
+  </div>
+
+  <div class="block"><h3>O que a empresa faz</h3>
+    <ol>
+      <li><strong>Inventário</strong>: levanta cada equipamento da concessionária, onde está a chave e que criptografia ele usa.</li>
+      <li><strong>Triagem</strong>: classifica em "atualiza por software", "protege com módulo no meio do fio" e "precisa trocar", com um cronograma pelos desligamentos programados.</li>
+      <li><strong>Instalação</strong>: coloca módulos que protegem a comunicação com criptografia nova sem mexer no equipamento, em parceria com fabricantes de chips e de equipamentos.</li>
+      <li><strong>Gestão de chaves</strong>: administra as chaves novas da rede como serviço contínuo.</li>
+    </ol>
+  </div>
+
+  <div class="block"><h3>Como a Raiz ganha dinheiro</h3></div>
+  <div class="flow">
+    <div class="row"><div class="who">1. Projeto de inventário e triagem</div><div class="what">Pago por concessionária ou por subestação, no começo do ciclo (2028–2032). É o produto de entrada.</div></div>
+    <div class="row"><div class="who">2. Instalação</div><div class="what">Pago por equipamento ou subestação protegida. É a maior receita, mas é de projeto, não recorrente.</div></div>
+    <div class="row"><div class="who">3. Gestão de chaves</div><div class="what">Assinatura anual por dispositivo gerenciado. É a parte recorrente, que continua depois de 2035.</div></div>
+  </div>
+  <div class="block"><p>Quem paga: distribuidoras, transmissoras e geradoras ligadas ao ONS, pressionadas por regras de cibersegurança (ANEEL e ONS já exigem política de segurança, ainda sem falar em criptografia pós-quântica), por seguradoras e por financiadores.</p></div>
+
+  <div class="block"><h3>Quem já está perto</h3>
+    <ul>
+      <li><strong>SEALSQ</strong>: chip com criptografia pós-quântica para dispositivos de energia, para equipamentos novos.</li>
+      <li><strong>Landis+Gyr</strong>: certificados digitais em medidores com a SEALSQ; ainda sem medidor pós-quântico.</li>
+      <li><strong>Sitehop</strong>: uma caixa "no meio do fio" com criptografia pós-quântica para redes industriais (2026), a mais próxima do módulo.</li>
+      <li>No Brasil, ninguém encontrado. Os grandes fabricantes de equipamentos de proteção ainda não anunciaram nada nessa linha.</li>
+    </ul>
+  </div>
+
+  <div class="box w"><h3>Riscos reais</h3>
+    <ul>
+      <li>Depende dos fabricantes: ninguém mexe num relé de proteção sem garantia e certificação deles. Os fabricantes podem preferir fazer sozinhos.</li>
+      <li>O mercado é concentrado (poucas dezenas de concessionárias grandes) e a receita principal é de projeto, com começo e fim.</li>
+      <li>Credibilidade técnica: numa conversa com investidores, a defesa exige domínio de criptografia e de proteção de rede elétrica.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="comparacao">
+  <h2>Lado a lado</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Critério</th><th class="t">Termo</th><th class="r">Raiz Pós-Quântica</th></tr></thead>
+    <tbody>
+      <tr><td>Originalidade</td><td><span class="verdict v-good">alta</span>Preço de referência por nível de qualidade não existe; a ideia nasce de um fato pouco conhecido (a queda de preço desacelera).</td><td><span class="verdict v-mid">média</span>Criptografia pós-quântica é tema conhecido; o ângulo "rede elétrica brasileira já instalada" é o diferencial.</td></tr>
+      <tr><td>Por que 2035</td><td><span class="verdict v-mid">médio</span>Depende do gasto com IA ficar grande e estável. É tendência forte, mas não tem data marcada.</td><td><span class="verdict v-good">forte</span>Data dura: proibição no padrão NIST depois de 2035, e a troca física leva anos.</td></tr>
+      <tr><td>Modelo de negócio</td><td><span class="verdict v-good">recorrente</span>Assinatura de dados e licença por contrato, sem risco de preço e com pouco capital.</td><td><span class="verdict v-mid">projeto</span>Receita grande e concentrada em projetos, com uma parte recorrente na gestão de chaves.</td></tr>
+      <tr><td>Tamanho</td><td>Global. Cresce com o mercado de IA. Ainda falta estimar.</td><td>Começa no Brasil, com poucas dezenas de clientes grandes. Exportável para outras redes. Ainda falta estimar.</td></tr>
+      <tr><td>Concorrência</td><td>Silicon Data (índice de tokens) e bolsas de GPU estão perto e podem chegar antes.</td><td>Ninguém no Brasil; fabricantes e empresas de chip podem ocupar o espaço.</td></tr>
+      <tr><td>Maior risco</td><td>A metodologia de "nível" não pegar como referência.</td><td>Dependência dos fabricantes de equipamento.</td></tr>
+      <tr><td>Protótipo no case</td><td><span class="verdict v-good">forte</span>Um índice funcionando de verdade: pacote de testes rodado em modelos reais, preços reais e a curva projetada. Bem técnico e verificável.</td><td><span class="verdict v-mid">simulação</span>Um painel de inventário e triagem com uma rede fictícia; difícil mostrar algo real.</td></tr>
+      <tr><td>História com o processo</td><td>O próprio case comparou Claude e GPT em qualidade e custo. A Termo é a versão industrial do que o processo fez.</td><td>Sem ligação direta com o processo.</td></tr>
+      <tr><td>Ligação com você</td><td>IA aplicada e mercado financeiro, as suas duas trilhas.</td><td>Infraestrutura e engenharia; sem histórico seu na área.</td></tr>
+      <tr><td>Torneio (geral / juiz-autor)</td><td>1º / 1º</td><td>2º / 17º</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="apostas">
+  <h2>O que teria de ser verdade</h2>
+  <div class="block"><h3 class="t">Para a Termo dar certo</h3>
+    <ol>
+      <li>O gasto com IA das empresas fica grande e estável o bastante para que o preço importe no orçamento.</li>
+      <li>Dá para definir níveis de capacidade que comprador e vendedor aceitem como justos, e mantê-los atualizados.</li>
+      <li>A Termo chega a ser a referência antes de a Silicon Data ou uma bolsa grande ocupar o lugar.</li>
+    </ol>
+  </div>
+  <div class="block"><h3 class="r">Para a Raiz dar certo</h3>
+    <ol>
+      <li>O Brasil segue o prazo do NIST, ou as seguradoras e financiadores passam a exigir, antes de 2035.</li>
+      <li>Os fabricantes aceitam parceria em vez de fazer sozinhos.</li>
+      <li>Uma parte grande dos equipamentos instalados não consegue ser atualizada por software.</li>
+    </ol>
+  </div>
+  <div class="box t"><h3>Leitura do Claude</h3><p>A Termo é a mais forte para o case: originalidade alta, modelo de negócio claro e sem capital, um protótipo que funciona de verdade e uma história que fecha com o processo. O ponto fraco dela é o "por que 2035", que precisa ser bem construído. A Raiz tem o melhor "por que 2035" e quase nenhuma concorrência local, mas é mais difícil de mostrar e de defender.</p></div>
+</section>
+
+<footer>Baseado na rodada 2 do motor de ideias e na pesquisa de concorrência de 28/11/2026. Os números da Epoch AI e as datas do NIST foram checados por agentes com busca na web; os tamanhos de mercado ainda não foram estimados.</footer>
+</div>

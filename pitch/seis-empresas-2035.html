@@ -1,0 +1,220 @@
+<title>Seis empresas de 2035</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: uma coluna de leitura (~68ch), uma seção por ideia, caixas só para exemplo e checagem */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#5a6676; --line:#dde2ea;
+  --accent:#1f5f8b; --accent-soft:#e6eff6; --ok:#2f7d4f; --ok-soft:#e7f3ec; --warn:#9a6a12; --warn-soft:#f8f0de;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10151c; --surface:#171e27; --fg:#e7ecf2; --muted:#9aa7b7; --line:#2a3441;
+  --accent:#7fb6dd; --accent-soft:#1c2c3a; --ok:#7cc69a; --ok-soft:#18291f; --warn:#e0b45e; --warn-soft:#2c2414; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10151c; --surface:#171e27; --fg:#e7ecf2; --muted:#9aa7b7; --line:#2a3441;
+  --accent:#7fb6dd; --accent-soft:#1c2c3a; --ok:#7cc69a; --ok-soft:#18291f; --warn:#e0b45e; --warn-soft:#2c2414; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+h1,h2{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,2.8rem)}
+h2{font-size:clamp(1.5rem,4.5vw,1.9rem)}
+h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px;font-weight:600}
+p{margin:0}
+.lead{color:var(--muted);font-size:1.05rem}
+header{display:flex;flex-direction:column;gap:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:.85rem;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--surface)}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:none}
+section{display:flex;flex-direction:column;gap:20px;border-top:1px solid var(--line);padding-top:32px;scroll-margin-top:16px}
+.kicker{display:flex;align-items:baseline;gap:10px;color:var(--accent);font-weight:600;font-size:.85rem;letter-spacing:.04em}
+.rank{font-family:var(--display);font-size:1.4rem;font-variant-numeric:tabular-nums}
+.pitch{font-size:1.1rem;font-weight:500}
+.block{display:flex;flex-direction:column;gap:6px}
+.analogy{border-left:3px solid var(--accent);padding:2px 0 2px 14px;color:var(--fg);font-style:italic}
+.example{background:var(--accent-soft);border-radius:10px;padding:14px 16px}
+.example strong{color:var(--accent)}
+ol.steps{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:6px}
+.check{background:var(--warn-soft);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.check h3{color:var(--warn)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--surface);color:var(--muted);font-variant-numeric:tabular-nums}
+.pill b{color:var(--fg)}
+.glossary{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.glossary dl{margin:0;display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:8px 16px}
+.glossary dt{font-weight:600}
+.glossary dd{margin:0;color:var(--muted);min-width:0}
+@media (max-width:520px){.glossary dl{grid-template-columns:1fr}.glossary dd{margin-bottom:6px}}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:20px}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Seis empresas de 2035</h1>
+  <p class="lead">As seis ideias que saíram no topo da rodada 2, explicadas sem jargão: qual é o problema, um exemplo concreto, por que ele só aparece por volta de 2035, o que a empresa faz e o que a checagem de fatos encontrou. A ordem é a do ranking geral do torneio.</p>
+  <nav aria-label="Ideias">
+    <a href="#termo">1. Termo</a><a href="#raiz">2. Raiz Pós-Quântica</a><a href="#anodo">3. AnodoZero</a><a href="#mandato">4. Mandato</a><a href="#reequilibrio">5. Reequilíbrio</a><a href="#destino">6. Destino</a>
+  </nav>
+</header>
+
+<aside class="glossary" aria-label="Termos que aparecem">
+  <h3>Cinco termos que aparecem abaixo</h3>
+  <dl>
+    <dt>Inferência</dt><dd>Cada vez que um modelo de IA responde ou age, ele gasta computação. Empresas pagam por isso como pagam energia: por uso.</dd>
+    <dt>Contrato futuro</dt><dd>Acordo de comprar algo amanhã a um preço fixado hoje. Companhias aéreas fazem isso com combustível para não serem pegas por uma alta.</dd>
+    <dt>Pix Automático</dt><dd>Débito automático via Pix: você autoriza uma empresa a puxar todo mês até um valor máximo.</dd>
+    <dt>IBS e CBS</dt><dd>Os novos impostos sobre consumo da reforma tributária. Substituem PIS, Cofins, ICMS e ISS aos poucos, de 2027 a 2033.</dd>
+    <dt>CBAM</dt><dd>Taxa que a União Europeia cobra na fronteira pelo carbono emitido na produção de aço, alumínio e outros produtos importados.</dd>
+  </dl>
+</aside>
+
+<section id="termo">
+  <div class="kicker"><span class="rank">1</span><span>Termo · economia dos agentes de IA</span></div>
+  <h2>Contratos futuros de inteligência artificial</h2>
+  <p class="pitch">Uma bolsa onde empresas travam hoje o preço da IA que vão usar nos próximos anos.</p>
+  <p class="analogy">Como a companhia aérea que trava o preço do querosene, só que o "combustível" é IA.</p>
+  <div class="block"><h3>O problema</h3>
+    <p>Em 2035, um banco ou um varejista roda milhares de agentes de IA o tempo todo. O gasto com IA vira um custo grande e recorrente, como energia. Para ter previsibilidade, essas empresas fecham contratos de vários anos com os fornecedores.</p>
+    <p>O detalhe que quase ninguém percebe: o preço de um mesmo nível de IA cai muito rápido logo depois do lançamento (cerca de 75 vezes em um ano) e bem mais devagar depois (cerca de 4,7 vezes por ano, dois anos depois). Quem fecha contrato imaginando uma queda constante erra feio. O comprador trava um preço que parecia barato e vira caro. O fornecedor, que precisa construir data center antes de vender, não sabe quanto cobrar adiantado.</p>
+  </div>
+  <div class="example"><strong>Exemplo.</strong> Uma rede de varejo assina em 2035 um contrato de três anos para o atendimento por agentes, a um preço fixo por volume. No segundo ano, o mesmo nível de IA custa uma fração disso no mercado, e ela continua presa ao preço antigo. No sentido contrário, um data center vende capacidade barata demais porque usou a curva errada.</div>
+  <div class="block"><h3>Por que só em 2035</h3>
+    <p>Hoje o uso de agentes é pequeno e instável. Em 2035 ele é grande e constante o bastante para justificar proteção de preço, como aconteceu com energia. E a curva de queda que "desacelera com a idade" já foi medida (Epoch AI) e só fica relevante quando há muito dinheiro em jogo.</p>
+  </div>
+  <div class="block"><h3>A solução: o que a empresa faz</h3>
+    <ol class="steps">
+      <li>Cria contratos padronizados por <strong>nível de capacidade</strong> (medido por um pacote de testes), e não pelo nome de um modelo, que some em meses.</li>
+      <li>Publica a curva de preço futuro desses níveis, já considerando que a queda desacelera com o tempo.</li>
+      <li>Faz o papel de câmara: junta comprador e fornecedor e garante o contrato com margem, como uma bolsa.</li>
+      <li>Avisa quando vale mover tarefas para um nível mais antigo e mais barato.</li>
+    </ol>
+  </div>
+  <div class="block"><h3>Quem paga</h3><p>Diretores financeiros de empresas com muitos agentes (proteção e previsibilidade) e fornecedores e data centers (vender capacidade adiantada a um preço crível). Receita por taxa sobre contrato e pela venda dos dados da curva.</p></div>
+  <div class="check"><h3>O que a checagem encontrou</h3><p>Os números de queda de preço estão corretos. Já existem contratos futuros de "hora de GPU" (CME, ICE), mas ninguém faz por nível de capacidade de IA. A empresa se posicionaria como uma camada em cima desses índices. A objeção previsível é "se o preço só cai, quem quer se proteger?", e a resposta é a mesma da energia: quem tem consumo grande quer custo previsível, e o fornecedor precisa vender adiantado para financiar a obra.</p></div>
+  <div class="pills"><span class="pill">Geral <b>1º</b></span><span class="pill">Juízes Claude <b>2º</b></span><span class="pill">Juízes GPT <b>6º</b></span><span class="pill">Juiz-autor <b>1º</b></span></div>
+</section>
+
+<section id="raiz">
+  <div class="kicker"><span class="rank">2</span><span>Raiz Pós-Quântica · infraestrutura</span></div>
+  <h2>Trocar as fechaduras digitais da rede elétrica</h2>
+  <p class="pitch">Uma empresa que protege equipamentos antigos da rede elétrica contra a quebra da criptografia atual.</p>
+  <p class="analogy">Como um prédio que descobre que a chave de todas as portas vai ser copiável, mas as fechaduras são soldadas na parede.</p>
+  <div class="block"><h3>O problema</h3>
+    <p>Os equipamentos da rede elétrica (relés de subestação, medidores inteligentes, controladores de usina) usam criptografia para ter certeza de que uma ordem como "desligue este trecho" ou uma atualização veio de quem diz ter vindo. Computadores quânticos vão conseguir quebrar esse tipo de criptografia. Por isso o NIST, o órgão americano que define o padrão usado no mundo todo, marcou a data: ela fica obsoleta depois de 2030 e proibida depois de 2035.</p>
+    <p>A dificuldade: muitos desses equipamentos têm a chave gravada no próprio chip e duram de 20 a 30 anos. Não dá para resolver com atualização de software. E até 2035 a rede brasileira terá milhões de dispositivos conectados a mais, como solar no telhado e baterias.</p>
+  </div>
+  <div class="example"><strong>Exemplo.</strong> Uma distribuidora tem milhares de medidores e relés instalados em 2020. Em 2035, a seguradora e o banco que financia a empresa exigem provar que ninguém consegue falsificar um comando de desligamento. Os equipamentos não aceitam nova criptografia por software: precisam ser envolvidos por um módulo novo ou trocados.</div>
+  <div class="block"><h3>Por que só em 2035</h3><p>A proibição tem data (2035), e a troca física leva anos, porque só pode ser feita nos desligamentos programados. Isso vira um grande programa de investimento entre 2030 e 2035.</p></div>
+  <div class="block"><h3>A solução: o que a empresa faz</h3>
+    <ol class="steps">
+      <li>Instala um módulo "no meio do fio" que protege a comunicação com criptografia nova, sem trocar o equipamento.</li>
+      <li>Fabrica uma placa de segurança para os modelos de medidor e relé mais comuns.</li>
+      <li>Reassina os softwares dos equipamentos com a criptografia nova.</li>
+      <li>Mantém equipes que fazem a troca física durante os desligamentos programados.</li>
+    </ol>
+  </div>
+  <div class="block"><h3>Quem paga</h3><p>Distribuidoras, transmissoras e geradoras, pressionadas por regras de cibersegurança, seguradoras e financiadores. Cobra por equipamento ou subestação protegida, mais uma assinatura de gestão das chaves.</p></div>
+  <div class="check"><h3>O que a checagem encontrou</h3><p>As datas do NIST estão confirmadas, e o módulo "no meio do fio" é tecnicamente viável. Há empresas de criptografia para medidores e de segurança em subestação, mas ninguém com equipe de troca em campo. É diferente da ideia recusada na rodada 1: aquela era descobrir criptografia velha em software, esta é trocar hardware físico com prazo.</p></div>
+  <div class="pills"><span class="pill">Geral <b>2º</b></span><span class="pill">Juízes Claude <b>1º</b></span><span class="pill">Juízes GPT <b>1º</b></span><span class="pill">Juiz-autor <b>17º</b></span></div>
+</section>
+
+<section id="anodo">
+  <div class="kicker"><span class="rank">3</span><span>AnodoZero · indústria e comércio exterior</span></div>
+  <h2>O alumínio limpo que ainda paga imposto de carbono</h2>
+  <p class="pitch">Uma empresa que corta a emissão que sobra no alumínio brasileiro e é paga com o imposto europeu que o cliente deixa de pagar.</p>
+  <p class="analogy">Como um carro elétrico que ainda paga multa de poluição por causa do desgaste dos pneus: trocar a bateria não resolve.</p>
+  <div class="block"><h3>O problema</h3>
+    <p>Para fabricar alumínio, passa-se muita corrente elétrica por um banho de minério. No Brasil essa eletricidade é de hidrelétrica, limpa. Mas o processo consome blocos de carbono (os ânodos), que viram CO₂, e às vezes dá uma falha chamada "efeito anódico", que solta gases milhares de vezes piores que o CO₂. Energia limpa não resolve nenhum dos dois.</p>
+    <p>A Europa passou a cobrar na fronteira pelo carbono emitido na produção do que importa (o CBAM). O desconto que suaviza essa cobrança acaba em 2034, então em 2035 a conta chega cheia para quem exporta alumínio para lá.</p>
+  </div>
+  <div class="example"><strong>Exemplo.</strong> Uma fundição brasileira vende alumínio para a Europa. Ela se considera "verde" por usar hidrelétrica, mas em 2035 o comprador europeu paga uma taxa por cada tonelada por causa do ânodo, e passa a pedir desconto ou troca de fornecedor.</div>
+  <div class="block"><h3>Por que só em 2035</h3><p>A cobrança europeia sobe aos poucos até 2034. Em 2035 ela é integral pela primeira vez, e a emissão do ânodo é a única que sobra para uma fábrica que já usa energia limpa.</p></div>
+  <div class="block"><h3>A solução: o que a empresa faz</h3>
+    <ol class="steps">
+      <li>Instala controle do efeito anódico (sensores e software que detectam e cortam a falha), o ganho mais rápido.</li>
+      <li>Depois, troca as cubas por ânodos inertes, que não viram CO₂, quando essa tecnologia estiver madura.</li>
+      <li>Financia a obra sem o cliente investir e recebe uma parte do imposto evitado por tonelada.</li>
+      <li>Gera o dado de emissão por embarque que o importador europeu é obrigado a declarar.</li>
+    </ol>
+  </div>
+  <div class="block"><h3>Quem paga</h3><p>Fundições e exportadores de alumínio que vendem para a Europa, com uma parte da economia de imposto por tonelada.</p></div>
+  <div class="check"><h3>O que a checagem encontrou</h3><p>A cobrança europeia cobre de fato o CO₂ e esses gases do processo, e o fim do desconto em 2034 está certo. O ânodo inerte (projeto ELYSIS, da Alcoa e da Rio Tinto) só deve estar maduro por volta de 2030, e a queda das exportações para a Europa em 2026 foi parcialmente revertida. Por isso a empresa começa pelo controle do efeito anódico e pelos dados verificados.</p></div>
+  <div class="pills"><span class="pill">Geral <b>3º</b></span><span class="pill">Juízes Claude <b>3º</b></span><span class="pill">Juízes GPT <b>2º</b></span><span class="pill">Juiz-autor <b>7º</b></span></div>
+</section>
+
+<section id="mandato">
+  <div class="kicker"><span class="rank">4</span><span>Mandato · agentes de IA e crédito</span></div>
+  <h2>O extrato que soma todos os débitos automáticos</h2>
+  <p class="pitch">Um painel no banco que mostra quanto do salário já está prometido em débitos automáticos criados por agentes, e põe um teto.</p>
+  <p class="analogy">Como várias pessoas com cartão adicional da mesma conta: cada uma respeita o próprio limite, ninguém vê o total.</p>
+  <div class="block"><h3>O problema</h3>
+    <p>A partir de julho de 2027, o Pix Automático passa a funcionar na conta-salário. Em 2035, os assistentes de IA das pessoas assinam, renovam e ajustam serviços por elas: escola, plano de saúde, academia, parcelas, assinaturas. Cada um cria uma autorização de débito com seu próprio valor máximo.</p>
+    <p>Ninguém vê a soma. Os tetos somados passam do salário, e no dia do pagamento os débitos entram na ordem em que chegam, não na ordem de importância. O Registrato do Banco Central mostra empréstimos, não essas autorizações.</p>
+  </div>
+  <div class="example"><strong>Exemplo.</strong> Salário de R$ 4.000. Escola até R$ 1.200, plano até R$ 900, três parcelas somando R$ 1.300, academia, streaming e outros: os tetos somam mais de R$ 4.000. No dia 5, o streaming e a parcela entram antes, o aluguel volta e a pessoa cai no cheque especial sem entender por quê.</div>
+  <div class="block"><h3>Por que só em 2035</h3><p>O Pix Automático na conta-salário só começa em 2027 e o Pix segue como meio de pagamento dominante. Com agentes criando autorizações quase de graça, o número delas por pessoa explode, e não existe visão oficial do total.</p></div>
+  <div class="block"><h3>A solução: o que a empresa faz</h3>
+    <ol class="steps">
+      <li>Lê todas as autorizações ativas da pessoa, em todos os bancos, via Open Finance (com o consentimento dela).</li>
+      <li>Mostra a soma dos tetos contra a renda esperada.</li>
+      <li>Deixa a pessoa, ou o agente dela, definir um envelope, por exemplo "débitos automáticos somados até 60% do salário".</li>
+      <li>Uma autorização nova que estoura o envelope fica esperando aprovação humana.</li>
+    </ol>
+  </div>
+  <div class="block"><h3>Quem paga</h3><p>Os bancos que recebem o salário, porque o atropelo de débitos gera cheque especial inadimplente, reclamação e perda de cliente. As plataformas de agentes também pagam para se conectar, para que os débitos delas não sejam os que voltam.</p></div>
+  <div class="check"><h3>O que a checagem encontrou</h3><p>A data de 2027 está confirmada, e as autorizações já passam pelo Open Finance, então a visão agregada é viável. A ideia original incluía ordenar os débitos entre bancos diferentes, o que não está provado. A recomendação é ficar com a visão do total e o envelope. Não foi encontrado ninguém fazendo isso.</p></div>
+  <div class="pills"><span class="pill">Geral <b>4º</b></span><span class="pill">Juízes Claude <b>11º</b></span><span class="pill">Juízes GPT <b>4º</b></span><span class="pill">Juiz-autor <b>2º</b></span></div>
+</section>
+
+<section id="reequilibrio">
+  <div class="kicker"><span class="rank">5</span><span>Reequilíbrio · reforma tributária</span></div>
+  <h2>Recalcular os contratos longos depois da reforma</h2>
+  <p class="pitch">Um motor que recalcula quanto cada concessão ganhou ou perdeu com a troca de impostos e propõe o ajuste.</p>
+  <p class="analogy">Como um aluguel de 20 anos calculado com um imposto que deixou de existir no meio do caminho: alguém está pagando a mais.</p>
+  <div class="block"><h3>O problema</h3>
+    <p>Concessões de rodovia, saneamento e energia, PPPs e contratos longos assinados antes de 2027 vão até 2040 ou mais. O pedágio ou a tarifa foi calculado com os impostos antigos (PIS, Cofins, ICMS, ISS). A reforma troca todos eles por IBS e CBS, aos poucos, entre 2027 e 2033.</p>
+    <p>Cada contrato passa a ter um caixa diferente do previsto: uma parte ganhou, outra perdeu, e a lei manda "reequilibrar" o contrato, ajustando tarifa ou prazo. São centenas de casos, e cada um exige recalcular o contrato inteiro, ano a ano, em dois cenários.</p>
+  </div>
+  <div class="example"><strong>Exemplo.</strong> Uma rodovia concedida em 2022 tinha o pedágio calculado com PIS, Cofins e ISS. Em 2034 ela paga IBS e CBS, com outros créditos. A concessionária diz que perdeu e pede aumento; a agência acha que ela ganhou. Ninguém tem uma conta que os dois aceitem.</div>
+  <div class="block"><h3>Por que só em 2035</h3><p>A diferença só fica completa depois de 2033, quando o sistema novo vale por inteiro. Antes disso, cada ano da transição muda a conta.</p></div>
+  <div class="block"><h3>A solução: o que a empresa faz</h3>
+    <ol class="steps">
+      <li>Roda o fluxo de caixa de cada contrato nos dois mundos (impostos antigos e novos), ano a ano, incluindo créditos ganhos e perdidos.</li>
+      <li>Gera um pedido ou uma defesa de reequilíbrio padronizada.</li>
+      <li>Oferece um método comum que as agências podem adotar para resolver muitos casos de uma vez.</li>
+    </ol>
+  </div>
+  <div class="block"><h3>Quem paga</h3><p>Concessionárias e os bancos que as financiam, agências reguladoras que precisam de números defensáveis e fundos que financiam disputas de arbitragem.</p></div>
+  <div class="check"><h3>O que a checagem encontrou</h3><p>A lei complementar da reforma já prevê o reequilíbrio, e a ANTT já está criando um método para rodovias. Grandes escritórios de advocacia estão nesse mercado. A empresa só se sustenta como a calculadora neutra das disputas e dos acordos em lote, e não como a base jurídica.</p></div>
+  <div class="pills"><span class="pill">Geral <b>5º</b></span><span class="pill">Juízes Claude <b>6º</b></span><span class="pill">Juízes GPT <b>5º</b></span><span class="pill">Juiz-autor <b>12º</b></span></div>
+</section>
+
+<section id="destino">
+  <div class="kicker"><span class="rank">6</span><span>Destino · reforma tributária e municípios</span></div>
+  <h2>Achar o imposto que foi parar na cidade errada</h2>
+  <p class="pitch">Uma auditoria que mostra às prefeituras quanto de IBS elas deveriam receber e não estão recebendo.</p>
+  <p class="analogy">Como uma encomenda entregue no endereço errado: o dinheiro existe, mas chega na casa do vizinho.</p>
+  <div class="block"><h3>O problema</h3>
+    <p>Hoje a prefeitura cobra o ISS diretamente. Em 2033 o ISS acaba, e o IBS que o substitui é arrecadado de forma central e dividido pelo "princípio do destino": a receita vai para a cidade onde o consumo acontece. Quem faz a divisão é o Comitê Gestor do IBS.</p>
+    <p>Se a nota tem o endereço errado, se um serviço remoto é registrado na sede da empresa ou se uma plataforma usa um endereço padrão, a receita vai para outra cidade. E a prefeitura não consegue ver isso.</p>
+  </div>
+  <div class="example"><strong>Exemplo.</strong> Uma cidade média tem milhares de assinantes de um serviço digital, mas a empresa registra todas as vendas no endereço da sede, em uma capital. O IBS desse consumo vai para a capital, e a cidade média recebe menos do que deveria, todo mês, sem saber.</div>
+  <div class="block"><h3>Por que só em 2035</h3><p>Até 2033 as cidades ainda cobram o ISS por conta própria. Em 2035 o IBS é a principal receita de serviços delas, e os erros de atribuição já tiveram dois anos para se acumular.</p></div>
+  <div class="block"><h3>A solução: o que a empresa faz</h3>
+    <ol class="steps">
+      <li>Estima quanto cada cidade deveria receber a partir de sinais independentes: população, consumo de energia, celulares, entregas, empresas registradas.</li>
+      <li>Compara com o que ela de fato recebeu.</li>
+      <li>Aponta os setores e os grandes contribuintes em que a atribuição desvia.</li>
+      <li>Prepara a contestação formal ao Comitê Gestor.</li>
+    </ol>
+  </div>
+  <div class="block"><h3>Quem paga</h3><p>Prefeituras e associações de municípios, com um percentual do que for recuperado. Os estados podem contratar o mesmo serviço para a parte deles.</p></div>
+  <div class="check"><h3>O que a checagem encontrou</h3><p>O princípio do destino e o fim do ISS em 2033 estão confirmados. A objeção é que a divisão segue os dados das notas, e uma estimativa não prova erro. Então o produto são alertas de anomalia que orientam uma contestação documentada, e não a prova em si. As regras detalhadas de divisão não foram verificadas.</p></div>
+  <div class="pills"><span class="pill">Geral <b>6º</b></span><span class="pill">Juízes Claude <b>10º</b></span><span class="pill">Juízes GPT <b>3º</b></span><span class="pill">Juiz-autor <b>9º</b></span></div>
+</section>
+
+<footer>Rankings do torneio da rodada 2: 21 ideias, 9 juízes (4 papéis no Claude, 4 no GPT e um juiz que imita o gosto do autor) e 702 comparações em par. "Geral" é a média de todos. As checagens de fatos foram feitas por agentes com busca na web e podem ter imprecisões.</footer>
+</div>

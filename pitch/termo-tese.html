@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#0f1420;--panel:#161d2c;--line:#283246;--fg:#eef2f8;--muted:#a3afc2;--acc:#7fc4e8;--acc2:#b9d9a8;--warn:#e9bb67}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;font-size:21px;line-height:1.5;width:900px}
+.page{padding:56px 52px 48px;display:flex;flex-direction:column;gap:30px}
+.eyebrow{color:var(--acc);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:15px}
+h1{font-family:Fraunces,Georgia,serif;font-size:54px;line-height:1.05;margin:10px 0 14px}
+.sub{font-size:24px;color:var(--muted);max-width:760px}
+h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc2);margin:0 0 10px;font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+p{margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stat{font-family:Fraunces,Georgia,serif;font-size:40px;color:var(--acc);line-height:1}
+.statlab{color:var(--muted);font-size:17px;margin-top:6px}
+ol,ul{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:8px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.num{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#0d1a24;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:19px}
+.steps{display:flex;flex-direction:column;gap:16px}
+.steps b{color:var(--fg)}
+.muted{color:var(--muted)}
+.diagram{display:flex;align-items:center;gap:10px;font-size:17px;margin-top:14px}
+.node{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#1d2638;text-align:center}
+.node.box{border-color:var(--acc);color:var(--acc);font-weight:600}
+.arrow{color:var(--muted)}
+.money{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.money .panel{padding:18px 18px}
+.money b{display:block;color:var(--acc);margin-bottom:4px}
+.warn h2{color:var(--warn)}
+.foot{color:var(--muted);font-size:15px;border-top:1px solid var(--line);padding-top:16px}
+</style></head><body><div class="page">
+
+<div>
+  <div class="eyebrow">Tese · empresa de 2035</div>
+  <h1>Termo</h1>
+  <p class="sub">O preço de referência da inteligência artificial: a empresa que mede e publica, todo dia, quanto custa cada nível de IA, e que os contratos do setor passam a usar como régua.</p>
+</div>
+
+<div class="panel">
+  <h2>O problema</h2>
+  <p>Em 2035, bancos, varejistas e empresas de serviço rodam milhares de agentes de IA o tempo todo. O gasto com IA vira um custo grande e recorrente, como energia, e essas empresas querem contratos de vários anos para ter previsibilidade.</p>
+  <p style="margin-top:12px">Só que não existe um preço de referência confiável. Cada fornecedor vende "modelos" com nomes diferentes, que somem em meses. E o preço de um mesmo nível de IA cai muito rápido logo depois do lançamento e bem mais devagar depois. Quem fecha contrato supondo uma queda constante erra: o comprador trava um preço que vira caro, e o fornecedor, que constrói data center antes de vender, não sabe quanto cobrar adiantado.</p>
+</div>
+
+<div class="grid2">
+  <div class="panel"><div class="stat">~75×</div><div class="statlab">queda de preço por ano de um nível de IA de ponta, logo após o lançamento (Epoch AI)</div></div>
+  <div class="panel"><div class="stat">~4,7×</div><div class="statlab">queda por ano do mesmo nível dois anos depois: a curva desacelera com a idade</div></div>
+  <div class="panel"><div class="stat">2026</div><div class="statlab">bolsas (CME, ICE) anunciam contratos futuros de hora de GPU: o mercado está se formando</div></div>
+  <div class="panel"><div class="stat">0</div><div class="statlab">índices encontrados que medem o preço por nível de qualidade da IA</div></div>
+</div>
+
+<div class="panel">
+  <h2>A comparação que explica a empresa</h2>
+  <p>Uma companhia aérea não compra querosene na bolsa. Ela compra de uma distribuidora num contrato que diz algo como <b>"preço = cotação Platts do mês, mais um ajuste"</b>. A Platts não vende querosene, não intermedeia e não garante nada: ela mede e publica o preço. Por ser neutra, os dois lados aceitam o número, e ele vira a régua de contratos, bancos e bolsas.</p>
+  <p style="margin-top:12px">A Termo faz isso para IA. Em vez de "querosene de aviação", ela define <b>níveis de capacidade</b> (nível A: tarefas simples de atendimento; nível C: análise com qualidade de especialista), mede quais modelos entregam cada nível e quanto custam, e publica o preço de cada nível e a curva esperada para os próximos meses.</p>
+</div>
+
+<div class="panel">
+  <h2>Como funciona</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div><b>Níveis de capacidade.</b> <span class="muted">Um pacote fixo de tarefas de teste, rodado todo dia em todos os modelos disponíveis, classifica cada modelo em um nível, sem depender do nome comercial.</span></div></div>
+    <div class="step"><div class="num">2</div><div><b>Preço observado.</b> <span class="muted">Preços de tabela e, com o tempo, preços de contratos reais informados pelos participantes, como uma agência de preços coleta negócios fechados.</span></div></div>
+    <div class="step"><div class="num">3</div><div><b>Curva futura.</b> <span class="muted">Um modelo da curva de preço de cada nível que considera que a queda desacelera com a idade do modelo.</span></div></div>
+    <div class="step"><div class="num">4</div><div><b>Regras públicas.</b> <span class="muted">Metodologia aberta para revisar os níveis quando os testes envelhecem. É isso que faz o índice merecer confiança.</span></div></div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Exemplo de contrato em 2035</h2>
+  <p>Um banco contrata um provedor para rodar seus agentes de atendimento por três anos. Em vez de um preço fixo, que vira caro em seis meses, o contrato diz: <b>"o banco paga, a cada mês, o índice Termo do nível B menos 8%, com teto e piso"</b>. Se o mercado cai, o banco paga menos; o provedor nunca recebe abaixo do piso. Os dois aceitam porque o número não é de nenhum deles.</p>
+  <div class="diagram">
+    <div class="node">Banco (compra IA)</div><div class="arrow">⟷ contrato ⟷</div><div class="node">Provedor de IA</div><div class="arrow">⟵ referência</div><div class="node box">Índice Termo</div>
+  </div>
+</div>
+
+<div>
+  <h2>Modelo de negócio</h2>
+  <div class="money">
+    <div class="panel"><b>Dados</b><span class="muted">Assinatura dos índices e curvas diárias: áreas financeiras e de compras, provedores, data centers e quem financia data center.</span></div>
+    <div class="panel"><b>Licença</b><span class="muted">Taxa por contrato negociado em bolsa ou banco que use o índice, e licença por volume em contratos indexados.</span></div>
+    <div class="panel"><b>Avaliação</b><span class="muted">Classificação independente de um modelo em um nível e ferramenta que diz quando migrar para um nível mais barato.</span></div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Por que é um bom negócio</h2>
+  <ul>
+    <li>A Termo não compra nem vende IA, não garante contratos e não corre risco de preço: o produto é a metodologia e a credibilidade do número.</li>
+    <li>Pouco capital e receita recorrente, como as agências de preço (Platts, Argus) e as empresas de índice (S&amp;P, MSCI).</li>
+    <li>Cresce junto com o mercado: cada contrato novo que usa o índice gera receita de licença.</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <h2>Quem está perto</h2>
+  <ul>
+    <li><b>Bolsas de computação</b> (CME com Silicon Data, ICE com Ornn, Nodal, Kalshi): negociam o preço da hora de GPU, o insumo. Protege mal quem compra IA, porque o preço por tarefa pode despencar enquanto o da GPU não cai.</li>
+    <li><b>Silicon Data</b>: já publica um índice de gasto com tokens de modelos de linguagem. É o concorrente mais direto; a Termo mede preço por nível de qualidade e publica a curva futura.</li>
+    <li><b>Compute Exchange</b>: negocia contratos futuros de tokens, ainda sem câmara de garantia.</li>
+    <li><b>Contratos diretos</b> (capacidade reservada de Microsoft, Amazon, Anthropic): existem, mas cada um com preço próprio e sem referência comum.</li>
+  </ul>
+</div>
+
+<div class="panel warn">
+  <h2>Riscos</h2>
+  <ul>
+    <li>Definir "nível de capacidade" é difícil: os modelos melhoram rápido e os testes envelhecem. Metodologia contestável não vira referência.</li>
+    <li>Índice é um mercado em que o primeiro a virar referência leva quase tudo; Silicon Data ou uma bolsa grande podem chegar antes.</li>
+    <li>Depende de o gasto com IA ficar grande e estável o bastante para o preço importar no orçamento.</li>
+    <li>Até virar referência, a receita é pequena.</li>
+  </ul>
+</div>
+
+<div class="foot">Tese em desenvolvimento para o case "Invent a company for 2035". Fatos checados por pesquisa com IA em nov/2026: dados de preço da Epoch AI, anúncios da CME/Silicon Data e da ICE/Ornn, índice de tokens da Silicon Data, Compute Exchange.</div>
+</div></body></html>
