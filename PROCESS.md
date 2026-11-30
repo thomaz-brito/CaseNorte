@@ -118,3 +118,7 @@
   deliberately plain (printed memo, serif, one accent) after the review that the earlier pitch looked AI-generic. DataJud public
   API opened in the environment and reached with the public key; the cluster was overloaded (search queue full, shards
   rejected), so no data pulled yet; retry later with small, filtered queries per court.
+- 2026-11-30 — Second outside review (same friend) on the one-page brief: become a small-claims law firm with financing built in
+  (own data, own origination). The human disagreed (it demotes the core idea). Considered and dropped: OAB rules (only lawyers own
+  firms), the predatory-litigation profile, conflict of interest. Kept his underlying point as viability: origination through
+  partner lawyers. Thesis decided.

@@ -1,10 +1,11 @@
 # Status (2026-11-30, end of session)
 
-**PIVOT (2026-11-30).** A friend's review: Raiz reads as a thesis the author found rather than believes; he has no edge or
-standing in grid security; copy and design look AI-generic. The human agrees. New direction: an AI thesis built on a belief of his
-own (candidate frames from the review: capturing the "boundary conditions" a superintelligence needs; culture as incomplete
-information). Viability study stays basic (who pays, how much, market size), not a full CAPEX/OPEX plan. Raiz is parked.
-Deadline 2026-12-04 23:59 BRT (target 18:00). He has exams on 30/11, 01/12 and 02/12.
+**THESIS DECIDED (2026-11-30): advance payment on small legal claims** (the human's idea). Brief: `pitch/microcausas-tese.html`;
+landscape: `data/landscape/microcausas.md`. Buy the claim once the lawsuit exists (before or after judgment), against large solvent
+defendants; 2035 change = lower variance between judges + time to payment predictable from data (DataJud). Origination through
+lawyers is a viability detail, not the core (his call). A law-firm model was considered and dropped (OAB ownership rules, predatory
+litigation profile, conflict of interest). Raiz is parked. Next: company name (his), site, demo, process page, video.
+DataJud public API is allowed in the environment and authenticates, but its cluster was overloaded twice on 2026-11-30.
 
 ## What exists now (reusable whatever the pivot)
 - **Site v2 live:** https://thomaz-brito.github.io/CaseNorte/ (source `site/`, Vite; push to `main` deploys via
