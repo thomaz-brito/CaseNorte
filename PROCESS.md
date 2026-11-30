@@ -74,3 +74,13 @@
   anode-effect control is mature and owned by 2-3 smelters → kill. Mandate ledger: banks already list/cancel their own mandates;
   cross-bank read scope not found → weak. Contract rebalancing: legal route exists, one-off 2027-33 wave → weak. IBS destination
   audit: 80-90% of municipal IBS stays tied to 2019-26 history; destination drives ~10% in 2033 → weak before ~2040.
+- 2026-11-30 — Thesis chosen by the human: **Raiz** (post-quantum retrofit of the installed grid). Framing, his: it is 2035 and he
+  is launching the company; the site is the launch page, with 2027-2035 marked as fiction and earlier facts sourced. Before building
+  the demo, measured the claim it rests on (Node, @noble/post-quantum): ML-DSA-44 sign ~4.8 ms, verify ~1.1 ms, 2,420-byte
+  signature vs 64 for ECDSA, so one PQ signature already exceeds a 3 ms trip budget on a server CPU (~60 ms on an STM32 per wolfSSL).
+  Correction caught while designing the demo: IEC 62351-6 authenticates GOOSE frames with a symmetric HMAC, which quantum does not
+  break; the exposure is the classical key distribution (and firmware signing). The demo was built around that, not around
+  "signing every frame with ML-DSA", which a protection engineer would reject.
+- 2026-11-30 — Site v1 (`site/`, Vite, deployed to GitHub Pages): launch page + live attack demo with real ECDH / ML-KEM-768 / AES-GCM /
+  HMAC in the browser (only the quantum break is simulated, and says so) + benchmark run in the visitor's browser in a Web Worker.
+  Tested with Playwright on desktop and 390 px mobile: attack accepted in the classical scenario, rejected behind the module.

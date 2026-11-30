@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .cache/
 share/
+site/node_modules/
+site/dist/
