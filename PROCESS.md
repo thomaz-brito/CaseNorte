@@ -109,3 +109,8 @@
   First check: lawyers are partial by design; Brazilian judges may order evidence (CPC art. 370) but face 75.5M pending cases
   (CNJ, end of 2025); Brazilian ODR startups (Resolva AI, Justto, KOR) and consumidor.gov.br close settlements, they do not audit
   context; litigation AI tools serve one side. No neutral two-sided context auditor found in a short search.
+- 2026-11-30 — New thesis from the human, after he killed "neutral record" (no clear reason to pay, let alone recurring): advance
+  payment on small legal claims. Combines his receivables background, his belief that AI removes human noise from courts, and his
+  habit of thinking in expected value. He corrected my claim that equal pricing kills the spread (it removes only the information
+  premium; the edge moves to origination and cost of funding) and reframed the 2035 change as predictability of time, not speed.
+  Landscape: `data/landscape/microcausas.md` (gap real outside airlines; legal and backlash risks; post-judgment shape proposed).
