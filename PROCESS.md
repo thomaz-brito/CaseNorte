@@ -114,3 +114,7 @@
   habit of thinking in expected value. He corrected my claim that equal pricing kills the spread (it removes only the information
   premium; the edge moves to origination and cost of funding) and reframed the 2035 change as predictability of time, not speed.
   Landscape: `data/landscape/microcausas.md` (gap real outside airlines; legal and backlash risks; post-judgment shape proposed).
+- 2026-11-30 — Thesis brief for outside review (`pitch/microcausas-tese.html` → A4 PDF via `pitch/pdf-a4.js`). Design
+  deliberately plain (printed memo, serif, one accent) after the review that the earlier pitch looked AI-generic. DataJud public
+  API opened in the environment and reached with the public key; the cluster was overloaded (search queue full, shards
+  rejected), so no data pulled yet; retry later with small, filtered queries per court.
