@@ -63,7 +63,7 @@ $$('.h2[data-split]').forEach((h) => {
 if (!reduce) {
   $$('.plist li, .acc details, .sim__lead, .law__copy p, .law__copy .btn').forEach((el) =>
     gsap.from(el, { y: 26, opacity: 0, scrollTrigger: { trigger: el, start: 'top 88%' } }));
-  gsap.from('.receipt', { y: 80, rotate: -4, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.promise__media', start: 'top 75%' } });
+  gsap.from('.notif', { y: -40, opacity: 0, scale: 0.96, duration: 1, delay: 0.6, ease: 'expo.out', scrollTrigger: { trigger: '.promise__media', start: 'top 70%' } });
   $$('.promise__media').forEach((img) => {
     gsap.fromTo(img, { clipPath: 'inset(18% 10% 18% 10% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: img, start: 'top 80%' } });
   });

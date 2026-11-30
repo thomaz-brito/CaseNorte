@@ -285,3 +285,40 @@ button{font:inherit;cursor:pointer}
   .receipt{width:auto;min-width:190px;padding:16px 18px}
   .receipt img{width:28px!important;height:28px!important}
 }
+
+/* --- story: fits short laptop screens --- */
+.story__pin{padding:84px 0 24px}
+.story .h2{font-size:min(clamp(34px,4.4vw,60px),7.2vh)}
+.steps{margin-top:min(36px,3vh)}
+.step{padding:min(16px,1.6vh) 0}
+.step p{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.step.is-on p{max-height:120px;opacity:1}
+.phone{width:auto;height:min(620px,calc(100svh - 130px));max-width:80vw}
+.scene{padding:52px 18px 22px;gap:12px}
+@media (max-width:900px){
+  .step p{max-height:none;opacity:1}
+  .phone{height:auto;width:min(290px,76vw)}
+}
+/* realistic case-file excerpt instead of placeholder bars */
+.paper{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 12px 4px;font-family:Georgia,"Times New Roman",serif;font-size:11px;line-height:1.45;color:#2a2d33;box-shadow:0 10px 20px -16px rgba(0,0,0,.3)}
+.paper p{margin:0 0 8px}
+.paper__h{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted)}
+.paper mark{background:linear-gradient(transparent 55%,#c9d5ff 55%);color:inherit;padding:0 1px;animation:mk 2.8s ease-in-out infinite}
+@keyframes mk{50%{background:linear-gradient(transparent 0%,#c9d5ff 0%)}}
+.ui-found{font-size:12px}
+/* --- promise: photo fits the screen; notification instead of a receipt card --- */
+.promise__media{aspect-ratio:auto;height:min(680px,calc(100svh - 130px));min-height:420px}
+.notif{position:absolute;z-index:1;top:18px;left:18px;right:auto;width:min(340px,calc(100% - 36px));display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:rgba(250,250,248,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 16px 40px -18px rgba(0,0,0,.45)}
+.promise__media .notif img{width:34px;height:34px;flex:none;object-fit:contain;transition:none}
+.promise__media:hover .notif img{transform:none}
+.notif__top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.notif__top b{color:var(--fg);font-weight:600}
+.notif__t{font-size:14px;font-weight:600;margin-top:1px}
+.notif__s{font-size:12.5px;color:var(--muted);line-height:1.35}
+@media (max-width:900px){.promise__media{height:auto;aspect-ratio:4/5;min-height:0}}
+.scene{justify-content:flex-start;padding-top:56px;overflow:hidden}
+.scene[data-scene="0"],.scene[data-scene="2"],.scene[data-scene="3"]{justify-content:center}
+@media (max-height:720px){.paper p:nth-of-type(n+4){display:none}.ui-found li:nth-child(3){display:none}}
+.promise,.law,.faq{padding-block:min(130px,13vh)}
+.promise__photo{object-position:50% 18%}
+.notif{top:auto;left:auto;right:18px;bottom:18px;width:min(300px,calc(100% - 36px))}
