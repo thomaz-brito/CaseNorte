@@ -1,0 +1,646 @@
+{
+ "start": "2026-11-30T04:04:00.994Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-30T04:47:26.359Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 13,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-30T04:51:18.867Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 10,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-30T04:54:20.116Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 5,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/index.html",
+  "dir": "/home/user/casenorte/site",
+  "kind": "tech",
+  "start": "2026-11-30T04:04:00.994Z",
+  "by": "start.mjs",
+  "url": null,
+  "root": "dist",
+  "category": "post-quantum retrofit for grid relays",
+  "primary": "Book a substation survey"
+ },
+ "manual": true,
+ "roundKey": "24ac0c0c8f3d4202:1cd077c2",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "24ac0c0c8f3d4202",
+ "page": "dist/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "copy-headings",
+    "where": "div.wrap.grid > div.faq.span-6 > div.faq__item:nth-of-type(1) > h3 \"Why not a firmware update?\"",
+    "msg": "\"Why not a firmware update?\" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: \"What does it add to a tr\", \"Is Raiz a real company?\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "div.wrap.grid > div.faq.span-6 > div.faq__item:nth-of-type(1) > h3 \"Why not a firmware update?\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--product / section#problem",
+    "msg": "114px between these sections, -62% against the median 304px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--product / section#problem"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#demo / section#bench",
+    "msg": "679px between these sections, +111% against the median 322px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#demo / section#bench"
+    ]
+   },
+   {
+    "check": "cut-text",
+    "where": "div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) > span.dg-cap > span.dg-cap__l \"Bus\"",
+    "msg": "runs past the edge of its box div.span-6.start-7 > div.dg > div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) (and 3 more like it: \"Update\", \"Module\", \"Replace\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) > span.dg-cap > span.dg-cap__l \"Bus\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) > span.dg-cap > span.dg-cap__l \"Bus\"",
+    "msg": "body text over a effect reads at 4.4:1 at its worst tenth (needs 4.5:1) (and 3 more like it: \"Update\", \"Module\", \"Replace\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) > span.dg-cap > span.dg-cap__l \"Bus\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#module / section#faq",
+    "msg": "406px between these sections, +84% against the median 221px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#module / section#faq"
+    ]
+   },
+   {
+    "check": "sparse",
+    "where": "#demo section.section.g2 \"A forged relay command, in your \"",
+    "msg": "its content fills 21% of its screen; merge it or give it its visual (0.55 is the aim)",
+    "fix": "fill the section or make it a screen shorter",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "sparse"
+    ],
+    "wheres": [
+     "#demo section.section.g2 \"A forged relay command, in your \""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#demo section.section.g2 \"A forged relay command, in your \"",
+    "msg": "1782px, 2.11 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#demo section.section.g2 \"A forged relay command, in your \""
+    ]
+   },
+   {
+    "check": "hero-lines",
+    "where": "section.hero h1",
+    "msg": "the check fills the h1 to 40 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 390, 2 at most",
+    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-lines"
+    ],
+    "wheres": [
+     "section.hero h1"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "flush",
+    "where": "section#demo > div.mo-io__stage > div.mo-io__cover",
+    "msg": "its first line sits 17px under the top edge of section#demo, where the ground changes",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"R Raiz\"",
+    "msg": "the nav is lopsided: its first item starts 7px inside the content's edge (80px), while its last ends on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-only",
+    "where": "section#faq \"Questions\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "(the page)",
+    "msg": "3 button styles on the page: square, fill #2456d6 x2 (\"Book a substation survey\"); soft, fill #313029, outline #dfdedb x1 (\"1 Hand out the group key\"); square, fill #dfdedb x1 (\"Book a substation survey\") (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "div.span-4.demo__side > ol.demo__steps > li:nth-of-type(1) > button.demo__step \"1 Hand out the group key\"",
+    "msg": "\"1 Hand out the group key\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#module / section#faq",
+    "msg": "384px between these sections, +26% against the median 304px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#prices / footer#contact",
+    "msg": "uneven space at the edge of a band: 216px outside its edge, 114px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "hole",
+    "where": "section#demo \"A forged relay command, in your browser\"",
+    "msg": "an empty hole 988x266px inside the section (30% of the screen's height), with content above and below it",
+    "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-credit",
+    "where": "(the page text)",
+    "msg": "1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people",
+    "fix": "confirm the library photograph shows the client's own product, place or people; otherwise replace it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"R Raiz\"",
+    "msg": "\"R Raiz\" opens a section headed \"Post-quantum retrofit for grid relays\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Problem\"",
+    "msg": "\"Problem\" opens a section headed \"Relays that cannot learn new keys\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Demo\"",
+    "msg": "\"Demo\" opens a section headed \"A forged relay command, in your browser\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Product\"",
+    "msg": "\"Product\" opens a section headed \"Triage for every relay in a substation\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__item:nth-of-type(3) > div.nav__menu > div.wrap.grid > a.menu-card.span-4:nth-of-type(3) \"Key service Rotation and audit records f\"",
+    "msg": "\"Key service Rotation and audit records f\" opens a section headed \"Prices for one substation\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "div.span-4.demo__side > ol.demo__steps > li:nth-of-type(1) > button.demo__step \"1 Hand out the group key\"",
+    "msg": "its label sits 167px off-centre (17px of room at the left, 184px at the right) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#faq \"Questions\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 143); 61 words a screen across the page (674 words in 11 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2) \"book a substation survey\"",
+    "msg": "\"book a substation survey\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "assumed",
+    "where": "section#module > div.wrap.grid > div.span-5:nth-of-type(1) > ul.rows.rows--spec \"Key exchange ML-KEM-768 with X25519 Sign\"",
+    "msg": "2 facts marked as assumed, for the report: \"Key exchange ML-KEM-768 with X25519 Signed configuration ML-\", \"Survey and triage R$ 38,000 per substation, plan in six week\"",
+    "fix": "list each assumed fact in the report for the client to confirm, or take it from the brief",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#module \"Raiz Module R1 specifications One module\"",
+    "msg": "the content fills 54.3% of the section's height (489 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "p#verdict \"Press step 1 to start.\"",
+    "msg": "2 text blocks start on a left line at x 949, 869px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Only step 3 is simulated: no com\") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div#stage \"ControlcentreWANno moduleRAIZML-KEM-768R\"",
+    "msg": "a box over half the container wide runs 515-1360px, not on the container's lines at 80-1360px (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "split-pair",
+    "where": "section#demo > div.wrap > div.group:nth-of-type(2) > div.grid \"0.00s scenario 2034: the relay receives \"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 949, the first split's at 732; its right column starts at x 949, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (it is in a scroll scene: told as a WARN) (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#product \"Triage for every relay in a substation\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#module \"Raiz Module R1 specifications\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--product / section#problem",
+    "msg": "144px between these sections, -35% against the median 221px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "unit-break",
+    "where": "div.wrap.grid > div.span-5 > ul.rows.rows--spec > li:nth-of-type(5) \"Power and range 24 to 250 V DC, −40 to 7\"",
+    "msg": "\"250 V\" breaks across two lines: the number ends one line and its unit starts the next",
+    "fix": "keep a number with its unit: a no-break space (&nbsp;) between them",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x2",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x2: \"2 / 4 / 6\", \"1 / 2 / 3 / 4 / 5\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 140,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "section-gaps",
+   "where": "section#demo / section#bench",
+   "msg": "679px between these sections, +111% against the median 322px of gaps at a change of ground",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#demo / section#bench"
+   ]
+  },
+  {
+   "check": "cut-text",
+   "where": "div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) > span.dg-cap > span.dg-cap__l \"Bus\"",
+   "msg": "runs past the edge of its box div.span-6.start-7 > div.dg > div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) (and 3 more like it: \"Update\", \"Module\", \"Replace\")",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) > span.dg-cap > span.dg-cap__l \"Bus\""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) > span.dg-cap > span.dg-cap__l \"Bus\"",
+   "msg": "body text over a effect reads at 4.4:1 at its worst tenth (needs 4.5:1) (and 3 more like it: \"Update\", \"Module\", \"Replace\")",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) > span.dg-cap > span.dg-cap__l \"Bus\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#module / section#faq",
+   "msg": "406px between these sections, +84% against the median 221px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#module / section#faq"
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#demo section.section.g2 \"A forged relay command, in your \"",
+   "msg": "1782px, 2.11 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#demo section.section.g2 \"A forged relay command, in your \""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "copy-headings",
+   "where": "div.wrap.grid > div.faq.span-6 > div.faq__item:nth-of-type(1) > h3 \"Why not a firmware update?\"",
+   "msg": "\"Why not a firmware update?\" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: \"What does it add to a tr\", \"Is Raiz a real company?\")",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "div.wrap.grid > div.faq.span-6 > div.faq__item:nth-of-type(1) > h3 \"Why not a firmware update?\""
+   ],
+   "reason": "FAQ entries are questions by design (copy.md: FAQ entries may be questions); the section's h2 is Questions."
+  },
+  {
+   "check": "section-gaps",
+   "where": "main#top > section.hero.hero--product / section#problem",
+   "msg": "114px between these sections, -62% against the median 304px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--product / section#problem"
+   ],
+   "reason": "The product hero's photograph runs to the fold by design (layout-v4, product hero), so the gap to the next h2 is the section's top padding only."
+  },
+  {
+   "check": "sparse",
+   "where": "#demo section.section.g2 \"A forged relay command, in your \"",
+   "msg": "its content fills 21% of its screen; merge it or give it its visual (0.55 is the aim)",
+   "fix": "fill the section or make it a screen shorter",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "sparse"
+   ],
+   "wheres": [
+    "#demo section.section.g2 \"A forged relay command, in your \""
+   ],
+   "reason": "The iris-opens moment keeps each block hidden until the disc holds it, so a still check before scrolling reads the dealt moment's section as empty; scrolled, it holds the demo and the event log."
+  },
+  {
+   "check": "hero-lines",
+   "where": "section.hero h1",
+   "msg": "the check fills the h1 to 40 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 390, 2 at most",
+   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-lines"
+   ],
+   "wheres": [
+    "section.hero h1"
+   ],
+   "reason": "The stress test fills the h1 to 40 characters; the page's own h1 is final at 37 characters and fits the hero at every width."
+  }
+ ],
+ "warnCount": 28,
+ "at": "2026-11-30T04:54:20.116Z",
+ "openTold": true
+}

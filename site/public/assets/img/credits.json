@@ -1,0 +1,64 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f184147106-960.webp",
+   "files": [
+    "photo-f184147106-500.webp",
+    "photo-f184147106-960.webp",
+    "photo-f184147106-780x975.webp"
+   ],
+   "id": "f184147106",
+   "alt": "Substation busbars and breakers",
+   "by": "Rsparks3",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Substation_busbars_and_breakers.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f150902688-960.webp",
+   "files": [
+    "photo-f150902688-500.webp",
+    "photo-f150902688-960.webp"
+   ],
+   "id": "f150902688",
+   "alt": "Substation Circuit Breaker 1",
+   "by": "Yoshieslunchbox",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Substation_Circuit_Breaker_1.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f30813160.webp",
+   "files": [
+    "photo-f30813160-500.webp",
+    "photo-f30813160-960.webp",
+    "photo-f30813160.webp"
+   ],
+   "id": "f30813160",
+   "alt": "IDMTL Relay",
+   "by": "Balurbala",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:IDMTL_Relay.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f12621217.webp",
+   "files": [
+    "photo-f12621217-500.webp",
+    "photo-f12621217-960.webp",
+    "photo-f12621217.webp"
+   ],
+   "id": "f12621217",
+   "alt": "FS-TrafoSt",
+   "by": "Geoprofi",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:FS-TrafoSt.JPG",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

@@ -15,13 +15,6 @@
       "skillPath": "agent-skills/ui/audit-ai-design-slop/SKILL.md",
       "computedHash": "3397b8c0b2f8510f5eae67351501079e9e7a65189268ff62d7f4ce2b7da99d32"
     },
-    "browser-video-recording": {
-      "source": "MengTo/Skills",
-      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
-      "sourceType": "github",
-      "skillPath": "agent-skills/codex/browser-video-recording/SKILL.md",
-      "computedHash": "e25e3e3b831c28d1f35c535b3d96643f34123a9df9b3bc2742c1f053eccc3b31"
-    },
     "build-awwwards-quality-sites": {
       "source": "MengTo/Skills",
       "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
@@ -43,13 +36,6 @@
       "skillPath": "agent-skills/web-design/gsap-scrolltrigger-storytelling/SKILL.md",
       "computedHash": "717c449bfbbb0a976cd0957563eff9e263f44ec0f8f7cf0a77c3a45a4586d279"
     },
-    "html-explainer-video": {
-      "source": "MengTo/Skills",
-      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
-      "sourceType": "github",
-      "skillPath": "agent-skills/media/html-explainer-video/SKILL.md",
-      "computedHash": "a9fb3f8efa64b29e034e69fbdfe1edc652e1077dfd4c535fcd58fc36b0cde869"
-    },
     "iterate-until-verified": {
       "source": "MengTo/Skills",
       "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
@@ -63,13 +49,6 @@
       "sourceType": "github",
       "skillPath": "agent-skills/web-design/light-mode-paper-technical/SKILL.md",
       "computedHash": "5205f65c673e8ee974cf6d2e71ea29ea025c412996d6e836f7a3f6191560f78c"
-    },
-    "making-of-film": {
-      "source": "MengTo/Skills",
-      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
-      "sourceType": "github",
-      "skillPath": "agent-skills/video-editing/making-of-film/SKILL.md",
-      "computedHash": "c8c92441dcc9ba25ece014bb74881824e8b15af8bc4aaaa7fd2dfc68c89363ef"
     },
     "no-ai-design-slop": {
       "source": "MengTo/Skills",

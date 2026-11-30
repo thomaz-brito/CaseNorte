@@ -84,3 +84,17 @@
 - 2026-11-30 — Site v1 (`site/`, Vite, deployed to GitHub Pages): launch page + live attack demo with real ECDH / ML-KEM-768 / AES-GCM /
   HMAC in the browser (only the quantum break is simulated, and says so) + benchmark run in the visitor's browser in a Web Worker.
   Tested with Playwright on desktop and 390 px mobile: attack accepted in the classical scenario, rejected behind the module.
+- 2026-11-30 — Site v2. The human disliked v1 and asked for every tool gathered so far to be used together. Installed skills:
+  design-taste-frontend (a strict web-design system with a browser-run finish gate), algorithmic-art (Anthropic), and from
+  MengTo/Skills the web, anti-slop and verification ones (video skills removed at his request). The design skill dealt,
+  not chose: product hero with a photograph, stone-and-blueprint palette, Host Grotesk + JetBrains Mono, two scroll moments
+  (letters assembling the threat line; an iris opening into the dark demo band). Stand-in photographs from a live Wikimedia
+  Commons search (licensed, credited; most candidates rejected for logos, faces or wrong subject); the skill's WebP encoder
+  produced undecodable files here, so they were re-encoded by hand. New visuals: the benchmark as an SVG chart drawn at the
+  container's width, and a technical front view of the Raiz Module R1 with dimensions and callouts.
+- 2026-11-30 — Checks: copy-lint 0 FAIL; consistency checker 34 FAIL → 5 over three gate rounds, then GATE: OPEN 5
+  (remaining: section gaps from fixed-height screens, the diagram's small labels at 390 px, the demo's phone height) with
+  five written waivers. Then Codex (GPT) as an independent critic on the screenshots: its strongest point held, the page
+  never said how an old relay trusts the module. Fixed in the copy: the module speaks post-quantum to the network and the
+  relay's own protocol over a short cable inside the locked panel; a module failure never blocks local protection.
+  Its "one section per screen leaves blank space" point conflicts with the design skill's own rule and was not taken.

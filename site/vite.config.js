@@ -1,11 +1,12 @@
 import { defineConfig } from 'vite';
 
-// Relative base: works at /CaseNorte/ and /casenorte/ alike
+// Relative base: works at /CaseNorte/ and /casenorte/ alike on GitHub Pages.
 export default defineConfig({
   base: './',
   build: {
     target: 'es2022',
-    rollupOptions: { input: { main: 'index.html', process: 'process.html' } },
+    assetsDir: 'bundle',
+    rollupOptions: { input: { main: 'index.html', process: 'process.html', sources: 'sources.html' } },
   },
   worker: { format: 'es' },
 });
