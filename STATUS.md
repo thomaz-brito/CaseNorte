@@ -1,16 +1,31 @@
-# Status (2026-11-30)
+# Status (2026-11-30, end of session)
 
-**Where we are:** problem discovery is done; the deliverable is not built yet. Deadline 2026-12-04 23:59 BRT (target: 18:00).
+**PIVOT ANNOUNCED.** The human received "crucial feedback" (content not yet given) and wants to pivot. Ask him first what the
+feedback says and what it changes: the thesis (Raiz), the deliverable (site), or both. Do not keep building Raiz until he says so.
+Deadline 2026-12-04 23:59 BRT (target 18:00). He has exams on 30/11, 01/12 and 02/12.
 
-## Thesis
-- Leading candidate: **Raiz** — prepares the *installed* power grid for post-quantum cryptography (NIST IR 8547: quantum-vulnerable
-  public-key crypto deprecated after 2030, disallowed after 2035). Inventory → triage (firmware update / protect with module / replace)
-  → **own bump-in-the-wire PQC module** with dedicated hardware to stay inside ~3 ms protection budgets → key management as a service.
-  Landscape: `data/landscape/raiz-pos-quantica.md`. Pitch: `pitch/raiz-tese.html`.
-- Runner-up: **Termo** — reference price index for AI by capability tier (Platts model). Weakened on 2026-11-30: buyers pay per token
-  and switch models, so they rarely lock prices; the real demand is from data-centre financiers, already served by GPU-hour indices.
-  Landscape: `data/landscape/termo.md`. Pitch: `pitch/termo-tese.html`.
-- Final call pending from the human.
+## What exists now (reusable whatever the pivot)
+- **Site v2 live:** https://thomaz-brito.github.io/CaseNorte/ (source `site/`, Vite; push to `main` deploys via
+  `.github/workflows/pages.yml` to the `gh-pages` branch). Raiz launch page "set in 2035": product hero photo, problem, threat
+  timeline, live attack demo (real ECDH / ML-KEM-768 / AES-GCM / HMAC in the browser; only the quantum break simulated),
+  in-browser PQC benchmark (SVG), triage diagram, Module R1 technical drawing, FAQ, prices, `sources.html`, `credits.html`.
+  `process.html` ("How it was found") is a placeholder.
+- **Design system:** built with the `design-taste-frontend` skill (dealt: product hero, stone-blueprint palette, Host Grotesk +
+  JetBrains Mono, moments letters-assemble and iris-opens). Kit copied to `site/public/assets/`. Gate ended OPEN 5 after 3
+  rounds; waivers in `site/.taste-skill/waivers.json`.
+- **Skills** (project, `skills-lock.json`; files git-ignored, reinstall with `npx skills add ...`): design-taste-frontend,
+  algorithmic-art, and MengTo's no-ai-design-slop, audit-ai-design-slop, build-awwwards-quality-sites,
+  light-mode-paper-technical, technical-wireframe-info-layout, gsap-scrolltrigger-storytelling, scroll-progress-timeline,
+  iterate-until-verified, stitched-full-page-capture. Video skills were removed at his request.
+- **Discovery engine and data:** everything under `engine/`, `data/`, `runs/`, `prompts/`; the runner-up thesis is Termo
+  (`data/landscape/termo.md`); the other finalists are in `data/landscape/`.
+
+## Environment notes (cloud container)
+- Cloud environment "TB + casenorte (Codex)" allows auth.openai.com, chatgpt.com, api.openai.com, thomaz-brito.github.io,
+  commons.wikimedia.org, upload.wikimedia.org. jsDelivr is blocked: seed the icon cache from npm (see PROCESS.md).
+- Node fetch needs `NODE_USE_ENV_PROXY=1`. Headless Chrome for the skill's checkers needs a `--no-sandbox` wrapper set as
+  `CHROME_PATH` (root user). The skill's WebP encoder produced broken files here; re-encode with Pillow.
+- Codex: `npm install -g @openai/codex` then `codex login --device-auth` (he enters the code).
 
 ## How we got here (full log: `PROCESS.md`)
 baseline (120 ideas, 4 sources) → world-2035 premises (68 + 8 from diligence) → round 1 (126 ideas, novelty, screen, shortlist 24,
