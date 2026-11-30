@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 
-// Served from https://thomaz-brito.github.io/casenorte/
+// Relative base: works at /CaseNorte/ and /casenorte/ alike
 export default defineConfig({
-  base: '/casenorte/',
+  base: './',
   build: {
     target: 'es2022',
     rollupOptions: { input: { main: 'index.html', process: 'process.html' } },
