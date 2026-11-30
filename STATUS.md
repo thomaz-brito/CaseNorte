@@ -1,7 +1,9 @@
 # Status (2026-11-30, end of session)
 
-**PIVOT ANNOUNCED.** The human received "crucial feedback" (content not yet given) and wants to pivot. Ask him first what the
-feedback says and what it changes: the thesis (Raiz), the deliverable (site), or both. Do not keep building Raiz until he says so.
+**PIVOT (2026-11-30).** A friend's review: Raiz reads as a thesis the author found rather than believes; he has no edge or
+standing in grid security; copy and design look AI-generic. The human agrees. New direction: an AI thesis built on a belief of his
+own (candidate frames from the review: capturing the "boundary conditions" a superintelligence needs; culture as incomplete
+information). Viability study stays basic (who pays, how much, market size), not a full CAPEX/OPEX plan. Raiz is parked.
 Deadline 2026-12-04 23:59 BRT (target 18:00). He has exams on 30/11, 01/12 and 02/12.
 
 ## What exists now (reusable whatever the pivot)

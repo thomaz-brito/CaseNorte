@@ -98,3 +98,7 @@
   never said how an old relay trusts the module. Fixed in the copy: the module speaks post-quantum to the network and the
   relay's own protocol over a short cable inside the locked panel; a module failure never blocks local protection.
   Its "one section per screen leaves blank space" point conflicts with the design skill's own rule and was not taken.
+- 2026-11-30 — Outside review of the live Raiz site by a friend in the startup/VC world: the thesis has no belief of the author's
+  behind it, people who run grids or PQC know far more and have more leverage, and the copy and design read as AI-generic. The
+  human agreed: the gap between him and Raiz is too large. The engine had flagged this (Raiz #1 for both model families, #17 for
+  his proxy judge), and the choice went against his own ranking. Pivot to an AI thesis grounded in what he believes; Raiz parked.
