@@ -30,7 +30,7 @@ function split(el) {
 }
 
 /* ---------- hero flow ---------- */
-startFlow(document.querySelector('[data-flow]'), { reduce });
+startFlow(document.querySelector('[data-flow]'), document.querySelector('[data-hero-img]'), { reduce });
 
 /* ---------- nav ---------- */
 const nav = $('[data-nav]');
@@ -42,7 +42,8 @@ navCheck();
 const heroWords = split($('.hero__title'));
 if (!reduce) {
   const tl = gsap.timeline({ delay: 0.15 });
-  tl.from('.hero__flow', { opacity: 0, duration: 2.4, ease: 'power2.out' }, 0)
+  tl.from('.hero__img', { scale: 1.08, opacity: 0, duration: 2.2, ease: 'expo.out' }, 0)
+    .from('.hero__flow', { opacity: 0, duration: 2, ease: 'power2.out' }, 1.2)
     .from('.hero__kicker', { y: 16, opacity: 0, duration: 0.8 }, 0.2)
     .from(heroWords, { yPercent: 110, duration: 1.1, stagger: 0.06, ease: 'expo.out' }, 0.3)
     .from('.hero__lead', { y: 20, opacity: 0 }, 0.85)

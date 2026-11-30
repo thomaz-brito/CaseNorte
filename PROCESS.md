@@ -129,3 +129,7 @@
   FAQ, final masked headline. No price list (his call). The Raiz site stays in `site/` but is no longer deployed. Skills
   reinstalled from GitHub (taste-skill, MengTo web-design and motion skills, Anthropic algorithmic-art and frontend-design);
   logo and photographs to be generated with Codex's built-in image tool (`prompts/paylaw-images.md`), placeholder mark for now.
+- 2026-11-30 — Codex logged in, but built-in image generation is not exposed on a free ChatGPT plan (tool absent in `codex exec`).
+  Logo drawn as a vector instead (a P whose bowl returns as an arrow: money brought back from the future). The human generated
+  the two photographs in the ChatGPT app from `prompts/paylaw-images.md` and sent them; the hero keeps a transparent canvas on
+  top of the photo where thin streams cross the evening sky and converge into the phone in her hand.

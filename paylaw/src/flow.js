@@ -1,12 +1,28 @@
-// Hero visual: streams of value arriving from the right (the future, spread out in time)
-// and converging into one point (today). Plain 2D canvas, paused off screen.
+// Hero overlay: thin streams of value cross the evening sky and converge into the phone in the photograph
+// (money from the future arriving today). Transparent 2D canvas over the hero image, paused off screen.
 
-export function startFlow(canvas, { reduce = false } = {}) {
+// Phone position in hero.jpg (1672 x 941), as a fraction of the image.
+const PHONE = { x: 0.652, y: 0.655 };
+const IMG = { w: 1672, h: 941 };
+
+export function startFlow(canvas, img, { reduce = false } = {}) {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   let W = 0, H = 0, dpr = 1, focus = { x: 0, y: 0 }, curves = [], parts = [];
-  let running = false, raf = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
+  let running = false, raf = 0, mx = 0, my = 0, tmx = 0, tmy = 0, time = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
+
+  // where the phone lands on screen, following object-fit: cover and the image's object-position
+  function phoneOnScreen() {
+    const r = img.getBoundingClientRect();
+    const scale = Math.max(r.width / IMG.w, r.height / IMG.h);
+    const dw = IMG.w * scale, dh = IMG.h * scale;
+    const pos = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+    const ox = (r.width - dw) * (isNaN(pos[0]) ? 0.5 : pos[0]);
+    const oy = (r.height - dh) * (isNaN(pos[1]) ? 0.5 : pos[1]);
+    const c = canvas.getBoundingClientRect();
+    return { x: r.left - c.left + ox + PHONE.x * dw, y: r.top - c.top + oy + PHONE.y * dh };
+  }
 
   function layout() {
     const r = canvas.getBoundingClientRect();
@@ -14,95 +30,75 @@ export function startFlow(canvas, { reduce = false } = {}) {
     W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    focus = phoneOnScreen();
     const narrow = W < 820;
-    focus = narrow ? { x: W * 0.72, y: H * 0.2 } : { x: W * 0.66, y: H * 0.5 };
-    const n = narrow ? 46 : 96;
+    const n = narrow ? 30 : 60;
     curves = Array.from({ length: n }, (_, i) => {
-      const y0 = (i + Math.random()) / n * H * 1.3 - H * 0.15;
+      // origins spread across the sky, above and to the left of the phone
+      const x0 = lerp(focus.x - W * 0.55, focus.x + W * 0.05, (i + Math.random()) / n);
+      const y0 = -20 - Math.random() * 40;
       return {
-        x0: W + 40, y0,
-        c1x: rnd(focus.x + (W - focus.x) * 0.55, W * 1.02), c1y: y0 + rnd(-40, 40),
-        c2x: rnd(focus.x + 40, focus.x + (W - focus.x) * 0.5), c2y: focus.y + (y0 - focus.y) * rnd(0.05, 0.3),
-        w: rnd(0.4, 1.1),
+        x0, y0,
+        c1x: x0 + rnd(-60, 60), c1y: rnd(H * 0.12, H * 0.35),
+        c2x: focus.x + rnd(-W * 0.12, W * 0.02), c2y: focus.y - rnd(H * 0.05, H * 0.22),
+        w: rnd(0.35, 0.9),
       };
     });
-    const count = narrow ? 320 : 900;
-    parts = Array.from({ length: count }, () => spawn(true));
-    ctx.fillStyle = '#0c0f14';
-    ctx.fillRect(0, 0, W, H);
+    parts = Array.from({ length: narrow ? 160 : 360 }, () => spawn(true));
+    ctx.clearRect(0, 0, W, H);
   }
-
-  function spawn(anyT) {
-    return { c: (Math.random() * curves.length) | 0, t: anyT ? Math.random() : 0, s: rnd(0.0016, 0.0042), money: Math.random() < 0.07, px: null, py: null };
-  }
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const spawn = (anyT) => ({ c: (Math.random() * curves.length) | 0, t: anyT ? Math.random() : 0, s: rnd(0.0018, 0.004), money: Math.random() < 0.08, px: null, py: null });
 
   function point(cv, t, bend) {
     const u = 1 - t;
-    const fx = focus.x, fy = focus.y;
-    const c1y = cv.c1y + bend * (1 - t) * 0.6;
-    const x = u * u * u * cv.x0 + 3 * u * u * t * cv.c1x + 3 * u * t * t * cv.c2x + t * t * t * fx;
-    const y = u * u * u * cv.y0 + 3 * u * u * t * c1y + 3 * u * t * t * cv.c2y + t * t * t * fy;
+    const c1x = cv.c1x + bend * u;
+    const x = u * u * u * cv.x0 + 3 * u * u * t * c1x + 3 * u * t * t * cv.c2x + t * t * t * focus.x;
+    const y = u * u * u * cv.y0 + 3 * u * u * t * cv.c1y + 3 * u * t * t * cv.c2y + t * t * t * focus.y;
     return [x, y];
   }
 
-  function drawStatic() {
-    ctx.fillStyle = '#0c0f14'; ctx.fillRect(0, 0, W, H);
-    for (const cv of curves) {
-      ctx.beginPath();
-      for (let k = 0; k <= 40; k++) { const [x, y] = point(cv, k / 40, 0); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-      ctx.strokeStyle = 'rgba(80,115,255,0.22)'; ctx.lineWidth = cv.w; ctx.stroke();
-    }
-    glow(1);
-  }
-
-  function glow(pulse) {
-    const r = Math.min(W, H) * 0.3 * pulse;
-    const g = ctx.createRadialGradient(focus.x, focus.y, 0, focus.x, focus.y, r);
-    g.addColorStop(0, 'rgba(170,190,255,0.10)');
-    g.addColorStop(0.25, 'rgba(47,91,255,0.035)');
-    g.addColorStop(1, 'rgba(47,91,255,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(focus.x, focus.y, r, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(235,241,255,0.5)'; ctx.beginPath(); ctx.arc(focus.x, focus.y, 2.6, 0, Math.PI * 2); ctx.fill();
-  }
-
-  let time = 0;
   function frame() {
-    time += 1;
+    time++;
     mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = 'rgba(12,15,20,0.16)';
+    // fade old trails without painting a background
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,0.14)';
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
     for (const p of parts) {
       const cv = curves[p.c];
-      p.t += p.s * (0.6 + p.t * 1.6); // speeds up as it approaches today
-      if (p.t >= 1) { Object.assign(p, spawn(false)); continue; }
-      const bend = my * 80 * (cv.y0 < focus.y ? 1 : -1) + mx * 30;
-      const [x, y] = point(cv, p.t, bend);
+      p.t += p.s * (0.6 + p.t * 1.4);
+      if (p.t >= 0.985) { Object.assign(p, spawn(false)); continue; }
+      const [x, y] = point(cv, p.t, mx * 90);
       if (p.px !== null) {
-        const a = Math.min(1, 0.15 + p.t * 0.9);
-        ctx.strokeStyle = p.money ? `rgba(18,179,122,${a})` : `rgba(${110 + p.t * 120 | 0},${140 + p.t * 100 | 0},255,${a * 0.8})`;
-        ctx.lineWidth = cv.w + p.t * 0.8;
+        const a = 0.12 + p.t * 0.6;
+        ctx.strokeStyle = p.money ? `rgba(40,210,150,${a})` : `rgba(${120 + p.t * 110 | 0},${150 + p.t * 90 | 0},255,${a})`;
+        ctx.lineWidth = cv.w + p.t * 0.6;
         ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(x, y); ctx.stroke();
       }
       p.px = x; p.py = y;
     }
+    const pulse = 1 + Math.sin(time / 40) * 0.12;
+    const g = ctx.createRadialGradient(focus.x, focus.y, 0, focus.x, focus.y, 26 * pulse);
+    g.addColorStop(0, 'rgba(140,170,255,0.10)'); g.addColorStop(1, 'rgba(47,91,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(focus.x, focus.y, 26 * pulse, 0, Math.PI * 2); ctx.fill();
     ctx.globalCompositeOperation = 'source-over';
-    glow(1 + Math.sin(time / 50) * 0.06);
     raf = running ? requestAnimationFrame(frame) : 0;
   }
 
-  function play() { if (!running && !reduce) { running = true; raf = requestAnimationFrame(frame); } }
-  function stop() { running = false; cancelAnimationFrame(raf); }
+  const play = () => { if (!running && !reduce) { running = true; raf = requestAnimationFrame(frame); } };
+  const stop = () => { running = false; cancelAnimationFrame(raf); };
 
-  layout();
-  if (reduce) drawStatic();
+  const init = () => { layout(); if (!reduce) play(); };
+  img.complete ? init() : img.addEventListener('load', init, { once: true });
   let rt;
-  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); if (reduce) drawStatic(); }, 150); });
-  canvas.parentElement.parentElement.addEventListener('pointermove', (e) => {
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
+  canvas.closest('section').addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5;
   });
   new IntersectionObserver(([en]) => (en.isIntersecting ? play() : stop())).observe(canvas);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
+  return { relayout: layout };
 }
