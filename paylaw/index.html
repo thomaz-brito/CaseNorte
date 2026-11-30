@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayLaw · Adiante o valor do seu processo</title>
+<meta name="description" content="A PayLaw compra o seu crédito judicial contra bancos, companhias aéreas e operadoras. Informe o número do processo e receba uma proposta em minutos. Se você perder, não deve nada.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="./img/favicon.png">
+<meta property="og:title" content="PayLaw · Adiante o valor do seu processo">
+<meta property="og:description" content="Proposta em minutos. Se você perder, não deve nada.">
+<meta property="og:image" content="./img/og.jpg">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<header class="nav" data-nav>
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="PayLaw, início">
+      <img class="brand__mark" src="./img/logo-mark.png" alt="" width="28" height="28">
+      <span class="brand__word">PayLaw</span>
+    </a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#como">Como funciona</a>
+      <a href="#proposta">Simular</a>
+      <a href="#advogados">Para advogados</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn--ghost nav__cta" href="#proposta">Entrar</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. HERO -->
+<section class="hero" id="top" data-screen="1">
+  <div class="hero__media" aria-hidden="true">
+    <img class="hero__img" src="./img/hero.jpg" alt="" data-parallax>
+    <div class="hero__veil"></div>
+  </div>
+  <div class="wrap hero__in">
+    <p class="hero__kicker" data-enter>Crédito judicial · Brasil</p>
+    <h1 class="hero__title" data-split>Seu processo já vale dinheiro. Receba hoje.</h1>
+    <p class="hero__lead" data-enter>Compramos o seu crédito em ações contra bancos, companhias aéreas e operadoras. Você informa o número do processo, recebe a proposta em minutos e o Pix cai no mesmo dia. Se você perder a ação, não nos deve nada.</p>
+    <form class="cnj" data-cnj-form data-enter autocomplete="off">
+      <label class="cnj__label" for="cnj">Número do processo</label>
+      <div class="cnj__row">
+        <input id="cnj" name="cnj" class="cnj__input" inputmode="numeric" placeholder="0000000-00.0000.8.26.0000" data-cnj-input aria-describedby="cnj-help">
+        <button class="btn btn--accent" type="submit">Ver minha proposta</button>
+      </div>
+      <p class="cnj__help" id="cnj-help">Não sabe o número? <button type="button" class="link" data-example>Use um processo de exemplo</button></p>
+    </form>
+  </div>
+  <div class="hero__ticker" aria-hidden="true" data-enter>
+    <div class="ticker" data-ticker>
+      <span>TJSP · Aérea · proposta em 3 min</span><span>TJRJ · Banco · proposta em 4 min</span><span>TJMG · Operadora · proposta em 2 min</span><span>TJPR · Varejo · proposta em 5 min</span><span>TJBA · Aérea · proposta em 3 min</span><span>TJRS · Banco · proposta em 4 min</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. HOW IT WORKS: pinned scroll story -->
+<section class="story" id="como" aria-labelledby="como-h">
+  <div class="story__pin" data-story>
+    <div class="wrap story__grid">
+      <div class="story__copy">
+        <h2 id="como-h" class="h2" data-split>Do número do processo ao Pix, em quatro passos</h2>
+        <ol class="steps" data-steps>
+          <li class="step is-on" data-step="0"><span class="step__n">01</span><div><h3>Você informa o processo</h3><p>Só o número. A gente busca os autos no tribunal; você não precisa mandar nenhum documento.</p></div></li>
+          <li class="step" data-step="1"><span class="step__n">02</span><div><h3>Lemos os autos inteiros</h3><p>Pedido, provas, contestação e decisões. Cada página entra na análise, não um resumo.</p></div></li>
+          <li class="step" data-step="2"><span class="step__n">03</span><div><h3>Medimos chance e prazo</h3><p>Comparamos com milhares de causas iguais na mesma vara e contra o mesmo réu: quanto costuma sair e quando o dinheiro cai.</p></div></li>
+          <li class="step" data-step="3"><span class="step__n">04</span><div><h3>Você aceita e recebe</h3><p>Assinatura digital, cessão comunicada ao processo e Pix na sua conta. O risco da ação passa a ser nosso.</p></div></li>
+        </ol>
+        <div class="progress" aria-hidden="true"><span data-progress></span></div>
+      </div>
+      <div class="story__stage" aria-hidden="true">
+        <div class="phone">
+          <div class="phone__screen">
+            <div class="phone__bar"><img src="./img/logo-mark.png" alt=""><span>09:41</span></div>
+            <div class="scene is-on" data-scene="0">
+              <p class="ui-label">Número do processo</p>
+              <p class="ui-cnj" data-type-cnj>1042318-77.2034.8.26.0100</p>
+              <div class="ui-chip">TJSP · Foro Central · 3ª Vara do Juizado Cível</div>
+              <div class="ui-btn">Buscar autos</div>
+            </div>
+            <div class="scene" data-scene="1">
+              <p class="ui-label">Lendo os autos · 214 páginas</p>
+              <div class="doc">
+                <div class="doc__page"><i></i><i></i><i class="hl"></i><i></i><i></i><i class="hl"></i><i></i></div>
+                <div class="doc__page"><i></i><i class="hl"></i><i></i><i></i><i></i><i></i><i class="hl"></i></div>
+              </div>
+              <ul class="ui-found">
+                <li>Pedido: dano moral por cancelamento de voo</li>
+                <li>Prova: bilhete e e-mail de cancelamento</li>
+                <li>Precedente aplicável encontrado</li>
+              </ul>
+            </div>
+            <div class="scene" data-scene="2">
+              <p class="ui-label">Chance de êxito</p>
+              <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="ring__bg"/><circle cx="60" cy="60" r="50" class="ring__fg" data-ring/></svg><span class="ring__v">86%</span></div>
+              <p class="ui-label">Quando o dinheiro deve cair</p>
+              <div class="bars" data-bars></div>
+              <p class="ui-note">Mediana: 13 meses</p>
+            </div>
+            <div class="scene" data-scene="3">
+              <p class="ui-label">Sua proposta</p>
+              <p class="ui-offer">R$ 4.380</p>
+              <p class="ui-sub">hoje, via Pix</p>
+              <div class="ui-check"><span></span>Assinado · cessão comunicada</div>
+              <div class="ui-pix">Pix recebido</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. LIVE PROPOSAL (the product, live) -->
+<section class="sim" id="proposta" aria-labelledby="sim-h">
+  <div class="wrap">
+    <div class="sim__head">
+      <h2 id="sim-h" class="h2" data-split>Veja a proposta para o seu processo</h2>
+      <p class="sim__lead">Digite o número ou escolha um exemplo. A análise roda na hora, e você vê o porquê de cada número.</p>
+    </div>
+    <div class="app" data-app>
+      <div class="app__bar"><span></span><span></span><span></span><p>app.paylaw.com.br/proposta</p></div>
+      <div class="app__body">
+        <aside class="app__side">
+          <form class="app__form" data-app-form autocomplete="off">
+            <label for="cnj2" class="ui-label">Número do processo</label>
+            <input id="cnj2" class="cnj__input cnj__input--app" inputmode="numeric" placeholder="0000000-00.0000.8.26.0000" data-cnj-input>
+            <button class="btn btn--accent btn--block" type="submit">Analisar</button>
+          </form>
+          <p class="ui-label app__ex">Exemplos</p>
+          <div class="examples" data-examples></div>
+        </aside>
+        <div class="app__main" data-result aria-live="polite">
+          <div class="empty" data-empty>
+            <p>Escolha um exemplo ao lado ou digite um número para ver a análise.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PROMISES -->
+<section class="promise" aria-labelledby="pr-h">
+  <div class="wrap promise__grid">
+    <figure class="promise__media"><img src="./img/promise.jpg" alt="Pessoa olhando o celular numa estação de metrô ao fim da tarde" loading="lazy" data-reveal-img></figure>
+    <div class="promise__copy">
+      <h2 id="pr-h" class="h2" data-split>O risco da ação passa a ser nosso</h2>
+      <ul class="plist">
+        <li><h3>Se você perder, não deve nada</h3><p>Compramos o crédito, não emprestamos. Não há parcela, juros nem consulta ao seu CPF em birôs.</p></li>
+        <li><h3>Você vê por que o preço é esse</h3><p>Cada proposta mostra a chance, o prazo e as causas parecidas que usamos para chegar no número.</p></li>
+        <li><h3>Seu advogado continua o mesmo</h3><p>Ele segue no processo e recebe os honorários dele normalmente. A gente só entra como dono do crédito.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. LAWYERS -->
+<section class="law" id="advogados" aria-labelledby="law-h">
+  <div class="wrap law__grid">
+    <div class="law__copy">
+      <h2 id="law-h" class="h2" data-split>Para advogados: a carteira inteira, com prazo e valor</h2>
+      <p>Conecte o seu escritório e veja, para cada processo, quanto o cliente receberia hoje. Ofereça o adiantamento a quem precisa e antecipe também os seus honorários de êxito.</p>
+      <a class="btn btn--dark" href="#proposta">Conectar escritório</a>
+    </div>
+    <div class="board" aria-label="Exemplo do painel do escritório">
+      <div class="board__head"><p>Carteira · Souza &amp; Lima Advocacia</p><span class="board__live">ao vivo</span></div>
+      <table class="board__t">
+        <thead><tr><th>Processo</th><th>Réu</th><th>Chance</th><th>Prazo</th><th>Status</th></tr></thead>
+        <tbody data-board></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FAQ -->
+<section class="faq" id="duvidas" aria-labelledby="faq-h">
+  <div class="wrap faq__grid">
+    <h2 id="faq-h" class="h2" data-split>Dúvidas de quem está vendendo pela primeira vez</h2>
+    <div class="acc">
+      <details><summary>Isso é um empréstimo?</summary><p>Não. É uma cessão de crédito: você vende o direito de receber o valor da ação. Se a ação não der nada, o prejuízo é nosso.</p></details>
+      <details><summary>Que processos vocês compram?</summary><p>Ações de pessoas físicas contra bancos, companhias aéreas, operadoras e grandes varejistas, já protocoladas, na Justiça comum ou no Juizado Especial.</p></details>
+      <details><summary>Preciso falar com o meu advogado?</summary><p>Sim, e ele recebe uma cópia da proposta. Ele continua no caso e os honorários dele não mudam.</p></details>
+      <details><summary>Por que a proposta é menor que o valor pedido?</summary><p>Porque nem toda ação é ganha, os valores costumam sair menores que o pedido e o dinheiro demora. A proposta mostra cada um desses descontos.</p></details>
+      <details><summary>Posso vender só uma parte?</summary><p>Pode. Você escolhe a fatia, de 30% a 100% do crédito, e fica com o resto.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FINAL -->
+<section class="final" aria-labelledby="final-h">
+  <div class="wrap final__in">
+    <h2 id="final-h" class="final__title" data-mask>Seu processo.<br>Seu dinheiro.<br>Hoje.</h2>
+    <a class="btn btn--accent btn--lg" href="#proposta">Ver minha proposta</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <a class="brand" href="#top"><img class="brand__mark" src="./img/logo-mark.png" alt="" width="24" height="24"><span class="brand__word">PayLaw</span></a>
+    <p>Cessão de crédito judicial · São Paulo, Faria Lima</p>
+    <p>© 2035 PayLaw · contato@paylaw.example</p>
+  </div>
+</footer>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -122,3 +122,10 @@
   (own data, own origination). The human disagreed (it demotes the core idea). Considered and dropped: OAB rules (only lawyers own
   firms), the predatory-litigation profile, conflict of interest. Kept his underlying point as viability: origination through
   partner lawyers. Thesis decided.
+- 2026-11-30 — Company named **PayLaw** (the human's choice). New site `paylaw/` (Vite + GSAP ScrollTrigger + Lenis), built as
+  if opened in 2035, in Portuguese: hero with the process-number field, a pinned scroll story (number → reading the case file →
+  chance and time to payment → offer and Pix), a live proposal app (deterministic stand-in model: expected value discounted over
+  the median time to payment, with a time-to-payment histogram and the "why this number" factors), a lawyers' portfolio panel,
+  FAQ, final masked headline. No price list (his call). The Raiz site stays in `site/` but is no longer deployed. Skills
+  reinstalled from GitHub (taste-skill, MengTo web-design and motion skills, Anthropic algorithmic-art and frontend-design);
+  logo and photographs to be generated with Codex's built-in image tool (`prompts/paylaw-images.md`), placeholder mark for now.

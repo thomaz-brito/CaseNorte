@@ -11,3 +11,5 @@ site/.taste-skill/chrome-*/
 site/.taste-skill/gate/
 site/.taste-skill/shots-layout/
 site/.taste-skill/*.txt
+paylaw/node_modules/
+paylaw/dist/
