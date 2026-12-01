@@ -2,7 +2,7 @@
 // (money from the future arriving today). Transparent 2D canvas over the hero image, paused off screen.
 
 // Phone position in hero.jpg (1672 x 941), as a fraction of the image.
-const PHONE = { x: 0.652, y: 0.655 };
+const PHONE = { x: 0.836, y: 0.488 };
 const IMG = { w: 1672, h: 941 };
 
 export function startFlow(canvas, img, { reduce = false } = {}) {
@@ -35,12 +35,12 @@ export function startFlow(canvas, img, { reduce = false } = {}) {
     const n = narrow ? 30 : 60;
     curves = Array.from({ length: n }, (_, i) => {
       // origins spread across the sky, above and to the left of the phone
-      const x0 = lerp(focus.x - W * 0.55, focus.x + W * 0.05, (i + Math.random()) / n);
+      const x0 = lerp(focus.x - W * 0.75, focus.x - W * 0.2, (i + Math.random()) / n);
       const y0 = -20 - Math.random() * 40;
       return {
         x0, y0,
         c1x: x0 + rnd(-60, 60), c1y: rnd(H * 0.12, H * 0.35),
-        c2x: focus.x + rnd(-W * 0.12, W * 0.02), c2y: focus.y - rnd(H * 0.05, H * 0.22),
+        c2x: focus.x - rnd(W * 0.1, W * 0.26), c2y: focus.y + rnd(-H * 0.06, H * 0.08),
         w: rnd(0.35, 0.9),
       };
     });

@@ -111,7 +111,7 @@ mm.add('(max-width: 900px), (prefers-reduced-motion: reduce)', () => {
   // no pin on phones: cycle the phone through the steps when it is on screen
   let k = 0, id;
   ScrollTrigger.create({
-    trigger: '.phone', start: 'top 80%', end: 'bottom 10%',
+    trigger: '.hand', start: 'top 80%', end: 'bottom 10%',
     onToggle: (st) => {
       clearInterval(id);
       if (st.isActive) id = setInterval(() => { k = (k + 1) % 4; setStep(k); }, 2600);
@@ -119,6 +119,13 @@ mm.add('(max-width: 900px), (prefers-reduced-motion: reduce)', () => {
   });
   return () => clearInterval(id);
 });
+
+/* scale the 320px-wide app UI to the photographed screen */
+const screenBox = document.querySelector('.hand__screen');
+const fitScreen = () => screenBox && screenBox.style.setProperty('--s', screenBox.getBoundingClientRect().width / 250);
+fitScreen();
+addEventListener('resize', fitScreen);
+document.querySelector('.hand__img').addEventListener('load', fitScreen);
 
 /* ---------- CNJ inputs ---------- */
 $$('[data-cnj-input]').forEach((inp) => inp.addEventListener('input', () => {

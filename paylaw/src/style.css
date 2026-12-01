@@ -322,3 +322,22 @@ button{font:inherit;cursor:pointer}
 .promise,.law,.faq{padding-block:min(130px,13vh)}
 .promise__photo{object-position:50% 18%}
 .notif{top:auto;left:auto;right:18px;bottom:18px;width:min(300px,calc(100% - 36px))}
+
+/* --- logo images --- */
+.brand__logo{height:26px;width:auto}
+.brand__logo--dark{display:none}
+.nav.is-solid .brand__logo--light{display:none}
+.nav.is-solid .brand__logo--dark{display:block}
+.foot .brand__logo{height:22px}
+/* --- realistic phone: photo of a hand, live UI composited into the screen --- */
+.story{background:#f3f1ed}
+.hand{position:relative;height:min(720px,calc(100svh - 96px));aspect-ratio:1122/1402;max-width:92vw}
+.hand__img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hand__screen{position:absolute;left:27.99%;top:9.34%;width:43.85%;height:75.75%;border-radius:7.6%/3.5%;overflow:hidden;background:#fbfaf7}
+.hand__screen .phone__screen{position:absolute;left:0;top:0;width:250px;height:540px;border-radius:0;transform-origin:0 0;transform:scale(var(--s,1))}
+@media (max-width:900px){.hand{height:auto;width:min(380px,92vw)}}
+.hand__screen .scene{padding:44px 14px 16px;gap:10px}
+.hand__screen .phone__bar{padding:16px 16px 0}
+.hand__screen .ui-offer{font-size:38px}
+.hand__screen .ring{width:110px}
+.hand__img{-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);mask-image:linear-gradient(to bottom,#000 78%,transparent 99%)}
