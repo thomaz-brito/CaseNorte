@@ -133,3 +133,8 @@
   Logo drawn as a vector instead (a P whose bowl returns as an arrow: money brought back from the future). The human generated
   the two photographs in the ChatGPT app from `prompts/paylaw-images.md` and sent them; the hero keeps a transparent canvas on
   top of the photo where thin streams cross the evening sky and converge into the phone in her hand.
+- 2026-12-01 — DataJud still overloaded (search queue full on every court tried). Resumable harvester written
+  (`scripts/datajud_harvest.py`, retries with backoff) and left running. Fallback that works now: CNJ Justiça em Números open
+  base (23 Jun 2026). Implied months to clear the civil Juizados Especiais backlog (stock / closed per year), per state court,
+  2009-2025 (`scripts/jn_index.py` → `data/jn/index.json`). 2025, knowledge phase: from ~4 months (TJAC) to ~23 (TJMG); TJSP ~14.
+  The spread between courts is the variable PayLaw prices.

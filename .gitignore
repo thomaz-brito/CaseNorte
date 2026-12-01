@@ -13,3 +13,4 @@ site/.taste-skill/shots-layout/
 site/.taste-skill/*.txt
 paylaw/node_modules/
 paylaw/dist/
+data/datajud/*.state

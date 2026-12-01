@@ -1,0 +1,2808 @@
+{
+ "source": "CNJ Justiça em Números, base 23-Jun-2026",
+ "method": "Implied time = pending stock / cases closed per year (Little's law), in months, for two phases:",
+ "courts": {
+  "TJAC": [
+   {
+    "year": 2009,
+    "new": 24777.0,
+    "months_knowledge": 4.6,
+    "months_enforcement": 4.3
+   },
+   {
+    "year": 2010,
+    "new": 26768.0,
+    "months_knowledge": 3.0,
+    "months_enforcement": 3.0
+   },
+   {
+    "year": 2011,
+    "new": 31370.0,
+    "months_knowledge": 5.4,
+    "months_enforcement": 7.6
+   },
+   {
+    "year": 2012,
+    "new": 32129.0,
+    "months_knowledge": 5.2,
+    "months_enforcement": 6.0
+   },
+   {
+    "year": 2013,
+    "new": 32348.0,
+    "months_knowledge": 5.6,
+    "months_enforcement": 6.7
+   },
+   {
+    "year": 2014,
+    "new": 20401.0,
+    "months_knowledge": 4.1,
+    "months_enforcement": 12.0
+   },
+   {
+    "year": 2015,
+    "new": 13723.0,
+    "months_knowledge": 8.2,
+    "months_enforcement": 9.9
+   },
+   {
+    "year": 2016,
+    "new": 10880.0,
+    "months_knowledge": 9.6,
+    "months_enforcement": 17.5
+   },
+   {
+    "year": 2017,
+    "new": 10549.0,
+    "months_knowledge": 10.0,
+    "months_enforcement": 18.7
+   },
+   {
+    "year": 2018,
+    "new": 10413.0,
+    "months_knowledge": 8.1,
+    "months_enforcement": 26.3
+   },
+   {
+    "year": 2019,
+    "new": 11638.0,
+    "months_knowledge": 9.2,
+    "months_enforcement": 18.2
+   },
+   {
+    "year": 2020,
+    "new": 8712.0,
+    "months_knowledge": 7.2,
+    "months_enforcement": 13.9
+   },
+   {
+    "year": 2021,
+    "new": 12517.0,
+    "months_knowledge": 12.7,
+    "months_enforcement": 13.3
+   },
+   {
+    "year": 2022,
+    "new": 14033.0,
+    "months_knowledge": 17.5,
+    "months_enforcement": 15.0
+   },
+   {
+    "year": 2023,
+    "new": 14725.0,
+    "months_knowledge": 8.5,
+    "months_enforcement": 13.0
+   },
+   {
+    "year": 2024,
+    "new": 15669.0,
+    "months_knowledge": 4.4,
+    "months_enforcement": 9.8
+   },
+   {
+    "year": 2025,
+    "new": 16230.0,
+    "months_knowledge": 4.2,
+    "months_enforcement": 8.5
+   }
+  ],
+  "TJAL": [
+   {
+    "year": 2009,
+    "new": 30164.0,
+    "months_knowledge": 49.7,
+    "months_enforcement": 11.1
+   },
+   {
+    "year": 2010,
+    "new": 24564.0,
+    "months_knowledge": 24.8,
+    "months_enforcement": 10.9
+   },
+   {
+    "year": 2011,
+    "new": 24496.0,
+    "months_knowledge": 18.0,
+    "months_enforcement": 9.2
+   },
+   {
+    "year": 2012,
+    "new": 23677.0,
+    "months_knowledge": 18.1,
+    "months_enforcement": 16.0
+   },
+   {
+    "year": 2013,
+    "new": 27056.0,
+    "months_knowledge": 19.8,
+    "months_enforcement": 14.0
+   },
+   {
+    "year": 2014,
+    "new": 25706.0,
+    "months_knowledge": 20.9,
+    "months_enforcement": 24.1
+   },
+   {
+    "year": 2015,
+    "new": 29059.0,
+    "months_knowledge": 24.6,
+    "months_enforcement": 29.0
+   },
+   {
+    "year": 2016,
+    "new": 29428.0,
+    "months_knowledge": 22.3,
+    "months_enforcement": 47.9
+   },
+   {
+    "year": 2017,
+    "new": 30175.0,
+    "months_knowledge": 19.2,
+    "months_enforcement": 40.7
+   },
+   {
+    "year": 2018,
+    "new": 28266.0,
+    "months_knowledge": 15.8,
+    "months_enforcement": 20.7
+   },
+   {
+    "year": 2019,
+    "new": 30848.0,
+    "months_knowledge": 9.2,
+    "months_enforcement": 15.6
+   },
+   {
+    "year": 2020,
+    "new": 17977.0,
+    "months_knowledge": 10.3,
+    "months_enforcement": 15.1
+   },
+   {
+    "year": 2021,
+    "new": 20468.0,
+    "months_knowledge": 12.3,
+    "months_enforcement": 18.0
+   },
+   {
+    "year": 2022,
+    "new": 21347.0,
+    "months_knowledge": 11.5,
+    "months_enforcement": 17.2
+   },
+   {
+    "year": 2023,
+    "new": 24771.0,
+    "months_knowledge": 9.6,
+    "months_enforcement": 15.3
+   },
+   {
+    "year": 2024,
+    "new": 25655.0,
+    "months_knowledge": 10.2,
+    "months_enforcement": 16.6
+   },
+   {
+    "year": 2025,
+    "new": 27673.0,
+    "months_knowledge": 8.6,
+    "months_enforcement": 14.9
+   }
+  ],
+  "TJAM": [
+   {
+    "year": 2009,
+    "new": 25478.0,
+    "months_knowledge": 6.9,
+    "months_enforcement": 8.8
+   },
+   {
+    "year": 2010,
+    "new": 25824.0,
+    "months_knowledge": 12.6,
+    "months_enforcement": 10.4
+   },
+   {
+    "year": 2011,
+    "new": 26593.0,
+    "months_knowledge": 6.8,
+    "months_enforcement": 27.0
+   },
+   {
+    "year": 2012,
+    "new": 31460.0,
+    "months_knowledge": 6.3,
+    "months_enforcement": 14.4
+   },
+   {
+    "year": 2013,
+    "new": 34474.0,
+    "months_knowledge": 6.2,
+    "months_enforcement": 7.2
+   },
+   {
+    "year": 2014,
+    "new": 35603.0,
+    "months_knowledge": 15.2,
+    "months_enforcement": 16.4
+   },
+   {
+    "year": 2015,
+    "new": 46252.0,
+    "months_knowledge": 17.0,
+    "months_enforcement": 13.3
+   },
+   {
+    "year": 2016,
+    "new": 55809.0,
+    "months_knowledge": 16.6,
+    "months_enforcement": 12.0
+   },
+   {
+    "year": 2017,
+    "new": 51659.0,
+    "months_knowledge": 14.1,
+    "months_enforcement": 13.8
+   },
+   {
+    "year": 2018,
+    "new": 55249.0,
+    "months_knowledge": 15.8,
+    "months_enforcement": 15.5
+   },
+   {
+    "year": 2019,
+    "new": 77629.0,
+    "months_knowledge": 11.1,
+    "months_enforcement": 12.9
+   },
+   {
+    "year": 2020,
+    "new": 100027.0,
+    "months_knowledge": 19.3,
+    "months_enforcement": 10.8
+   },
+   {
+    "year": 2021,
+    "new": 115379.0,
+    "months_knowledge": 13.2,
+    "months_enforcement": 11.0
+   },
+   {
+    "year": 2022,
+    "new": 153723.0,
+    "months_knowledge": 11.3,
+    "months_enforcement": 8.7
+   },
+   {
+    "year": 2023,
+    "new": 196646.0,
+    "months_knowledge": 6.2,
+    "months_enforcement": 6.4
+   },
+   {
+    "year": 2024,
+    "new": 190383.0,
+    "months_knowledge": 7.0,
+    "months_enforcement": 5.1
+   },
+   {
+    "year": 2025,
+    "new": 200329.0,
+    "months_knowledge": 8.7,
+    "months_enforcement": 5.3
+   }
+  ],
+  "TJAP": [
+   {
+    "year": 2009,
+    "new": 16395.0,
+    "months_knowledge": 27.8,
+    "months_enforcement": 20.5
+   },
+   {
+    "year": 2010,
+    "new": 12687.0,
+    "months_knowledge": 19.6,
+    "months_enforcement": 32.1
+   },
+   {
+    "year": 2011,
+    "new": 17732.0,
+    "months_knowledge": 13.3,
+    "months_enforcement": 18.2
+   },
+   {
+    "year": 2012,
+    "new": 14832.0,
+    "months_knowledge": 11.2,
+    "months_enforcement": 14.2
+   },
+   {
+    "year": 2013,
+    "new": 27467.0,
+    "months_knowledge": 3.9,
+    "months_enforcement": 6.1
+   },
+   {
+    "year": 2014,
+    "new": 27179.0,
+    "months_knowledge": 6.0,
+    "months_enforcement": 23.1
+   },
+   {
+    "year": 2015,
+    "new": 30894.0,
+    "months_knowledge": 8.8,
+    "months_enforcement": 9.0
+   },
+   {
+    "year": 2016,
+    "new": 26250.0,
+    "months_knowledge": 6.9,
+    "months_enforcement": 5.6
+   },
+   {
+    "year": 2017,
+    "new": 24865.0,
+    "months_knowledge": 8.4,
+    "months_enforcement": 8.7
+   },
+   {
+    "year": 2018,
+    "new": 26218.0,
+    "months_knowledge": 9.2,
+    "months_enforcement": 6.3
+   },
+   {
+    "year": 2019,
+    "new": 29623.0,
+    "months_knowledge": 9.9,
+    "months_enforcement": 7.8
+   },
+   {
+    "year": 2020,
+    "new": 19112.0,
+    "months_knowledge": 18.2,
+    "months_enforcement": 18.7
+   },
+   {
+    "year": 2021,
+    "new": 35036.0,
+    "months_knowledge": 15.7,
+    "months_enforcement": 16.4
+   },
+   {
+    "year": 2022,
+    "new": 29748.0,
+    "months_knowledge": 15.2,
+    "months_enforcement": 10.3
+   },
+   {
+    "year": 2023,
+    "new": 29377.0,
+    "months_knowledge": 22.6,
+    "months_enforcement": 9.8
+   },
+   {
+    "year": 2024,
+    "new": 25408.0,
+    "months_knowledge": 4.4,
+    "months_enforcement": 7.9
+   },
+   {
+    "year": 2025,
+    "new": 30530.0,
+    "months_knowledge": 5.7,
+    "months_enforcement": 8.3
+   }
+  ],
+  "TJBA": [
+   {
+    "year": 2009,
+    "new": 84786.0,
+    "months_knowledge": 8.4,
+    "months_enforcement": 6.7
+   },
+   {
+    "year": 2010,
+    "new": 116088.0,
+    "months_knowledge": 8.6,
+    "months_enforcement": 5.2
+   },
+   {
+    "year": 2011,
+    "new": 86890.0,
+    "months_knowledge": 10.6,
+    "months_enforcement": 20.1
+   },
+   {
+    "year": 2012,
+    "new": 103240.0,
+    "months_knowledge": 11.6,
+    "months_enforcement": 7.7
+   },
+   {
+    "year": 2013,
+    "new": 144961.0,
+    "months_knowledge": 22.5,
+    "months_enforcement": 9.5
+   },
+   {
+    "year": 2014,
+    "new": 232685.0,
+    "months_knowledge": 2.5,
+    "months_enforcement": 7.9
+   },
+   {
+    "year": 2015,
+    "new": 263499.0,
+    "months_knowledge": 48.3,
+    "months_enforcement": 68.2
+   },
+   {
+    "year": 2016,
+    "new": 333197.0,
+    "months_knowledge": 38.5,
+    "months_enforcement": 25.8
+   },
+   {
+    "year": 2017,
+    "new": 298083.0,
+    "months_knowledge": 5.7,
+    "months_enforcement": 5.9
+   },
+   {
+    "year": 2018,
+    "new": 358326.0,
+    "months_knowledge": 6.6,
+    "months_enforcement": 2.5
+   },
+   {
+    "year": 2019,
+    "new": 420562.0,
+    "months_knowledge": 6.2,
+    "months_enforcement": 2.5
+   },
+   {
+    "year": 2020,
+    "new": 333173.0,
+    "months_knowledge": 14.4,
+    "months_enforcement": 5.0
+   },
+   {
+    "year": 2021,
+    "new": 345989.0,
+    "months_knowledge": 10.6,
+    "months_enforcement": 5.5
+   },
+   {
+    "year": 2022,
+    "new": 356308.0,
+    "months_knowledge": 7.4,
+    "months_enforcement": 5.1
+   },
+   {
+    "year": 2023,
+    "new": 445360.0,
+    "months_knowledge": 7.6,
+    "months_enforcement": 4.7
+   },
+   {
+    "year": 2024,
+    "new": 496463.0,
+    "months_knowledge": 6.6,
+    "months_enforcement": 5.1
+   },
+   {
+    "year": 2025,
+    "new": 498776.0,
+    "months_knowledge": 7.3,
+    "months_enforcement": 6.1
+   }
+  ],
+  "TJCE": [
+   {
+    "year": 2009,
+    "new": 23979.0,
+    "months_knowledge": 17.1,
+    "months_enforcement": 76.2
+   },
+   {
+    "year": 2010,
+    "new": 55690.0,
+    "months_knowledge": 14.0,
+    "months_enforcement": 55.5
+   },
+   {
+    "year": 2011,
+    "new": 61027.0,
+    "months_knowledge": 9.4,
+    "months_enforcement": 38.3
+   },
+   {
+    "year": 2012,
+    "new": 66023.0,
+    "months_knowledge": 15.1,
+    "months_enforcement": 31.2
+   },
+   {
+    "year": 2013,
+    "new": 69677.0,
+    "months_knowledge": 16.6,
+    "months_enforcement": 25.6
+   },
+   {
+    "year": 2014,
+    "new": 47106.0,
+    "months_knowledge": 8.3,
+    "months_enforcement": 14.5
+   },
+   {
+    "year": 2015,
+    "new": 66311.0,
+    "months_knowledge": 14.2,
+    "months_enforcement": 23.0
+   },
+   {
+    "year": 2016,
+    "new": 46390.0,
+    "months_knowledge": 13.8,
+    "months_enforcement": 23.2
+   },
+   {
+    "year": 2017,
+    "new": 48582.0,
+    "months_knowledge": 22.1,
+    "months_enforcement": 18.4
+   },
+   {
+    "year": 2018,
+    "new": 78815.0,
+    "months_knowledge": 18.0,
+    "months_enforcement": 11.9
+   },
+   {
+    "year": 2019,
+    "new": 102881.0,
+    "months_knowledge": 16.9,
+    "months_enforcement": 12.5
+   },
+   {
+    "year": 2020,
+    "new": 41871.0,
+    "months_knowledge": 12.8,
+    "months_enforcement": 17.3
+   },
+   {
+    "year": 2021,
+    "new": 51329.0,
+    "months_knowledge": 14.7,
+    "months_enforcement": 16.4
+   },
+   {
+    "year": 2022,
+    "new": 53935.0,
+    "months_knowledge": 11.0,
+    "months_enforcement": 17.3
+   },
+   {
+    "year": 2023,
+    "new": 59494.0,
+    "months_knowledge": 10.9,
+    "months_enforcement": 15.7
+   },
+   {
+    "year": 2024,
+    "new": 66495.0,
+    "months_knowledge": 9.1,
+    "months_enforcement": 13.6
+   },
+   {
+    "year": 2025,
+    "new": 80143.0,
+    "months_knowledge": 9.3,
+    "months_enforcement": 16.3
+   }
+  ],
+  "TJDFT": [
+   {
+    "year": 2009,
+    "new": 62251.0,
+    "months_knowledge": 6.0,
+    "months_enforcement": 15.9
+   },
+   {
+    "year": 2010,
+    "new": 53991.0,
+    "months_knowledge": 4.1,
+    "months_enforcement": 10.5
+   },
+   {
+    "year": 2011,
+    "new": 54250.0,
+    "months_knowledge": 3.1,
+    "months_enforcement": 8.8
+   },
+   {
+    "year": 2012,
+    "new": 75371.0,
+    "months_knowledge": 4.7,
+    "months_enforcement": 12.4
+   },
+   {
+    "year": 2013,
+    "new": 80998.0,
+    "months_knowledge": 3.8,
+    "months_enforcement": 13.4
+   },
+   {
+    "year": 2014,
+    "new": 79806.0,
+    "months_knowledge": 4.0,
+    "months_enforcement": 6.3
+   },
+   {
+    "year": 2015,
+    "new": 72649.0,
+    "months_knowledge": 7.2,
+    "months_enforcement": 10.8
+   },
+   {
+    "year": 2016,
+    "new": 81250.0,
+    "months_knowledge": 6.6,
+    "months_enforcement": 9.1
+   },
+   {
+    "year": 2017,
+    "new": 83825.0,
+    "months_knowledge": 7.4,
+    "months_enforcement": 9.4
+   },
+   {
+    "year": 2018,
+    "new": 71361.0,
+    "months_knowledge": 8.5,
+    "months_enforcement": 11.5
+   },
+   {
+    "year": 2019,
+    "new": 81651.0,
+    "months_knowledge": 8.3,
+    "months_enforcement": 13.6
+   },
+   {
+    "year": 2020,
+    "new": 48741.0,
+    "months_knowledge": 7.6,
+    "months_enforcement": 18.1
+   },
+   {
+    "year": 2021,
+    "new": 55075.0,
+    "months_knowledge": 8.5,
+    "months_enforcement": 17.0
+   },
+   {
+    "year": 2022,
+    "new": 66596.0,
+    "months_knowledge": 9.8,
+    "months_enforcement": 16.6
+   },
+   {
+    "year": 2023,
+    "new": 77910.0,
+    "months_knowledge": 7.2,
+    "months_enforcement": 16.7
+   },
+   {
+    "year": 2024,
+    "new": 77965.0,
+    "months_knowledge": 7.3,
+    "months_enforcement": 11.2
+   },
+   {
+    "year": 2025,
+    "new": 88265.0,
+    "months_knowledge": 7.0,
+    "months_enforcement": 13.4
+   }
+  ],
+  "TJES": [
+   {
+    "year": 2009,
+    "new": 57959.0,
+    "months_knowledge": 17.6,
+    "months_enforcement": 24.9
+   },
+   {
+    "year": 2010,
+    "new": 62855.0,
+    "months_knowledge": 48.5,
+    "months_enforcement": 28.2
+   },
+   {
+    "year": 2011,
+    "new": 61520.0,
+    "months_knowledge": 46.6,
+    "months_enforcement": 29.6
+   },
+   {
+    "year": 2012,
+    "new": 59665.0,
+    "months_knowledge": 35.9,
+    "months_enforcement": 31.4
+   },
+   {
+    "year": 2013,
+    "new": 56961.0,
+    "months_knowledge": 22.7,
+    "months_enforcement": 23.7
+   },
+   {
+    "year": 2014,
+    "new": 62716.0,
+    "months_knowledge": 19.7,
+    "months_enforcement": 17.5
+   },
+   {
+    "year": 2015,
+    "new": 90213.0,
+    "months_knowledge": 27.7,
+    "months_enforcement": 31.9
+   },
+   {
+    "year": 2016,
+    "new": 123101.0,
+    "months_knowledge": 16.3,
+    "months_enforcement": 15.2
+   },
+   {
+    "year": 2017,
+    "new": 93138.0,
+    "months_knowledge": 18.4,
+    "months_enforcement": 12.1
+   },
+   {
+    "year": 2018,
+    "new": 82054.0,
+    "months_knowledge": 12.3,
+    "months_enforcement": 9.9
+   },
+   {
+    "year": 2019,
+    "new": 88166.0,
+    "months_knowledge": 10.1,
+    "months_enforcement": 8.0
+   },
+   {
+    "year": 2020,
+    "new": 55614.0,
+    "months_knowledge": 22.3,
+    "months_enforcement": 24.0
+   },
+   {
+    "year": 2021,
+    "new": 61385.0,
+    "months_knowledge": 15.9,
+    "months_enforcement": 21.4
+   },
+   {
+    "year": 2022,
+    "new": 66643.0,
+    "months_knowledge": 18.3,
+    "months_enforcement": 24.0
+   },
+   {
+    "year": 2023,
+    "new": 80715.0,
+    "months_knowledge": 15.8,
+    "months_enforcement": 20.0
+   },
+   {
+    "year": 2024,
+    "new": 95067.0,
+    "months_knowledge": 11.9,
+    "months_enforcement": 15.6
+   },
+   {
+    "year": 2025,
+    "new": 102228.0,
+    "months_knowledge": 12.3,
+    "months_enforcement": 18.2
+   }
+  ],
+  "TJGO": [
+   {
+    "year": 2009,
+    "new": 34952.0,
+    "months_knowledge": 9.8,
+    "months_enforcement": 20.2
+   },
+   {
+    "year": 2010,
+    "new": 91462.0,
+    "months_knowledge": 10.9,
+    "months_enforcement": 36.2
+   },
+   {
+    "year": 2011,
+    "new": 74900.0,
+    "months_knowledge": 15.9,
+    "months_enforcement": 27.5
+   },
+   {
+    "year": 2012,
+    "new": 19419.0,
+    "months_knowledge": 11.8,
+    "months_enforcement": 21.0
+   },
+   {
+    "year": 2013,
+    "new": 125784.0,
+    "months_knowledge": 11.2,
+    "months_enforcement": 21.1
+   },
+   {
+    "year": 2014,
+    "new": 137199.0,
+    "months_knowledge": 13.0,
+    "months_enforcement": 13.6
+   },
+   {
+    "year": 2015,
+    "new": 157101.0,
+    "months_knowledge": 15.0,
+    "months_enforcement": 20.8
+   },
+   {
+    "year": 2016,
+    "new": 173223.0,
+    "months_knowledge": 14.5,
+    "months_enforcement": 16.4
+   },
+   {
+    "year": 2017,
+    "new": 147777.0,
+    "months_knowledge": 11.2,
+    "months_enforcement": 14.0
+   },
+   {
+    "year": 2018,
+    "new": 128471.0,
+    "months_knowledge": 11.0,
+    "months_enforcement": 13.7
+   },
+   {
+    "year": 2019,
+    "new": 134198.0,
+    "months_knowledge": 11.4,
+    "months_enforcement": 11.0
+   },
+   {
+    "year": 2020,
+    "new": 122376.0,
+    "months_knowledge": 19.2,
+    "months_enforcement": 19.1
+   },
+   {
+    "year": 2021,
+    "new": 106634.0,
+    "months_knowledge": 11.2,
+    "months_enforcement": 16.0
+   },
+   {
+    "year": 2022,
+    "new": 113651.0,
+    "months_knowledge": 9.5,
+    "months_enforcement": 13.8
+   },
+   {
+    "year": 2023,
+    "new": 129772.0,
+    "months_knowledge": 7.6,
+    "months_enforcement": 10.9
+   },
+   {
+    "year": 2024,
+    "new": 151428.0,
+    "months_knowledge": 5.5,
+    "months_enforcement": 8.2
+   },
+   {
+    "year": 2025,
+    "new": 172362.0,
+    "months_knowledge": 4.9,
+    "months_enforcement": 7.5
+   }
+  ],
+  "TJMA": [
+   {
+    "year": 2009,
+    "new": 35218.0,
+    "months_knowledge": 2.9,
+    "months_enforcement": 2.4
+   },
+   {
+    "year": 2010,
+    "new": 29057.0,
+    "months_knowledge": 9.3,
+    "months_enforcement": 10.0
+   },
+   {
+    "year": 2011,
+    "new": 29600.0,
+    "months_knowledge": 5.6,
+    "months_enforcement": 2.9
+   },
+   {
+    "year": 2012,
+    "new": 35282.0,
+    "months_knowledge": 27.7,
+    "months_enforcement": 12.3
+   },
+   {
+    "year": 2013,
+    "new": 63173.0,
+    "months_knowledge": 10.2,
+    "months_enforcement": null
+   },
+   {
+    "year": 2014,
+    "new": 96792.0,
+    "months_knowledge": 34.4,
+    "months_enforcement": 64.1
+   },
+   {
+    "year": 2015,
+    "new": 91057.0,
+    "months_knowledge": 52.6,
+    "months_enforcement": 59.6
+   },
+   {
+    "year": 2016,
+    "new": 94167.0,
+    "months_knowledge": 48.6,
+    "months_enforcement": 63.8
+   },
+   {
+    "year": 2017,
+    "new": 103657.0,
+    "months_knowledge": 22.6,
+    "months_enforcement": 25.4
+   },
+   {
+    "year": 2018,
+    "new": 92120.0,
+    "months_knowledge": 21.6,
+    "months_enforcement": 19.8
+   },
+   {
+    "year": 2019,
+    "new": 105781.0,
+    "months_knowledge": 12.4,
+    "months_enforcement": 18.6
+   },
+   {
+    "year": 2020,
+    "new": 39513.0,
+    "months_knowledge": 10.5,
+    "months_enforcement": 13.6
+   },
+   {
+    "year": 2021,
+    "new": 42950.0,
+    "months_knowledge": 8.9,
+    "months_enforcement": 13.6
+   },
+   {
+    "year": 2022,
+    "new": 48058.0,
+    "months_knowledge": 7.6,
+    "months_enforcement": 9.2
+   },
+   {
+    "year": 2023,
+    "new": 55242.0,
+    "months_knowledge": 6.4,
+    "months_enforcement": 8.2
+   },
+   {
+    "year": 2024,
+    "new": 57233.0,
+    "months_knowledge": 5.8,
+    "months_enforcement": 8.3
+   },
+   {
+    "year": 2025,
+    "new": 58118.0,
+    "months_knowledge": 4.7,
+    "months_enforcement": 8.2
+   }
+  ],
+  "TJMG": [
+   {
+    "year": 2009,
+    "new": 318387.0,
+    "months_knowledge": 9.3,
+    "months_enforcement": 11.0
+   },
+   {
+    "year": 2010,
+    "new": 300267.0,
+    "months_knowledge": 7.6,
+    "months_enforcement": 15.6
+   },
+   {
+    "year": 2011,
+    "new": 302242.0,
+    "months_knowledge": 9.7,
+    "months_enforcement": 11.3
+   },
+   {
+    "year": 2012,
+    "new": 316761.0,
+    "months_knowledge": 9.4,
+    "months_enforcement": 11.4
+   },
+   {
+    "year": 2013,
+    "new": 322969.0,
+    "months_knowledge": 9.7,
+    "months_enforcement": 13.4
+   },
+   {
+    "year": 2014,
+    "new": 325016.0,
+    "months_knowledge": 10.4,
+    "months_enforcement": 14.0
+   },
+   {
+    "year": 2015,
+    "new": 353525.0,
+    "months_knowledge": 11.2,
+    "months_enforcement": 16.0
+   },
+   {
+    "year": 2016,
+    "new": 421615.0,
+    "months_knowledge": 14.0,
+    "months_enforcement": 18.1
+   },
+   {
+    "year": 2017,
+    "new": 396798.0,
+    "months_knowledge": 14.7,
+    "months_enforcement": 18.8
+   },
+   {
+    "year": 2018,
+    "new": 368101.0,
+    "months_knowledge": 13.0,
+    "months_enforcement": 18.0
+   },
+   {
+    "year": 2019,
+    "new": 335454.0,
+    "months_knowledge": 15.8,
+    "months_enforcement": 18.4
+   },
+   {
+    "year": 2020,
+    "new": 263926.0,
+    "months_knowledge": 24.8,
+    "months_enforcement": 35.1
+   },
+   {
+    "year": 2021,
+    "new": 242987.0,
+    "months_knowledge": 17.8,
+    "months_enforcement": 24.1
+   },
+   {
+    "year": 2022,
+    "new": 279003.0,
+    "months_knowledge": 15.7,
+    "months_enforcement": 21.4
+   },
+   {
+    "year": 2023,
+    "new": 304193.0,
+    "months_knowledge": 13.9,
+    "months_enforcement": 18.4
+   },
+   {
+    "year": 2024,
+    "new": 327594.0,
+    "months_knowledge": 13.0,
+    "months_enforcement": 18.4
+   },
+   {
+    "year": 2025,
+    "new": 351701.0,
+    "months_knowledge": 23.3,
+    "months_enforcement": 17.2
+   }
+  ],
+  "TJMS": [
+   {
+    "year": 2009,
+    "new": 47252.0,
+    "months_knowledge": 5.4,
+    "months_enforcement": 10.3
+   },
+   {
+    "year": 2010,
+    "new": 49477.0,
+    "months_knowledge": 1.4,
+    "months_enforcement": 2.6
+   },
+   {
+    "year": 2011,
+    "new": 45568.0,
+    "months_knowledge": 3.2,
+    "months_enforcement": 7.4
+   },
+   {
+    "year": 2012,
+    "new": 48522.0,
+    "months_knowledge": 3.4,
+    "months_enforcement": 7.9
+   },
+   {
+    "year": 2013,
+    "new": 51035.0,
+    "months_knowledge": 5.3,
+    "months_enforcement": 8.9
+   },
+   {
+    "year": 2014,
+    "new": 52256.0,
+    "months_knowledge": 3.1,
+    "months_enforcement": 6.6
+   },
+   {
+    "year": 2015,
+    "new": 64669.0,
+    "months_knowledge": 7.3,
+    "months_enforcement": 23.6
+   },
+   {
+    "year": 2016,
+    "new": 63235.0,
+    "months_knowledge": 7.3,
+    "months_enforcement": 16.2
+   },
+   {
+    "year": 2017,
+    "new": 68167.0,
+    "months_knowledge": 7.3,
+    "months_enforcement": 15.7
+   },
+   {
+    "year": 2018,
+    "new": 64746.0,
+    "months_knowledge": 7.9,
+    "months_enforcement": 14.9
+   },
+   {
+    "year": 2019,
+    "new": 70071.0,
+    "months_knowledge": 8.2,
+    "months_enforcement": 14.8
+   },
+   {
+    "year": 2020,
+    "new": 48754.0,
+    "months_knowledge": 14.2,
+    "months_enforcement": 21.6
+   },
+   {
+    "year": 2021,
+    "new": 62409.0,
+    "months_knowledge": 12.2,
+    "months_enforcement": 18.5
+   },
+   {
+    "year": 2022,
+    "new": 61258.0,
+    "months_knowledge": 10.9,
+    "months_enforcement": 18.8
+   },
+   {
+    "year": 2023,
+    "new": 68514.0,
+    "months_knowledge": 9.4,
+    "months_enforcement": 16.0
+   },
+   {
+    "year": 2024,
+    "new": 72038.0,
+    "months_knowledge": 8.8,
+    "months_enforcement": 18.9
+   },
+   {
+    "year": 2025,
+    "new": 79502.0,
+    "months_knowledge": 9.0,
+    "months_enforcement": 23.6
+   }
+  ],
+  "TJMT": [
+   {
+    "year": 2009,
+    "new": 50038.0,
+    "months_knowledge": 20.4,
+    "months_enforcement": 48.4
+   },
+   {
+    "year": 2010,
+    "new": 52852.0,
+    "months_knowledge": 25.8,
+    "months_enforcement": 30.2
+   },
+   {
+    "year": 2011,
+    "new": 64641.0,
+    "months_knowledge": 29.1,
+    "months_enforcement": 18.7
+   },
+   {
+    "year": 2012,
+    "new": 82666.0,
+    "months_knowledge": 41.0,
+    "months_enforcement": 27.2
+   },
+   {
+    "year": 2013,
+    "new": 104831.0,
+    "months_knowledge": 18.7,
+    "months_enforcement": 33.4
+   },
+   {
+    "year": 2014,
+    "new": 111212.0,
+    "months_knowledge": 16.9,
+    "months_enforcement": 29.6
+   },
+   {
+    "year": 2015,
+    "new": 133235.0,
+    "months_knowledge": 11.9,
+    "months_enforcement": 23.6
+   },
+   {
+    "year": 2016,
+    "new": 199011.0,
+    "months_knowledge": 10.8,
+    "months_enforcement": 8.8
+   },
+   {
+    "year": 2017,
+    "new": 168617.0,
+    "months_knowledge": 8.0,
+    "months_enforcement": 6.4
+   },
+   {
+    "year": 2018,
+    "new": 130282.0,
+    "months_knowledge": 8.7,
+    "months_enforcement": 13.9
+   },
+   {
+    "year": 2019,
+    "new": 103945.0,
+    "months_knowledge": 7.6,
+    "months_enforcement": 14.7
+   },
+   {
+    "year": 2020,
+    "new": 89090.0,
+    "months_knowledge": 9.2,
+    "months_enforcement": 11.4
+   },
+   {
+    "year": 2021,
+    "new": 99941.0,
+    "months_knowledge": 9.6,
+    "months_enforcement": 9.5
+   },
+   {
+    "year": 2022,
+    "new": 110986.0,
+    "months_knowledge": 8.0,
+    "months_enforcement": 12.7
+   },
+   {
+    "year": 2023,
+    "new": 130800.0,
+    "months_knowledge": 7.6,
+    "months_enforcement": 10.7
+   },
+   {
+    "year": 2024,
+    "new": 111792.0,
+    "months_knowledge": 5.0,
+    "months_enforcement": 6.2
+   },
+   {
+    "year": 2025,
+    "new": 93315.0,
+    "months_knowledge": 4.9,
+    "months_enforcement": 6.1
+   }
+  ],
+  "TJPA": [
+   {
+    "year": 2009,
+    "new": 17682.0,
+    "months_knowledge": 13.0,
+    "months_enforcement": 15.1
+   },
+   {
+    "year": 2010,
+    "new": 29474.0,
+    "months_knowledge": 13.0,
+    "months_enforcement": 13.7
+   },
+   {
+    "year": 2011,
+    "new": 34673.0,
+    "months_knowledge": 13.1,
+    "months_enforcement": 15.8
+   },
+   {
+    "year": 2012,
+    "new": 25778.0,
+    "months_knowledge": 14.3,
+    "months_enforcement": 9.5
+   },
+   {
+    "year": 2013,
+    "new": 25974.0,
+    "months_knowledge": 14.8,
+    "months_enforcement": 10.5
+   },
+   {
+    "year": 2014,
+    "new": 22618.0,
+    "months_knowledge": 28.7,
+    "months_enforcement": 10.6
+   },
+   {
+    "year": 2015,
+    "new": 32540.0,
+    "months_knowledge": 27.5,
+    "months_enforcement": 28.4
+   },
+   {
+    "year": 2016,
+    "new": 44760.0,
+    "months_knowledge": 23.4,
+    "months_enforcement": 42.6
+   },
+   {
+    "year": 2017,
+    "new": 43712.0,
+    "months_knowledge": 17.1,
+    "months_enforcement": 30.6
+   },
+   {
+    "year": 2018,
+    "new": 44892.0,
+    "months_knowledge": 14.3,
+    "months_enforcement": 31.1
+   },
+   {
+    "year": 2019,
+    "new": 41447.0,
+    "months_knowledge": 15.2,
+    "months_enforcement": 14.8
+   },
+   {
+    "year": 2020,
+    "new": 38833.0,
+    "months_knowledge": 19.9,
+    "months_enforcement": 21.1
+   },
+   {
+    "year": 2021,
+    "new": 45432.0,
+    "months_knowledge": 19.2,
+    "months_enforcement": 17.5
+   },
+   {
+    "year": 2022,
+    "new": 48781.0,
+    "months_knowledge": 14.3,
+    "months_enforcement": 17.4
+   },
+   {
+    "year": 2023,
+    "new": 55810.0,
+    "months_knowledge": 12.9,
+    "months_enforcement": 16.4
+   },
+   {
+    "year": 2024,
+    "new": 67928.0,
+    "months_knowledge": 12.3,
+    "months_enforcement": 15.7
+   },
+   {
+    "year": 2025,
+    "new": 71213.0,
+    "months_knowledge": 12.8,
+    "months_enforcement": 16.8
+   }
+  ],
+  "TJPB": [
+   {
+    "year": 2009,
+    "new": 49389.0,
+    "months_knowledge": 19.0,
+    "months_enforcement": 14.0
+   },
+   {
+    "year": 2011,
+    "new": 77266.0,
+    "months_knowledge": 15.4,
+    "months_enforcement": 971.1
+   },
+   {
+    "year": 2012,
+    "new": 66886.0,
+    "months_knowledge": 16.5,
+    "months_enforcement": 30.9
+   },
+   {
+    "year": 2013,
+    "new": 50842.0,
+    "months_knowledge": 9.8,
+    "months_enforcement": 22.4
+   },
+   {
+    "year": 2014,
+    "new": 41213.0,
+    "months_knowledge": 14.2,
+    "months_enforcement": 18.0
+   },
+   {
+    "year": 2015,
+    "new": 41301.0,
+    "months_knowledge": 11.3,
+    "months_enforcement": 18.5
+   },
+   {
+    "year": 2016,
+    "new": 42563.0,
+    "months_knowledge": 10.4,
+    "months_enforcement": 35.5
+   },
+   {
+    "year": 2017,
+    "new": 41679.0,
+    "months_knowledge": 10.1,
+    "months_enforcement": 21.7
+   },
+   {
+    "year": 2018,
+    "new": 34255.0,
+    "months_knowledge": 11.5,
+    "months_enforcement": 17.9
+   },
+   {
+    "year": 2019,
+    "new": 35966.0,
+    "months_knowledge": 4.4,
+    "months_enforcement": 29.1
+   },
+   {
+    "year": 2020,
+    "new": 27971.0,
+    "months_knowledge": 10.3,
+    "months_enforcement": 12.2
+   },
+   {
+    "year": 2021,
+    "new": 32641.0,
+    "months_knowledge": 8.4,
+    "months_enforcement": 9.3
+   },
+   {
+    "year": 2022,
+    "new": 35031.0,
+    "months_knowledge": 10.1,
+    "months_enforcement": 9.7
+   },
+   {
+    "year": 2023,
+    "new": 59163.0,
+    "months_knowledge": 9.2,
+    "months_enforcement": 7.5
+   },
+   {
+    "year": 2024,
+    "new": 66015.0,
+    "months_knowledge": 9.9,
+    "months_enforcement": 9.1
+   },
+   {
+    "year": 2025,
+    "new": 75832.0,
+    "months_knowledge": 10.2,
+    "months_enforcement": 10.2
+   }
+  ],
+  "TJPE": [
+   {
+    "year": 2009,
+    "new": 93891.0,
+    "months_knowledge": 17.4,
+    "months_enforcement": 2703.3
+   },
+   {
+    "year": 2010,
+    "new": 90263.0,
+    "months_knowledge": 10.8,
+    "months_enforcement": 94.3
+   },
+   {
+    "year": 2011,
+    "new": 98028.0,
+    "months_knowledge": 12.5,
+    "months_enforcement": 71.9
+   },
+   {
+    "year": 2012,
+    "new": 107943.0,
+    "months_knowledge": 15.2,
+    "months_enforcement": 50.7
+   },
+   {
+    "year": 2013,
+    "new": 101590.0,
+    "months_knowledge": 10.1,
+    "months_enforcement": 60.7
+   },
+   {
+    "year": 2014,
+    "new": 91273.0,
+    "months_knowledge": 11.2,
+    "months_enforcement": 84.6
+   },
+   {
+    "year": 2015,
+    "new": 87350.0,
+    "months_knowledge": 13.5,
+    "months_enforcement": 40.8
+   },
+   {
+    "year": 2016,
+    "new": 84669.0,
+    "months_knowledge": 9.6,
+    "months_enforcement": 37.3
+   },
+   {
+    "year": 2017,
+    "new": 82936.0,
+    "months_knowledge": 8.2,
+    "months_enforcement": 17.2
+   },
+   {
+    "year": 2018,
+    "new": 81149.0,
+    "months_knowledge": 10.3,
+    "months_enforcement": 22.9
+   },
+   {
+    "year": 2019,
+    "new": 100529.0,
+    "months_knowledge": 9.5,
+    "months_enforcement": 14.6
+   },
+   {
+    "year": 2020,
+    "new": 66802.0,
+    "months_knowledge": 21.0,
+    "months_enforcement": 18.8
+   },
+   {
+    "year": 2021,
+    "new": 83512.0,
+    "months_knowledge": 21.3,
+    "months_enforcement": 17.4
+   },
+   {
+    "year": 2022,
+    "new": 82038.0,
+    "months_knowledge": 13.4,
+    "months_enforcement": 15.0
+   },
+   {
+    "year": 2023,
+    "new": 86369.0,
+    "months_knowledge": 9.9,
+    "months_enforcement": 13.7
+   },
+   {
+    "year": 2024,
+    "new": 78815.0,
+    "months_knowledge": 5.5,
+    "months_enforcement": 12.5
+   },
+   {
+    "year": 2025,
+    "new": 85751.0,
+    "months_knowledge": 6.2,
+    "months_enforcement": 10.7
+   }
+  ],
+  "TJPI": [
+   {
+    "year": 2009,
+    "new": 13675.0,
+    "months_knowledge": 36.5,
+    "months_enforcement": 10.6
+   },
+   {
+    "year": 2010,
+    "new": 19776.0,
+    "months_knowledge": 8.8,
+    "months_enforcement": 3.6
+   },
+   {
+    "year": 2011,
+    "new": 23460.0,
+    "months_knowledge": 28.2,
+    "months_enforcement": 4.9
+   },
+   {
+    "year": 2012,
+    "new": 20950.0,
+    "months_knowledge": 40.2,
+    "months_enforcement": 8.6
+   },
+   {
+    "year": 2013,
+    "new": 41450.0,
+    "months_knowledge": 15.3,
+    "months_enforcement": 9.6
+   },
+   {
+    "year": 2014,
+    "new": 37816.0,
+    "months_knowledge": 34.0,
+    "months_enforcement": 123.5
+   },
+   {
+    "year": 2015,
+    "new": 40299.0,
+    "months_knowledge": 21.0,
+    "months_enforcement": 787.1
+   },
+   {
+    "year": 2016,
+    "new": 45925.0,
+    "months_knowledge": 30.1,
+    "months_enforcement": 32.2
+   },
+   {
+    "year": 2017,
+    "new": 44529.0,
+    "months_knowledge": 17.0,
+    "months_enforcement": 16.2
+   },
+   {
+    "year": 2018,
+    "new": 50478.0,
+    "months_knowledge": 17.3,
+    "months_enforcement": 12.3
+   },
+   {
+    "year": 2019,
+    "new": 47635.0,
+    "months_knowledge": 20.1,
+    "months_enforcement": 14.3
+   },
+   {
+    "year": 2020,
+    "new": 33816.0,
+    "months_knowledge": 16.6,
+    "months_enforcement": 18.6
+   },
+   {
+    "year": 2021,
+    "new": 34834.0,
+    "months_knowledge": 16.9,
+    "months_enforcement": 17.5
+   },
+   {
+    "year": 2022,
+    "new": 34438.0,
+    "months_knowledge": 10.8,
+    "months_enforcement": 13.2
+   },
+   {
+    "year": 2023,
+    "new": 38732.0,
+    "months_knowledge": 10.5,
+    "months_enforcement": 12.4
+   },
+   {
+    "year": 2024,
+    "new": 44995.0,
+    "months_knowledge": 8.2,
+    "months_enforcement": 11.0
+   },
+   {
+    "year": 2025,
+    "new": 48136.0,
+    "months_knowledge": 7.5,
+    "months_enforcement": 10.8
+   }
+  ],
+  "TJPR": [
+   {
+    "year": 2009,
+    "new": 139383.0,
+    "months_knowledge": 16.8,
+    "months_enforcement": 181.4
+   },
+   {
+    "year": 2010,
+    "new": 172469.0,
+    "months_knowledge": 15.9,
+    "months_enforcement": 21.2
+   },
+   {
+    "year": 2011,
+    "new": 186737.0,
+    "months_knowledge": 14.1,
+    "months_enforcement": 21.1
+   },
+   {
+    "year": 2012,
+    "new": 211484.0,
+    "months_knowledge": 15.9,
+    "months_enforcement": 25.3
+   },
+   {
+    "year": 2013,
+    "new": 201175.0,
+    "months_knowledge": 14.7,
+    "months_enforcement": 16.8
+   },
+   {
+    "year": 2014,
+    "new": 233875.0,
+    "months_knowledge": 12.6,
+    "months_enforcement": 20.4
+   },
+   {
+    "year": 2015,
+    "new": 291794.0,
+    "months_knowledge": 17.9,
+    "months_enforcement": 17.7
+   },
+   {
+    "year": 2016,
+    "new": 276406.0,
+    "months_knowledge": 17.6,
+    "months_enforcement": 25.2
+   },
+   {
+    "year": 2017,
+    "new": 314033.0,
+    "months_knowledge": 21.6,
+    "months_enforcement": 23.7
+   },
+   {
+    "year": 2018,
+    "new": 265510.0,
+    "months_knowledge": 21.8,
+    "months_enforcement": 23.2
+   },
+   {
+    "year": 2019,
+    "new": 279652.0,
+    "months_knowledge": 23.4,
+    "months_enforcement": 24.6
+   },
+   {
+    "year": 2020,
+    "new": 201528.0,
+    "months_knowledge": 19.9,
+    "months_enforcement": 20.6
+   },
+   {
+    "year": 2021,
+    "new": 204493.0,
+    "months_knowledge": 21.3,
+    "months_enforcement": 24.0
+   },
+   {
+    "year": 2022,
+    "new": 219510.0,
+    "months_knowledge": 18.8,
+    "months_enforcement": 20.7
+   },
+   {
+    "year": 2023,
+    "new": 236459.0,
+    "months_knowledge": 18.5,
+    "months_enforcement": 14.8
+   },
+   {
+    "year": 2024,
+    "new": 261603.0,
+    "months_knowledge": 15.9,
+    "months_enforcement": 17.6
+   },
+   {
+    "year": 2025,
+    "new": 270429.0,
+    "months_knowledge": 16.4,
+    "months_enforcement": 19.2
+   }
+  ],
+  "TJRJ": [
+   {
+    "year": 2009,
+    "new": 490004.0,
+    "months_knowledge": 12.6,
+    "months_enforcement": 23.1
+   },
+   {
+    "year": 2010,
+    "new": 447111.0,
+    "months_knowledge": 7.7,
+    "months_enforcement": 23.0
+   },
+   {
+    "year": 2011,
+    "new": 515176.0,
+    "months_knowledge": 9.0,
+    "months_enforcement": 26.6
+   },
+   {
+    "year": 2012,
+    "new": 619136.0,
+    "months_knowledge": 8.1,
+    "months_enforcement": 28.8
+   },
+   {
+    "year": 2013,
+    "new": 702580.0,
+    "months_knowledge": 11.3,
+    "months_enforcement": 21.7
+   },
+   {
+    "year": 2014,
+    "new": 709042.0,
+    "months_knowledge": 10.9,
+    "months_enforcement": 21.2
+   },
+   {
+    "year": 2015,
+    "new": 760556.0,
+    "months_knowledge": 10.2,
+    "months_enforcement": 19.2
+   },
+   {
+    "year": 2016,
+    "new": 671400.0,
+    "months_knowledge": 9.5,
+    "months_enforcement": 19.0
+   },
+   {
+    "year": 2017,
+    "new": 588599.0,
+    "months_knowledge": 7.6,
+    "months_enforcement": 17.2
+   },
+   {
+    "year": 2018,
+    "new": 540554.0,
+    "months_knowledge": 7.4,
+    "months_enforcement": 15.7
+   },
+   {
+    "year": 2019,
+    "new": 560827.0,
+    "months_knowledge": 6.5,
+    "months_enforcement": 12.2
+   },
+   {
+    "year": 2020,
+    "new": 401295.0,
+    "months_knowledge": 11.2,
+    "months_enforcement": 38.2
+   },
+   {
+    "year": 2021,
+    "new": 431719.0,
+    "months_knowledge": 11.4,
+    "months_enforcement": 37.5
+   },
+   {
+    "year": 2022,
+    "new": 450826.0,
+    "months_knowledge": 13.3,
+    "months_enforcement": 23.3
+   },
+   {
+    "year": 2023,
+    "new": 463995.0,
+    "months_knowledge": 9.8,
+    "months_enforcement": 14.8
+   },
+   {
+    "year": 2024,
+    "new": 499205.0,
+    "months_knowledge": 7.9,
+    "months_enforcement": 10.6
+   },
+   {
+    "year": 2025,
+    "new": 470320.0,
+    "months_knowledge": 8.6,
+    "months_enforcement": 10.6
+   }
+  ],
+  "TJRN": [
+   {
+    "year": 2009,
+    "new": 60005.0,
+    "months_knowledge": 10.3,
+    "months_enforcement": 356.1
+   },
+   {
+    "year": 2010,
+    "new": 56444.0,
+    "months_knowledge": 9.2,
+    "months_enforcement": 7.2
+   },
+   {
+    "year": 2011,
+    "new": 56857.0,
+    "months_knowledge": 13.0,
+    "months_enforcement": 10.5
+   },
+   {
+    "year": 2012,
+    "new": 64888.0,
+    "months_knowledge": 16.4,
+    "months_enforcement": 8.7
+   },
+   {
+    "year": 2013,
+    "new": 66897.0,
+    "months_knowledge": 13.7,
+    "months_enforcement": 11.3
+   },
+   {
+    "year": 2014,
+    "new": 66214.0,
+    "months_knowledge": 14.7,
+    "months_enforcement": 8.9
+   },
+   {
+    "year": 2015,
+    "new": 70230.0,
+    "months_knowledge": 21.5,
+    "months_enforcement": 28.9
+   },
+   {
+    "year": 2016,
+    "new": 74827.0,
+    "months_knowledge": 16.0,
+    "months_enforcement": 16.1
+   },
+   {
+    "year": 2017,
+    "new": 70461.0,
+    "months_knowledge": 9.2,
+    "months_enforcement": 14.4
+   },
+   {
+    "year": 2018,
+    "new": 70819.0,
+    "months_knowledge": 14.8,
+    "months_enforcement": 9.6
+   },
+   {
+    "year": 2019,
+    "new": 86919.0,
+    "months_knowledge": 9.7,
+    "months_enforcement": 15.2
+   },
+   {
+    "year": 2020,
+    "new": 78947.0,
+    "months_knowledge": 12.4,
+    "months_enforcement": 17.5
+   },
+   {
+    "year": 2021,
+    "new": 66704.0,
+    "months_knowledge": 12.3,
+    "months_enforcement": 14.9
+   },
+   {
+    "year": 2022,
+    "new": 77313.0,
+    "months_knowledge": 11.6,
+    "months_enforcement": 19.6
+   },
+   {
+    "year": 2023,
+    "new": 88062.0,
+    "months_knowledge": 11.3,
+    "months_enforcement": 12.5
+   },
+   {
+    "year": 2024,
+    "new": 93996.0,
+    "months_knowledge": 8.9,
+    "months_enforcement": 15.6
+   },
+   {
+    "year": 2025,
+    "new": 127227.0,
+    "months_knowledge": 10.5,
+    "months_enforcement": 16.4
+   }
+  ],
+  "TJRO": [
+   {
+    "year": 2009,
+    "new": 18754.0,
+    "months_knowledge": 5.7,
+    "months_enforcement": 8.9
+   },
+   {
+    "year": 2010,
+    "new": 23297.0,
+    "months_knowledge": 6.1,
+    "months_enforcement": 3.4
+   },
+   {
+    "year": 2011,
+    "new": 23944.0,
+    "months_knowledge": 5.8,
+    "months_enforcement": 3.6
+   },
+   {
+    "year": 2012,
+    "new": 30725.0,
+    "months_knowledge": 9.1,
+    "months_enforcement": 6.0
+   },
+   {
+    "year": 2013,
+    "new": 35879.0,
+    "months_knowledge": 9.6,
+    "months_enforcement": 11.1
+   },
+   {
+    "year": 2014,
+    "new": 35322.0,
+    "months_knowledge": 10.3,
+    "months_enforcement": 14.5
+   },
+   {
+    "year": 2015,
+    "new": 37165.0,
+    "months_knowledge": 10.0,
+    "months_enforcement": 27.2
+   },
+   {
+    "year": 2016,
+    "new": 48444.0,
+    "months_knowledge": 11.1,
+    "months_enforcement": 20.1
+   },
+   {
+    "year": 2017,
+    "new": 47295.0,
+    "months_knowledge": 9.7,
+    "months_enforcement": 15.5
+   },
+   {
+    "year": 2018,
+    "new": 48936.0,
+    "months_knowledge": 11.5,
+    "months_enforcement": 14.1
+   },
+   {
+    "year": 2019,
+    "new": 57806.0,
+    "months_knowledge": 8.2,
+    "months_enforcement": 14.1
+   },
+   {
+    "year": 2020,
+    "new": 48893.0,
+    "months_knowledge": 6.6,
+    "months_enforcement": 7.5
+   },
+   {
+    "year": 2021,
+    "new": 57155.0,
+    "months_knowledge": 10.4,
+    "months_enforcement": 8.9
+   },
+   {
+    "year": 2022,
+    "new": 65305.0,
+    "months_knowledge": 9.7,
+    "months_enforcement": 11.0
+   },
+   {
+    "year": 2023,
+    "new": 59224.0,
+    "months_knowledge": 5.6,
+    "months_enforcement": 8.4
+   },
+   {
+    "year": 2024,
+    "new": 43749.0,
+    "months_knowledge": 5.0,
+    "months_enforcement": 6.6
+   },
+   {
+    "year": 2025,
+    "new": 45973.0,
+    "months_knowledge": 5.8,
+    "months_enforcement": 9.1
+   }
+  ],
+  "TJRR": [
+   {
+    "year": 2009,
+    "new": 6632.0,
+    "months_knowledge": 13.7,
+    "months_enforcement": 19.4
+   },
+   {
+    "year": 2010,
+    "new": 7805.0,
+    "months_knowledge": 9.3,
+    "months_enforcement": 8.8
+   },
+   {
+    "year": 2011,
+    "new": 10367.0,
+    "months_knowledge": 5.8,
+    "months_enforcement": 42.9
+   },
+   {
+    "year": 2012,
+    "new": 9867.0,
+    "months_knowledge": 4.7,
+    "months_enforcement": 25.8
+   },
+   {
+    "year": 2013,
+    "new": 16191.0,
+    "months_knowledge": 4.3,
+    "months_enforcement": 21.5
+   },
+   {
+    "year": 2014,
+    "new": 19453.0,
+    "months_knowledge": 6.8,
+    "months_enforcement": 8.7
+   },
+   {
+    "year": 2015,
+    "new": 13978.0,
+    "months_knowledge": 5.2,
+    "months_enforcement": 3.1
+   },
+   {
+    "year": 2016,
+    "new": 12545.0,
+    "months_knowledge": 5.4,
+    "months_enforcement": 5.2
+   },
+   {
+    "year": 2017,
+    "new": 7861.0,
+    "months_knowledge": 4.9,
+    "months_enforcement": 3.9
+   },
+   {
+    "year": 2018,
+    "new": 6727.0,
+    "months_knowledge": 4.7,
+    "months_enforcement": 7.7
+   },
+   {
+    "year": 2019,
+    "new": 8089.0,
+    "months_knowledge": 5.8,
+    "months_enforcement": 5.0
+   },
+   {
+    "year": 2020,
+    "new": 5876.0,
+    "months_knowledge": 10.4,
+    "months_enforcement": 7.0
+   },
+   {
+    "year": 2021,
+    "new": 6353.0,
+    "months_knowledge": 11.1,
+    "months_enforcement": 4.5
+   },
+   {
+    "year": 2022,
+    "new": 6547.0,
+    "months_knowledge": 8.9,
+    "months_enforcement": 5.0
+   },
+   {
+    "year": 2023,
+    "new": 8538.0,
+    "months_knowledge": 11.2,
+    "months_enforcement": 8.4
+   },
+   {
+    "year": 2024,
+    "new": 11378.0,
+    "months_knowledge": 8.9,
+    "months_enforcement": 7.5
+   },
+   {
+    "year": 2025,
+    "new": 16393.0,
+    "months_knowledge": 8.6,
+    "months_enforcement": 9.8
+   }
+  ],
+  "TJRS": [
+   {
+    "year": 2009,
+    "new": 244893.0,
+    "months_knowledge": 5.3,
+    "months_enforcement": 7.5
+   },
+   {
+    "year": 2010,
+    "new": 233678.0,
+    "months_knowledge": 4.1,
+    "months_enforcement": 6.5
+   },
+   {
+    "year": 2011,
+    "new": 234776.0,
+    "months_knowledge": 4.6,
+    "months_enforcement": 7.3
+   },
+   {
+    "year": 2012,
+    "new": 226013.0,
+    "months_knowledge": 4.8,
+    "months_enforcement": 8.8
+   },
+   {
+    "year": 2013,
+    "new": 212990.0,
+    "months_knowledge": 5.1,
+    "months_enforcement": 8.7
+   },
+   {
+    "year": 2014,
+    "new": 208231.0,
+    "months_knowledge": 5.8,
+    "months_enforcement": 16.7
+   },
+   {
+    "year": 2015,
+    "new": 244761.0,
+    "months_knowledge": 7.5,
+    "months_enforcement": 8.6
+   },
+   {
+    "year": 2016,
+    "new": 248824.0,
+    "months_knowledge": 8.0,
+    "months_enforcement": 10.7
+   },
+   {
+    "year": 2017,
+    "new": 270004.0,
+    "months_knowledge": 10.7,
+    "months_enforcement": 11.7
+   },
+   {
+    "year": 2018,
+    "new": 265631.0,
+    "months_knowledge": 11.6,
+    "months_enforcement": 12.5
+   },
+   {
+    "year": 2019,
+    "new": 302410.0,
+    "months_knowledge": 15.0,
+    "months_enforcement": 14.3
+   },
+   {
+    "year": 2020,
+    "new": 150358.0,
+    "months_knowledge": 24.8,
+    "months_enforcement": 33.0
+   },
+   {
+    "year": 2021,
+    "new": 165002.0,
+    "months_knowledge": 31.1,
+    "months_enforcement": 37.3
+   },
+   {
+    "year": 2022,
+    "new": 215441.0,
+    "months_knowledge": 25.4,
+    "months_enforcement": 41.6
+   },
+   {
+    "year": 2023,
+    "new": 238777.0,
+    "months_knowledge": 17.0,
+    "months_enforcement": 29.1
+   },
+   {
+    "year": 2024,
+    "new": 268523.0,
+    "months_knowledge": 13.6,
+    "months_enforcement": 24.7
+   },
+   {
+    "year": 2025,
+    "new": 266987.0,
+    "months_knowledge": 16.2,
+    "months_enforcement": 19.9
+   }
+  ],
+  "TJSC": [
+   {
+    "year": 2009,
+    "new": 68148.0,
+    "months_knowledge": 17.8,
+    "months_enforcement": 25.0
+   },
+   {
+    "year": 2010,
+    "new": 72798.0,
+    "months_knowledge": 16.6,
+    "months_enforcement": 16.3
+   },
+   {
+    "year": 2011,
+    "new": 80316.0,
+    "months_knowledge": 20.7,
+    "months_enforcement": 32.9
+   },
+   {
+    "year": 2012,
+    "new": 79333.0,
+    "months_knowledge": 17.9,
+    "months_enforcement": 34.5
+   },
+   {
+    "year": 2013,
+    "new": 198992.0,
+    "months_knowledge": 31.0,
+    "months_enforcement": 49.5
+   },
+   {
+    "year": 2014,
+    "new": 192176.0,
+    "months_knowledge": 18.5,
+    "months_enforcement": 38.1
+   },
+   {
+    "year": 2015,
+    "new": 92712.0,
+    "months_knowledge": 18.1,
+    "months_enforcement": 29.7
+   },
+   {
+    "year": 2016,
+    "new": 93263.0,
+    "months_knowledge": 8.6,
+    "months_enforcement": 39.3
+   },
+   {
+    "year": 2017,
+    "new": 80185.0,
+    "months_knowledge": 13.5,
+    "months_enforcement": 43.8
+   },
+   {
+    "year": 2018,
+    "new": 78584.0,
+    "months_knowledge": 16.1,
+    "months_enforcement": 37.0
+   },
+   {
+    "year": 2019,
+    "new": 112123.0,
+    "months_knowledge": 10.7,
+    "months_enforcement": 15.2
+   },
+   {
+    "year": 2020,
+    "new": 81375.0,
+    "months_knowledge": 15.1,
+    "months_enforcement": 26.3
+   },
+   {
+    "year": 2021,
+    "new": 91060.0,
+    "months_knowledge": 14.3,
+    "months_enforcement": 23.7
+   },
+   {
+    "year": 2022,
+    "new": 108003.0,
+    "months_knowledge": 13.9,
+    "months_enforcement": 22.8
+   },
+   {
+    "year": 2023,
+    "new": 128554.0,
+    "months_knowledge": 11.9,
+    "months_enforcement": 14.6
+   },
+   {
+    "year": 2024,
+    "new": 155172.0,
+    "months_knowledge": 9.1,
+    "months_enforcement": 16.7
+   },
+   {
+    "year": 2025,
+    "new": 186111.0,
+    "months_knowledge": 7.2,
+    "months_enforcement": 16.4
+   }
+  ],
+  "TJSE": [
+   {
+    "year": 2009,
+    "new": 28168.0,
+    "months_knowledge": 4.3,
+    "months_enforcement": 7.7
+   },
+   {
+    "year": 2010,
+    "new": 29297.0,
+    "months_knowledge": 5.1,
+    "months_enforcement": 19.4
+   },
+   {
+    "year": 2011,
+    "new": 34509.0,
+    "months_knowledge": 5.0,
+    "months_enforcement": 10.8
+   },
+   {
+    "year": 2012,
+    "new": 42991.0,
+    "months_knowledge": 4.6,
+    "months_enforcement": 7.6
+   },
+   {
+    "year": 2013,
+    "new": 50082.0,
+    "months_knowledge": 4.3,
+    "months_enforcement": 5.2
+   },
+   {
+    "year": 2014,
+    "new": 41859.0,
+    "months_knowledge": 5.1,
+    "months_enforcement": 16.4
+   },
+   {
+    "year": 2015,
+    "new": 46763.0,
+    "months_knowledge": 3.4,
+    "months_enforcement": 8.7
+   },
+   {
+    "year": 2016,
+    "new": 48601.0,
+    "months_knowledge": 9.1,
+    "months_enforcement": 9.0
+   },
+   {
+    "year": 2017,
+    "new": 50773.0,
+    "months_knowledge": 4.0,
+    "months_enforcement": 5.4
+   },
+   {
+    "year": 2018,
+    "new": 41003.0,
+    "months_knowledge": 4.7,
+    "months_enforcement": 5.9
+   },
+   {
+    "year": 2019,
+    "new": 40621.0,
+    "months_knowledge": 5.2,
+    "months_enforcement": 6.6
+   },
+   {
+    "year": 2020,
+    "new": 30756.0,
+    "months_knowledge": 7.1,
+    "months_enforcement": 10.0
+   },
+   {
+    "year": 2021,
+    "new": 34188.0,
+    "months_knowledge": 7.2,
+    "months_enforcement": 9.2
+   },
+   {
+    "year": 2022,
+    "new": 36131.0,
+    "months_knowledge": 6.1,
+    "months_enforcement": 7.2
+   },
+   {
+    "year": 2023,
+    "new": 41529.0,
+    "months_knowledge": 6.2,
+    "months_enforcement": 7.4
+   },
+   {
+    "year": 2024,
+    "new": 39838.0,
+    "months_knowledge": 5.4,
+    "months_enforcement": 8.6
+   },
+   {
+    "year": 2025,
+    "new": 43813.0,
+    "months_knowledge": 5.1,
+    "months_enforcement": 6.7
+   }
+  ],
+  "TJSP": [
+   {
+    "year": 2009,
+    "new": 452002.0,
+    "months_knowledge": 14.1,
+    "months_enforcement": null
+   },
+   {
+    "year": 2010,
+    "new": 393090.0,
+    "months_knowledge": 10.7,
+    "months_enforcement": null
+   },
+   {
+    "year": 2011,
+    "new": 411020.0,
+    "months_knowledge": 19.1,
+    "months_enforcement": 30.8
+   },
+   {
+    "year": 2012,
+    "new": 418507.0,
+    "months_knowledge": 20.1,
+    "months_enforcement": 67.1
+   },
+   {
+    "year": 2013,
+    "new": 434473.0,
+    "months_knowledge": 21.5,
+    "months_enforcement": 9.8
+   },
+   {
+    "year": 2014,
+    "new": 406094.0,
+    "months_knowledge": 14.6,
+    "months_enforcement": 17.7
+   },
+   {
+    "year": 2015,
+    "new": 414754.0,
+    "months_knowledge": 13.6,
+    "months_enforcement": 18.9
+   },
+   {
+    "year": 2016,
+    "new": 439195.0,
+    "months_knowledge": 13.5,
+    "months_enforcement": 21.9
+   },
+   {
+    "year": 2017,
+    "new": 489784.0,
+    "months_knowledge": 10.0,
+    "months_enforcement": 19.3
+   },
+   {
+    "year": 2018,
+    "new": 461779.0,
+    "months_knowledge": 9.1,
+    "months_enforcement": 18.3
+   },
+   {
+    "year": 2019,
+    "new": 504436.0,
+    "months_knowledge": 9.1,
+    "months_enforcement": 19.7
+   },
+   {
+    "year": 2020,
+    "new": 239008.0,
+    "months_knowledge": 16.8,
+    "months_enforcement": 24.1
+   },
+   {
+    "year": 2021,
+    "new": 264384.0,
+    "months_knowledge": 16.8,
+    "months_enforcement": 23.9
+   },
+   {
+    "year": 2022,
+    "new": 319869.0,
+    "months_knowledge": 15.9,
+    "months_enforcement": 20.0
+   },
+   {
+    "year": 2023,
+    "new": 373270.0,
+    "months_knowledge": 15.8,
+    "months_enforcement": 17.9
+   },
+   {
+    "year": 2024,
+    "new": 400718.0,
+    "months_knowledge": 13.4,
+    "months_enforcement": 17.3
+   },
+   {
+    "year": 2025,
+    "new": 444068.0,
+    "months_knowledge": 13.8,
+    "months_enforcement": 19.1
+   }
+  ],
+  "TJTO": [
+   {
+    "year": 2009,
+    "new": 11264.0,
+    "months_knowledge": 9.6,
+    "months_enforcement": 15.2
+   },
+   {
+    "year": 2010,
+    "new": 8541.0,
+    "months_knowledge": 17.1,
+    "months_enforcement": 27.2
+   },
+   {
+    "year": 2011,
+    "new": 11204.0,
+    "months_knowledge": 13.5,
+    "months_enforcement": 13.1
+   },
+   {
+    "year": 2012,
+    "new": 13140.0,
+    "months_knowledge": 17.7,
+    "months_enforcement": 13.0
+   },
+   {
+    "year": 2013,
+    "new": 14687.0,
+    "months_knowledge": 10.8,
+    "months_enforcement": 18.3
+   },
+   {
+    "year": 2014,
+    "new": 13833.0,
+    "months_knowledge": 7.8,
+    "months_enforcement": 16.4
+   },
+   {
+    "year": 2015,
+    "new": 19325.0,
+    "months_knowledge": 6.9,
+    "months_enforcement": 18.7
+   },
+   {
+    "year": 2016,
+    "new": 24388.0,
+    "months_knowledge": 12.6,
+    "months_enforcement": 15.7
+   },
+   {
+    "year": 2017,
+    "new": 27214.0,
+    "months_knowledge": 12.2,
+    "months_enforcement": 12.6
+   },
+   {
+    "year": 2018,
+    "new": 29123.0,
+    "months_knowledge": 11.1,
+    "months_enforcement": 10.9
+   },
+   {
+    "year": 2019,
+    "new": 41035.0,
+    "months_knowledge": 14.1,
+    "months_enforcement": 12.7
+   },
+   {
+    "year": 2020,
+    "new": 24459.0,
+    "months_knowledge": 17.6,
+    "months_enforcement": 16.6
+   },
+   {
+    "year": 2021,
+    "new": 18700.0,
+    "months_knowledge": 18.0,
+    "months_enforcement": 17.2
+   },
+   {
+    "year": 2022,
+    "new": 18753.0,
+    "months_knowledge": 19.5,
+    "months_enforcement": 22.2
+   },
+   {
+    "year": 2023,
+    "new": 20473.0,
+    "months_knowledge": 16.3,
+    "months_enforcement": 22.9
+   },
+   {
+    "year": 2024,
+    "new": 27679.0,
+    "months_knowledge": 15.8,
+    "months_enforcement": 25.6
+   },
+   {
+    "year": 2025,
+    "new": 31838.0,
+    "months_knowledge": 16.6,
+    "months_enforcement": 31.1
+   }
+  ]
+ }
+}
