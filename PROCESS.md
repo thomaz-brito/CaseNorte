@@ -138,3 +138,6 @@
   base (23 Jun 2026). Implied months to clear the civil Juizados Especiais backlog (stock / closed per year), per state court,
   2009-2025 (`scripts/jn_index.py` → `data/jn/index.json`). 2025, knowledge phase: from ~4 months (TJAC) to ~23 (TJMG); TJSP ~14.
   The spread between courts is the variable PayLaw prices.
+- 2026-12-01 — Harvester ran for ~2h (00:03-01:58): every request to DataJud (TJRJ, first combo) failed with HTTP errors, 0
+  records. Dropped as a source for the deadline; the index runs on Justiça em Números only, with the caveat that it is a
+  stock/flow estimate, not a per-case median.
