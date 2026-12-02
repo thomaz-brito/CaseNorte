@@ -147,3 +147,8 @@
   but said it still read as AI-made. Ran an anti-slop pass: dropped the fake browser chrome, pill tags, identical cards and
   icon tiles; examples became a list of processes (case, court, stage, number) and the four result numbers show as dashes
   until filled. Applied to the site.
+- 2026-12-02 — Looking for a way around DataJud. Still overloaded (429 queue full, 504). Two other public CNJ sources found:
+  the national judicial gazette API (DJEN, `comunicaapi.pje.jus.br`: published court communications, which include sentence
+  texts, parties and amounts) and the statistics panel downloads (times per court unit and subject). Both answer only to
+  Brazilian IPs (CloudFront: "configured to block access from your country"), so they cannot be reached from the cloud
+  container. Next: test from the author's machine in Brazil.
