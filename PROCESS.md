@@ -187,3 +187,12 @@
   by `pitch/model.py` (basic viability model: unit economics of the site's example case, pilot, seed ask, 2035-2040
   projections). Values that depend on the Diário sample show a dash until `data/djen/measured.json` exists. Real
   competitors named from press coverage (PX Ativos Judiciais, Jive, Strategi); matrix positions are our estimate.
+- 2026-12-02 — Review round on deck v1: deck translated to English; required return raised from 24% to 45% a year after a
+  benchmark (judicial-credit and precatório funds target ~20-30%/yr; unsecured personal loans ~127%/yr, BCB Jun 2026) — the
+  site's simulator uses the same rate now (example offer R$ 5,590 → R$ 4,720); the seed's largest slice is explained as the
+  20% junior quota of a R$ 30M first FIDC and the plan was resized to fit it; "aspirin" line removed (let the reader see
+  it); flywheel rewritten (better pricing → cheaper capital, not "we pay more"); competition matrix axis flipped (minutes
+  at the origin); data-room divider re-laid on one grid; step 2 no longer claims the full case file is public (CNJ Res.
+  121/2010: rulings, docket and parties are public; full file needs the party or a lawyer). Team: the author as CEO, with a
+  fictional past at a Norte portfolio fintech (Ume); portraits to be generated in ChatGPT. Three cover options without the
+  photograph. The Diário sample finished on the author's machine (folder `djen_enviar`); transfer pending.
