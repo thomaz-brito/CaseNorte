@@ -172,3 +172,8 @@
   lenny `fundraising` (overlaps Norte's guides). Chosen: `frontend-slides` (HTML 16:9 deck, PDF export) with the existing
   `dataviz` and `no-ai-design-slop` skills for charts and review, and `startup-financial-modeling` as a checklist for the
   projections (adapted: PayLaw is a receivables business, not SaaS).
+- 2026-12-02 — Deck outline v2 after the human's review: source labels moved off the slides into a data-room annex
+  ("Fontes e premissas"); "why now" rewritten around his two arguments (analysis became nearly free, so small claims now
+  pay for their own underwriting; AI along the path of judicial decisions makes outcomes and timing more deterministic),
+  dropping "public data" as an edge since everyone has it; "why Norte" moved from the deck to the cover email; seed round;
+  fictional team for now; real competitor names, checked before citing.
