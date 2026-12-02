@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PayLaw · Seed 2035</title>
+<title>PayLaw Seed Deck</title>
 <link rel="icon" href="../img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
@@ -93,6 +93,9 @@ p.body{font-size:26px;line-height:1.45;color:var(--muted)}
 .divider h1 em{font-style:normal;color:var(--acc)}
 .divider .photo{position:absolute;right:0;top:0;width:960px;height:1080px;background-size:cover;background-position:50% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%);mask-image:linear-gradient(90deg,transparent 0%,#000 40%)}
 .divider .list{position:absolute;right:120px;top:300px;width:620px;list-style:none;font-size:30px;color:#c9d0da}
+.dr h1{top:300px;bottom:auto;width:900px}
+.dr .list{top:318px;width:700px}
+.dr .list li:last-child{border-bottom:1px solid var(--line-d)}
 .divider .list li{padding:20px 0;border-top:1px solid var(--line-d);display:flex;gap:24px}
 .divider .list li span{font-family:var(--mono);font-size:20px;color:var(--muted-d);padding-top:8px;width:40px}
 
@@ -174,8 +177,9 @@ p.body{font-size:26px;line-height:1.45;color:var(--muted)}
 /* ===========================================
    10 TEAM
    =========================================== */
-.team .people{position:absolute;left:120px;right:120px;top:360px;display:grid;grid-template-columns:repeat(3,1fr);gap:50px}
-.team .mono{width:120px;height:120px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-size:44px;font-weight:700;color:var(--acc);margin-bottom:28px}
+.team .people{position:absolute;left:120px;right:120px;top:320px;display:grid;grid-template-columns:repeat(3,1fr);gap:50px}
+.team .face{position:relative;width:200px;height:200px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-size:64px;font-weight:700;color:var(--acc);margin-bottom:28px;overflow:hidden}
+.team .face img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;z-index:1}
 .team h3{font-size:38px;letter-spacing:-.03em}
 .team .role{font-family:var(--mono);font-size:20px;color:var(--acc);margin:8px 0 16px}
 .team p{font-size:23px;line-height:1.45;color:var(--muted)}
@@ -210,6 +214,8 @@ p.body{font-size:26px;line-height:1.45;color:var(--muted)}
 .ask .legend li{display:grid;grid-template-columns:24px 1fr auto;gap:14px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font-size:22px;color:var(--muted)}
 .ask .legend i{width:16px;height:16px;border-radius:4px;display:block}
 .ask .legend b{color:var(--fg);font-size:26px}
+.ask .fidc{position:absolute;left:120px;top:720px;width:680px;font-size:22px;line-height:1.5;color:var(--muted);background:var(--paper-2);border-radius:12px;padding:18px 22px}
+.ask .fidc b{color:var(--fg)}
 .ask .mile{position:absolute;left:120px;right:120px;bottom:80px;font-size:26px;border-left:4px solid var(--acc);padding-left:22px}
 
 /* ===========================================
@@ -246,6 +252,9 @@ p.body{font-size:26px;line-height:1.45;color:var(--muted)}
 /* ===========================================
    DECK CONTROLS (outside the stage)
    =========================================== */
+.slide p.big{color:var(--fg)}
+.dark p.big{color:#fff}
+.fb .nps p.big{color:var(--acc)}
 .deck-controls{display:flex;gap:14px;align-items:center;font:500 14px/1 'Geist Mono',monospace;color:#9aa3ae;background:rgba(12,15,20,.72);padding:8px 14px;border-radius:99px;opacity:0;transition:opacity .3s}
 body:hover .deck-controls{opacity:1}
 .deck-controls button{all:unset;cursor:pointer;color:#fff;padding:2px 6px}
@@ -260,218 +269,218 @@ body:hover .deck-controls{opacity:1}
   <div class="photo"></div>
   <img class="logo reveal" src="../img/logo-light.png" alt="PayLaw">
   <div class="copy">
-    <p class="kick reveal d1">Rodada seed · São Paulo, 2035</p>
-    <h1 class="reveal d2">Seu processo vira <em>dinheiro hoje.</em></h1>
-    <p class="sub reveal d3">Compramos créditos de pequenas causas contra grandes empresas e pagamos por Pix em minutos.</p>
+    <p class="kick reveal d1">Seed round · São Paulo, 2035</p>
+    <h1 class="reveal d2">Your lawsuit, <em>paid today.</em></h1>
+    <p class="sub reveal d3">We buy small-claims court awards against large companies and pay the claimant by Pix in minutes.</p>
   </div>
-  <div class="for reveal d4"><span>Para</span><img src="img/norte-light.png" alt="Norte"></div>
+  <div class="for reveal d4"><span>Prepared for</span><img src="img/norte-light.png" alt="Norte"></div>
 </section>
 
 <!-- 02 PROBLEM -->
 <section class="slide prob">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">O problema</span><span data-page></span></div>
-  <h2 class="reveal">Ganhar a causa não é receber. <em>Entre um e outro, a vida não espera.</em></h2>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">The problem</span><span data-page></span></div>
+  <h2 class="reveal">Winning the case is not getting paid. <em>And life doesn't wait in between.</em></h2>
   <div class="stats">
-    <div class="reveal d1"><p class="big"><span data-v="measured.months_sentence_to_pay" data-f="int">—</span><small>meses</small></p><p class="lab">entre a sentença favorável e o dinheiro na conta (mediana, Juizados cíveis)</p></div>
-    <div class="reveal d2"><p class="big"><span data-v="measured.months_filing_to_pay" data-f="int">—</span><small>meses</small></p><p class="lab">do primeiro dia do processo até o pagamento</p></div>
+    <div class="reveal d1"><p class="big"><span data-v="measured.months_sentence_to_pay" data-f="int">—</span><small>months</small></p><p class="lab">from a favourable ruling to money in the account (median, civil small-claims courts)</p></div>
+    <div class="reveal d2"><p class="big"><span data-v="measured.months_filing_to_pay" data-f="int">—</span><small>months</small></p><p class="lab">from the first day of the lawsuit to payment</p></div>
   </div>
   <div class="journey reveal d2">
-    <p class="lab">A vida de uma causa ganha</p>
-    <div class="track"><div class="t1" data-w="filing_to_sentence">até a sentença</div><div class="t2" data-w="sentence_to_pay">da sentença ao dinheiro</div><div class="t3">Pix</div></div>
-    <div class="marks"><span>ação</span><span>sentença: ganhou</span><span>alvará</span></div>
+    <p class="lab">The life of a winning claim</p>
+    <div class="track"><div class="t1" data-w="filing_to_sentence">until the ruling</div><div class="t2" data-w="sentence_to_pay">from ruling to cash</div><div class="t3">Pix</div></div>
+    <div class="marks"><span>filing</span><span>ruling: won</span><span>funds released</span></div>
     <ul class="pains">
-      <li><b>Dinheiro parado</b>Quem ganhou R$ 5 mil precisa dele agora, não daqui a um ano.</li>
-      <li><b>Prazo incerto</b>Ninguém sabe dizer quando o réu vai pagar.</li>
-      <li><b>Esperar custa caro</b>Enquanto isso, cartão rotativo e contas atrasadas.</li>
+      <li><b>Money on hold</b>Whoever won BRL 5,000 needs it now, not in a year.</li>
+      <li><b>No date</b>Nobody can say when the defendant will pay.</li>
+      <li><b>Waiting is expensive</b>Meanwhile: revolving credit card debt and late bills.</li>
     </ul>
   </div>
-  <p class="aspirin reveal d3"><b>Aspirina, não vitamina:</b> a PayLaw resolve uma dor de quem já ganhou e não pode esperar.</p>
 </section>
 
 <!-- 03 MARKET -->
 <section class="slide mkt">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Mercado</span><span data-page></span></div>
-  <h2 class="reveal">Quase 5 milhões de ações por ano. <em>Quase ninguém recebe antes do fim.</em></h2>
-  <p class="lede reveal d1">Ações novas por ano nos Juizados Especiais estaduais (não criminais), em milhões.</p>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Market</span><span data-page></span></div>
+  <h2 class="reveal">Almost 5 million lawsuits a year. <em>Almost nobody gets paid before the end.</em></h2>
+  <p class="lede reveal d1">New cases per year in Brazil's state small-claims courts (non-criminal), millions.</p>
   <div class="chart svg reveal d2" data-chart="bars"></div>
   <div class="side reveal d3">
-    <div class="row"><span class="lab">TAM · valor condenado por ano</span><b>R$ <span data-v="market.tam_bi" data-f="dec">—</span> bi</b><span class="d">todas as causas ganhas nos Juizados</span></div>
-    <div class="row"><span class="lab">SAM · contra réus grandes e solventes</span><b>R$ <span data-v="market.sam_bi" data-f="dec">—</span> bi</b><span class="d">bancos, aéreas, operadoras, varejo</span></div>
-    <div class="row"><span class="lab">SOM · por ano, nos 3 anos após a rodada</span><b class="acc">R$ <span data-v="market.som_mi" data-f="int">—</span> mi</b><span class="d">o que a PayLaw compra</span></div>
+    <div class="row"><span class="lab">TAM · awards per year</span><b>R$ <span data-v="market.tam_bi" data-f="dec">—</span> bn</b><span class="d">every claim won in small-claims courts</span></div>
+    <div class="row"><span class="lab">SAM · against large, solvent defendants</span><b>R$ <span data-v="market.sam_bi" data-f="dec">—</span> bn</b><span class="d">banks, airlines, telecoms, retail</span></div>
+    <div class="row"><span class="lab">SOM · per year, 3 years after the round</span><b class="acc">R$ <span data-v="market.som_mi" data-f="int">—</span> M</b><span class="d">what PayLaw buys</span></div>
   </div>
 </section>
 
 <!-- 04 WHY NOW -->
 <section class="slide why">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Por que agora</span><span data-page></span></div>
-  <h2 class="reveal">Até poucos anos atrás, microcausa não pagava a conta. <em>Hoje, paga.</em></h2>
-  <div class="col reveal d1" style="left:120px"><h3>Analisar ficou quase de graça</h3>
-    <p>Ler os autos, checar o réu e precificar custava horas de advogado: mais do que a margem de uma causa pequena. Hoje custa centavos e segundos.</p>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Why now</span><span data-page></span></div>
+  <h2 class="reveal">A few years ago, small claims didn't pay for themselves. <em>Today they do.</em></h2>
+  <div class="col reveal d1" style="left:120px"><h3>Analysis became almost free</h3>
+    <p>Reading the record, checking the defendant and pricing the risk took hours of a lawyer: more than the margin on a small claim. Today it takes cents and seconds.</p>
     <div class="svg" data-chart="cost"></div></div>
-  <div class="col reveal d2" style="left:1020px"><h3>A Justiça ficou mais determinística</h3>
-    <p>A IA não decide, mas está em todo o caminho da decisão: triagem, precedentes, minutas. Menos fator humano: o mesmo caso, o mesmo resultado e o mesmo prazo.</p>
+  <div class="col reveal d2" style="left:1020px"><h3>Courts became more deterministic</h3>
+    <p>AI doesn't decide, but it sits along the whole path to a decision: triage, precedent search, drafting. Fewer human factors: same case, same outcome, same timing.</p>
     <div class="svg" data-chart="spread"></div></div>
-  <p class="close reveal d3">Com resultado previsível e análise barata, um crédito de R$ 5 mil vira um ativo que dá para precificar e comprar em escala.</p>
+  <p class="close reveal d3">When outcomes are predictable and analysis is cheap, a BRL 5,000 claim becomes an asset you can price and buy at scale.</p>
 </section>
 
 <!-- 05 DIVIDER: PRODUCT -->
 <section class="slide dark divider">
   <div class="photo" style="background-image:url('../img/promise.jpg')"></div>
-  <p class="num reveal">Como funciona</p>
-  <h1 class="reveal d1">Do número do processo ao Pix, <em>em minutos.</em></h1>
+  <p class="num reveal">How it works</p>
+  <h1 class="reveal d1">From case number to Pix, <em>in minutes.</em></h1>
 </section>
 
 <!-- 06 SOLUTION -->
 <section class="slide sol">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">A solução</span><span data-page></span></div>
-  <h2 class="reveal">Uma proposta fixa, com o porquê de cada número.</h2>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">The solution</span><span data-page></span></div>
+  <h2 class="reveal">A fixed offer, with the reason behind every number.</h2>
   <ol class="steps reveal d1">
-    <li><span><b>Você informa o número do processo.</b> Está na mensagem do tribunal.</span></li>
-    <li><span><b>Lemos os autos públicos e milhares de casos iguais:</b> chance de êxito, valor provável e quando o réu costuma pagar.</span></li>
-    <li><span><b>Você recebe a proposta</b> para todo o crédito, com cada número explicado.</span></li>
-    <li><span><b>Aceitou, recebe por Pix.</b> Se a causa for perdida depois, o prejuízo é nosso.</span></li>
+    <li><span><b>The claimant enters the case number.</b> It is in the court's message.</span></li>
+    <li><span><b>We read the public record</b> (rulings and docket entries) and thousands of identical cases: odds of winning, likely award, when the defendant usually pays. With the client's consent, the full case file.</span></li>
+    <li><span><b>The claimant gets an offer</b> for the whole claim, every number explained.</span></li>
+    <li><span><b>Accepted, paid by Pix.</b> If the case is lost later, the loss is ours.</span></li>
   </ol>
-  <figure class="shot reveal d2"><img src="img/app.jpg" alt="Proposta da PayLaw para um processo"></figure>
-  <p class="note reveal d3">Para advogados: painel com as causas da carteira e o status de cada proposta. Demonstração ao vivo no slide 19.</p>
+  <figure class="shot reveal d2"><img src="img/app.jpg" alt="PayLaw offer for a case"></figure>
+  <p class="note reveal d3">For lawyers: a dashboard with every case in the portfolio and the status of each offer. Live demo on slide 19.</p>
 </section>
 
 <!-- 07 BUSINESS MODEL -->
 <section class="slide biz">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Como ganhamos dinheiro</span><span data-page></span></div>
-  <h2 class="reveal">Compramos com deságio. <em>Ganhamos o tempo e o risco que tiramos do cliente.</em></h2>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">How we make money</span><span data-page></span></div>
+  <h2 class="reveal">We buy at a discount. <em>We earn the time and risk we take off the claimant.</em></h2>
   <div class="wf svg reveal d1" data-chart="waterfall"></div>
   <div class="fund reveal d2">
-    <h3>Quem financia as causas</h3>
-    <div class="layer"><b>Investidores de crédito</b>Cotas seniores de um FIDC compram a carteira a partir da escala.</div>
-    <div class="layer eq"><b>Capital da PayLaw</b>Primeira perda do FIDC: o modelo erra, a PayLaw paga primeiro.</div>
-    <div class="layer"><b>Plataforma</b>Equity desta rodada: dados, tecnologia e originação.</div>
-    <p class="lab" style="margin-top:18px;line-height:1.5">Retorno esperado de <span data-v="case.hurdle" data-f="pct">—</span> ao ano sobre o capital aplicado, antes do custo de captação e já descontada a chance de perder.</p>
+    <h3>Who funds the claims</h3>
+    <div class="layer"><b>Credit investors</b>Senior quotas of a receivables fund (FIDC) buy the book.</div>
+    <div class="layer eq"><b>PayLaw capital</b>Subordinated quota: if the model is wrong, PayLaw takes the first loss.</div>
+    <div class="layer"><b>Platform</b>Equity from this round: data, technology and origination.</div>
+    <p class="lab" style="margin-top:18px;line-height:1.5">Required return of <span data-v="case.hurdle" data-f="pct">—</span> a year on capital deployed, net of the odds of losing: above judicial-credit funds (20–30%), well below unsecured personal loans (~127%).</p>
   </div>
 </section>
 
 <!-- 08 EDGE -->
 <section class="slide edge">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Vantagem</span><span data-page></span></div>
-  <h2 class="reveal">Os dados públicos são de todos. <em>O custo de analisar e o histórico próprio, não.</em></h2>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Edge</span><span data-page></span></div>
+  <h2 class="reveal">Public data belongs to everyone. <em>Cheap analysis and our own track record don't.</em></h2>
   <div class="kpis">
-    <div class="kpi reveal d1"><p class="big">R$ <span data-v="premises.analysis_cost.2035" data-f="dec2">—</span></p><p>para ler os autos, checar o réu e precificar uma causa</p></div>
-    <div class="kpi reveal d2"><p class="big"><span data-v="pilot.minutes_to_pix" data-f="int">—</span> min</p><p>do número do processo ao Pix, na mediana do piloto</p></div>
-    <div class="kpi reveal d3"><p class="big"><span data-v="pilot.cases" data-f="int">—</span></p><p>causas compradas com resultado acompanhado: cada pagamento recalibra o preço</p></div>
-    <div class="kpi reveal d4"><p class="big"><span data-v="pilot.lawyers" data-f="int">—</span></p><p>advogados parceiros trazendo causas; <span data-v="pilot.repeat_lawyers" data-f="pct">—</span> voltaram</p></div>
+    <div class="kpi reveal d1"><p class="big">R$ <span data-v="premises.analysis_cost.2035" data-f="dec2">—</span></p><p>to read the record, check the defendant and price one claim</p></div>
+    <div class="kpi reveal d2"><p class="big"><span data-v="pilot.minutes_to_pix" data-f="int">—</span> min</p><p>from case number to Pix, pilot median</p></div>
+    <div class="kpi reveal d3"><p class="big"><span data-v="pilot.cases" data-f="int">—</span></p><p>claims bought and followed to payment: each one recalibrates the price</p></div>
+    <div class="kpi reveal d4"><p class="big"><span data-v="pilot.lawyers" data-f="int">—</span></p><p>partner lawyers bringing claims; <span data-v="pilot.repeat_lawyers" data-f="pct">—</span> came back</p></div>
   </div>
   <div class="foot reveal d4">
-    <p><b>Quanto mais compramos, melhor precificamos.</b> Um concorrente novo começa sem o histórico de quanto e quando cada réu pagou de fato.</p>
-    <p><b>Quanto melhor precificamos, mais pagamos.</b> Oferta maior atrai mais causas e mais advogados: o ciclo se reforça.</p>
+    <p><b>The more we buy, the better we price.</b> A newcomer starts without knowing how much, and when, each defendant actually paid.</p>
+    <p><b>The better we price, the cheaper our capital.</b> A book whose losses match the forecast costs less to fund, so we can offer more for the same risk.</p>
   </div>
 </section>
 
 <!-- 09 COMPETITION -->
 <section class="slide comp">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Concorrência</span><span data-page></span></div>
-  <h2 class="reveal">Quem compra crédito judicial compra causa grande, <em>e devagar.</em></h2>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Competition</span><span data-page></span></div>
+  <h2 class="reveal">Judicial-credit buyers go for big claims, <em>and they are slow.</em></h2>
   <div class="mx svg reveal d1" data-chart="matrix"></div>
   <div class="notes reveal d2">
-    <p><b>Compradores de ativos judiciais</b> (PX Ativos Judiciais, Jive, Strategi) analisam caso a caso: o ticket precisa ser alto para pagar a análise.</p>
-    <p><b>Compradores de precatórios</b> atendem dívidas do governo, outro risco e outro prazo.</p>
-    <p><b>A alternativa real do cliente é esperar.</b> A PayLaw fica sozinha no canto da causa pequena e do dinheiro no mesmo dia.</p>
+    <p><b>Judicial-asset buyers</b> (PX Ativos Judiciais, Jive, Strategi) underwrite case by case: the ticket must be large to pay for the analysis.</p>
+    <p><b>Precatório buyers</b> buy government debt: different risk, different timing.</p>
+    <p><b>The claimant's real alternative is to wait.</b> PayLaw stands alone in the small-claim, same-day corner.</p>
   </div>
 </section>
 
 <!-- 10 TEAM -->
 <section class="slide team">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Time</span><span data-page></span></div>
-  <h2 class="reveal">Crédito, dados e Juizado: <em>as três coisas que a PayLaw precisa saber fazer.</em></h2>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Team</span><span data-page></span></div>
+  <h2 class="reveal">Credit, data and small-claims courts: <em>the three things PayLaw must master.</em></h2>
   <div class="people">
-    <div class="reveal d1"><div class="mono">M</div><h3>Marina</h3><p class="role">CEO</p><p>12 anos em crédito estruturado; montou e geriu FIDCs de recebíveis de varejo.</p></div>
-    <div class="reveal d2"><div class="mono">R</div><h3>Rafael</h3><p class="role">CTO</p><p>Dados e IA aplicados a processos judiciais; liderou a leitura automática de autos em uma lawtech.</p></div>
-    <div class="reveal d3"><div class="mono">J</div><h3>Júlia</h3><p class="role">Diretora jurídica</p><p>Advogada, 10 anos em Juizados Especiais cíveis; conhece por dentro o caminho de uma causa até o alvará.</p></div>
+    <div class="reveal d1"><div class="face"><img src="img/team-thomaz.jpg" alt="" onerror="this.remove()"><span>T</span></div><h3>Thomaz Brito</h3><p class="role">CEO</p><p>Norte Compass, 2026. Then six years at Ume, a Norte portfolio fintech, building automated credit decisions and the receivables funding behind retail instalments.</p></div>
+    <div class="reveal d2"><div class="face"><img src="img/team-rafael.jpg" alt="" onerror="this.remove()"><span>R</span></div><h3>Rafael Ito</h3><p class="role">CTO</p><p>Data and AI applied to court records; led automated case-file reading at a legal-tech company.</p></div>
+    <div class="reveal d3"><div class="face"><img src="img/team-julia.jpg" alt="" onerror="this.remove()"><span>J</span></div><h3>Júlia Andrade</h3><p class="role">Chief Legal Officer</p><p>Lawyer, ten years in civil small-claims courts; knows every step from filing to the release of funds.</p></div>
   </div>
-  <p class="why reveal d4">Comprar microcausas é um negócio de crédito que depende de ler processos em escala: o time cobre as duas metades.</p>
+  <p class="why reveal d4">Buying small claims is a credit business that depends on reading court records at scale: the team covers both halves.</p>
 </section>
 
 <!-- 11 TRACTION -->
 <section class="slide trac">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Tração</span><span data-page></span></div>
-  <h2 class="reveal">Piloto de seis meses, <em>com capital próprio.</em></h2>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Traction</span><span data-page></span></div>
+  <h2 class="reveal">Six-month pilot, <em>on our own capital.</em></h2>
   <div class="kpis">
-    <div class="kpi reveal d1"><p class="big"><span data-v="pilot.cases" data-f="int">—</span></p><p>causas compradas</p></div>
-    <div class="kpi reveal d2"><p class="big">R$ <span data-v="pilot.paid_mi" data-f="dec">—</span> mi</p><p>pagos aos clientes</p></div>
-    <div class="kpi reveal d3"><p class="big"><span data-v="pilot.minutes_to_pix" data-f="int">—</span> min</p><p>do número ao Pix (mediana)</p></div>
-    <div class="kpi reveal d4"><p class="big"><span data-v="pilot.loss_realized" data-f="pctn">—</span></p><p>de perda real, contra <span data-v="pilot.loss_predicted" data-f="pctn">—</span> prevista pelo modelo</p></div>
+    <div class="kpi reveal d1"><p class="big"><span data-v="pilot.cases" data-f="int">—</span></p><p>claims bought</p></div>
+    <div class="kpi reveal d2"><p class="big">R$ <span data-v="pilot.paid_mi" data-f="dec">—</span>M</p><p>paid to claimants</p></div>
+    <div class="kpi reveal d3"><p class="big"><span data-v="pilot.minutes_to_pix" data-f="int">—</span> min</p><p>from case number to Pix (median)</p></div>
+    <div class="kpi reveal d4"><p class="big"><span data-v="pilot.loss_realized" data-f="pctn">—</span></p><p>realised loss, against <span data-v="pilot.loss_predicted" data-f="pctn">—</span> forecast by the model</p></div>
   </div>
   <div class="cal svg reveal d3" data-chart="calibration"></div>
-  <p class="calnote reveal d4"><b>O número que importa num comprador de crédito é o erro do modelo.</b> Em cada faixa de chance prevista, a taxa de vitória real ficou a poucos pontos do previsto. É isso que permite trazer investidores de crédito para o FIDC.</p>
+  <p class="calnote reveal d4"><b>For a buyer of credit, the number that matters is model error.</b> In every band of predicted odds, the real win rate landed a few points from the forecast. That is what brings credit investors into the fund.</p>
 </section>
 
 <!-- 12 FEEDBACK -->
 <section class="slide fb">
   <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Feedback</span><span data-page></span></div>
-  <h2 class="reveal">Clientes e advogados <em>voltam e indicam.</em></h2>
-  <div class="nps reveal d1"><p class="big"><span data-v="pilot.nps" data-f="int">—</span></p><p class="lab">NPS dos clientes do piloto</p></div>
+  <h2 class="reveal">Claimants and lawyers <em>come back and refer others.</em></h2>
+  <div class="nps reveal d1"><p class="big"><span data-v="pilot.nps" data-f="int">—</span></p><p class="lab">claimant NPS in the pilot</p></div>
   <div class="quotes">
-    <div class="reveal d2"><blockquote>“Eu já tinha ganhado, só não sabia quando ia ver o dinheiro. Recebi no mesmo dia.”</blockquote><cite>Cliente, voo cancelado, Recife</cite></div>
-    <div class="reveal d3"><blockquote>“Meu cliente recebe na hora e o meu honorário vem junto. Mando todas as causas contra banco.”</blockquote><cite>Advogado parceiro, Belo Horizonte</cite></div>
+    <div class="reveal d2"><blockquote>“I had already won, I just didn't know when I'd see the money. I got it the same day.”</blockquote><cite>Claimant, cancelled flight, Recife</cite></div>
+    <div class="reveal d3"><blockquote>“My client gets paid on the spot and my fee comes with it. I send every case against a bank.”</blockquote><cite>Partner lawyer, Belo Horizonte</cite></div>
   </div>
 </section>
 
 <!-- 13 ASK -->
 <section class="slide ask">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">A rodada</span><span data-page></span></div>
-  <h2 class="reveal">Seed para provar o modelo em escala <em>e abrir o primeiro FIDC.</em></h2>
-  <div class="amount reveal d1"><p class="big">R$ <span data-v="ask.mi" data-f="int">—</span> mi</p><p>Equity, 18 meses de operação. A compra das causas depois desse marco vem de investidores de crédito, não de equity.</p></div>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">The round</span><span data-page></span></div>
+  <h2 class="reveal">A seed to prove the model at scale <em>and open the first fund.</em></h2>
+  <div class="amount reveal d1"><p class="big">R$ <span data-v="ask.mi" data-f="int">—</span>M</p><p>Equity for 18 months. The largest slice is not spent: it is the junior quota that unlocks the first FIDC.</p></div>
   <div class="donut svg reveal d2" data-chart="donut"></div>
   <ul class="legend reveal d3" data-legend></ul>
-  <p class="mile reveal d4"><b>Marco:</b> <span data-v="ask.milestone" data-f="txt">—</span>.</p>
+  <div class="fidc reveal d4" data-fidc></div>
+  <p class="mile reveal d4"><b>Milestone:</b> <span data-v="ask.milestone" data-f="txt">—</span>.</p>
 </section>
 
 <!-- 14 DIVIDER: DATA ROOM -->
-<section class="slide dark divider">
+<section class="slide dark divider dr">
   <p class="num reveal">Data room</p>
-  <h1 class="reveal d1">Para quem quer <em>conferir as contas.</em></h1>
-  <ul class="list reveal d2">
-    <li><span>15</span>Memorando de investimento</li>
-    <li><span>16</span>Perguntas e respostas</li>
-    <li><span>17</span>Modelo e projeções 2035–2040</li>
-    <li><span>18</span>Fontes e premissas</li>
-    <li><span>19</span>Demonstração</li>
-  </ul>
+  <h1 class="reveal d1">For those who want <em>to check the numbers.</em></h1>
+  <ol class="list reveal d2">
+    <li><span>15</span>Investment memo</li>
+    <li><span>16</span>Questions and answers</li>
+    <li><span>17</span>Model and projections 2035–2040</li>
+    <li><span>18</span>Sources and assumptions</li>
+    <li><span>19</span>Demo</li>
+  </ol>
 </section>
 
 <!-- 15 MEMO -->
 <section class="slide memo">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Memorando de investimento</span><span data-page></span></div>
-  <h2 class="reveal" style="font-size:56px">PayLaw em uma página.</h2>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Investment memo</span><span data-page></span></div>
+  <h2 class="reveal" style="font-size:56px">PayLaw on one page.</h2>
   <div class="cols">
-    <div class="reveal d1"><h3>Tese</h3><p>Milhões de pessoas ganham pequenas causas contra empresas grandes e esperam meses para receber. Quando analisar uma causa passa a custar centavos e o resultado da Justiça fica previsível, esses créditos viram um ativo que dá para precificar e comprar em escala. A PayLaw paga hoje e recebe quando o réu pagar.</p></div>
-    <div class="reveal d2"><h3>Por que vence</h3><ul>
-      <li><b>Custo de análise perto de zero:</b> causas de R$ 5 mil que nenhum comprador atende.</li>
-      <li><b>Histórico próprio:</b> cada causa paga melhora o preço da próxima.</li>
-      <li><b>Distribuição por advogados:</b> o advogado ganha com a antecipação e traz a carteira inteira.</li>
-      <li><b>Funding escalável:</b> FIDC com primeira perda da PayLaw.</li></ul></div>
-    <div class="reveal d3"><h3>Riscos e mitigantes</h3><ul>
-      <li><b>Jurídico (cessão no Juizado):</b> estrutura em que o cliente segue como autor; ver slide 16.</li>
-      <li><b>Modelo errar:</b> calibração por faixa, monitorada mês a mês; primeira perda é nossa.</li>
-      <li><b>Réu atrasar:</b> só réus grandes e solventes; prazo já no preço.</li>
-      <li><b>Juros altos:</b> custo do FIDC repassado na oferta.</li></ul></div>
+    <div class="reveal d1"><h3>Thesis</h3><p>Millions of people win small claims against large companies and wait months to be paid. Once analysing a claim costs cents and court outcomes become predictable, these claims turn into an asset that can be priced and bought at scale. PayLaw pays today and collects when the defendant pays.</p></div>
+    <div class="reveal d2"><h3>Why it wins</h3><ul>
+      <li><b>Near-zero analysis cost:</b> BRL 5,000 claims that no buyer serves.</li>
+      <li><b>Own track record:</b> every paid claim sharpens the next price.</li>
+      <li><b>Distribution through lawyers:</b> the lawyer gains from the advance and brings the whole portfolio.</li>
+      <li><b>Scalable funding:</b> FIDC with PayLaw's first loss.</li></ul></div>
+    <div class="reveal d3"><h3>Risks and mitigants</h3><ul>
+      <li><b>Legal (assignment in small-claims courts):</b> the claimant stays the plaintiff; see slide 16.</li>
+      <li><b>Model error:</b> calibration by band, monitored monthly; the first loss is ours.</li>
+      <li><b>Late payment:</b> large, solvent defendants only; timing is in the price.</li>
+      <li><b>High interest rates:</b> fund cost passed through in the offer.</li></ul></div>
   </div>
 </section>
 
 <!-- 16 Q&A -->
 <section class="slide qa">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Perguntas e respostas</span><span data-page></span></div>
-  <h2 class="reveal" style="font-size:56px">O que um investidor pergunta primeiro.</h2>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Questions and answers</span><span data-page></span></div>
+  <h2 class="reveal" style="font-size:56px">What an investor asks first.</h2>
   <div class="grid">
-    <div class="q reveal d1"><h3>A cessão vale no Juizado?</h3><p>No Juizado, o autor precisa ser pessoa física. Por isso o cliente continua autor: a PayLaw compra o direito de receber o valor da condenação, com procuração e conta de pagamento vinculada, e comunica a cessão ao juízo na fase de cumprimento.</p></div>
-    <div class="q reveal d2"><h3>E se a pessoa perder a causa?</h3><p>O prejuízo é da PayLaw, e ela não deve nada. A chance de perder já está descontada na oferta; é por isso que o preço é menor que o valor provável.</p></div>
-    <div class="q reveal d3"><h3>E se o réu não pagar?</h3><p>Só compramos contra réus grandes e solventes, que pagam condenações de rotina. O risco real é o atraso, e o prazo de cada réu, por tribunal, já entra no preço.</p></div>
-    <div class="q reveal d4"><h3>Por que um banco não faz isso?</h3><p>Bancos estão entre os réus mais frequentes dessas causas. E causa de R$ 5 mil só fecha a conta com análise quase gratuita e um produto feito para a pessoa física.</p></div>
+    <div class="q reveal d1"><h3>Does the assignment hold in small-claims courts?</h3><p>Only individuals can be plaintiffs there, so the claimant remains the plaintiff: PayLaw buys the right to receive the award, with a power of attorney and a linked payment account, and notifies the court at the enforcement stage.</p></div>
+    <div class="q reveal d2"><h3>What if the claimant loses?</h3><p>The loss is PayLaw's; the claimant owes nothing. The odds of losing are already discounted in the offer, which is why it is below the likely award.</p></div>
+    <div class="q reveal d3"><h3>What if the defendant doesn't pay?</h3><p>We only buy against large, solvent defendants that pay routine awards. The real risk is delay, and each defendant's timing, court by court, is in the price.</p></div>
+    <div class="q reveal d4"><h3>Can we read a case with just its number?</h3><p>Rulings, docket entries and parties are public. The full file (petition, evidence) needs a lawyer or the party: the claimant authorises access through the courts' portal, or the partner lawyer shares it.</p></div>
   </div>
 </section>
 
 <!-- 17 PROJECTIONS -->
 <section class="slide proj">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Modelo e projeções</span><span data-page></span></div>
-  <h2 class="reveal" style="font-size:56px">Resultado positivo no quarto ano.</h2>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Model and projections</span><span data-page></span></div>
+  <h2 class="reveal" style="font-size:56px">Profitable in the third year after the round.</h2>
   <div class="chart svg reveal d1" data-chart="proj"></div>
   <table class="reveal d2" data-table="proj"></table>
   <p class="prem reveal d3" data-prem></p>
@@ -479,29 +488,29 @@ body:hover .deck-controls{opacity:1}
 
 <!-- 18 SOURCES -->
 <section class="slide src">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Fontes e premissas</span><span data-page></span></div>
-  <h2 class="reveal" style="font-size:56px">De onde vem cada número.</h2>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Sources and assumptions</span><span data-page></span></div>
+  <h2 class="reveal" style="font-size:56px">Where every number comes from.</h2>
   <table class="reveal d1">
-    <tr><th>Número</th><th>Tipo</th><th>Origem e premissa</th></tr>
-    <tr><td>Ações novas nos Juizados, 2018–2025</td><td><span class="tag m">medido até 2026</span></td><td>CNJ, Justiça em Números (base aberta de 23/06/2026), Juizados Especiais estaduais, casos novos não criminais.</td></tr>
-    <tr><td>Ações novas, 2026–2035</td><td><span class="tag p">projeção</span></td><td>Crescimento de ~2% ao ano, o ritmo de 2018–2025 (2020 caiu pela pandemia).</td></tr>
-    <tr><td>Taxa de vitória, valor da condenação, réus grandes, prazos</td><td><span class="tag m">medido até 2026</span></td><td>Amostra do Diário de Justiça Eletrônico Nacional: 27 tribunais estaduais, 2 dias úteis sorteados por mês em 12 meses; sentenças de Juizado lidas pelo texto; histórico completo de uma amostra de processos ganhos.</td></tr>
-    <tr><td>TAM e SAM</td><td><span class="tag p">projeção</span></td><td>Ações de 2035 × taxa de vitória × valor médio (medidos), × parcela contra réus grandes.</td></tr>
-    <tr><td>Custo de analisar uma causa; dispersão entre varas em 2035</td><td><span class="tag p">projeção</span></td><td>Premissas da tese: custo de leitura e checagem por IA cai duas ordens de grandeza até 2035; IA no caminho da decisão reduz a dispersão entre varas a um quarto.</td></tr>
-    <tr><td>Exemplo de causa (R$ 7.900, 89%, 13 meses)</td><td><span class="tag c">cenário 2035</span></td><td>O mesmo exemplo do simulador do site; oferta = valor esperado descontado a 24% ao ano pelo prazo.</td></tr>
-    <tr><td>Piloto, NPS, falas, time, rodada, projeções</td><td><span class="tag c">cenário 2035</span></td><td>Números da PayLaw na história de 2035, escolhidos para serem coerentes com as medidas e premissas acima.</td></tr>
-    <tr><td>Concorrentes</td><td><span class="tag m">medido até 2026</span></td><td>Empresas reais citadas na imprensa (NeoFeed, InfoMoney); posição na matriz estimada pela PayLaw.</td></tr>
+    <tr><th>Number</th><th>Type</th><th>Source and assumption</th></tr>
+    <tr><td>New small-claims cases, 2018–2025</td><td><span class="tag m">measured to 2026</span></td><td>CNJ, Justiça em Números (open data, 23 Jun 2026): state small-claims courts, new non-criminal cases.</td></tr>
+    <tr><td>New cases, 2026–2035</td><td><span class="tag p">projection</span></td><td>~2% a year, the 2018–2025 pace (2020 dropped with the pandemic).</td></tr>
+    <tr><td>Win rate, award size, large defendants, timing</td><td><span class="tag m">measured to 2026</span></td><td>Sample of Brazil's national judicial gazette (DJEN): 27 state courts, 2 random business days a month over 12 months; small-claims rulings read from their text; full history of a sample of won cases.</td></tr>
+    <tr><td>TAM and SAM</td><td><span class="tag p">projection</span></td><td>2035 cases × win rate × average award (measured), × share against large defendants.</td></tr>
+    <tr><td>Analysis cost; dispersion across courts in 2035</td><td><span class="tag p">projection</span></td><td>Thesis assumptions: AI reading and checking cut the cost by two orders of magnitude by 2035; AI along the decision path cuts dispersion across courts to a quarter.</td></tr>
+    <tr><td>Required return, 45% a year</td><td><span class="tag p">assumption</span></td><td>Benchmarks: judicial-credit and precatório funds target ~20–30% a year; unsecured personal loans ~127% a year (Central Bank of Brazil, Jun 2026).</td></tr>
+    <tr><td>Pilot, NPS, quotes, team, round, projections</td><td><span class="tag c">2035 scenario</span></td><td>PayLaw's numbers in the 2035 story, chosen to be consistent with the measurements and assumptions above.</td></tr>
+    <tr><td>Competitors</td><td><span class="tag m">measured to 2026</span></td><td>Real companies covered by the press (NeoFeed, InfoMoney); matrix positions estimated by PayLaw.</td></tr>
   </table>
 </section>
 
 <!-- 19 DEMO -->
 <section class="slide demo">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Demonstração</span><span data-page></span></div>
-  <h2 class="reveal" style="font-size:56px">Teste você mesmo.</h2>
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Demo</span><span data-page></span></div>
+  <h2 class="reveal" style="font-size:56px">Try it yourself.</h2>
   <div class="links">
-    <a class="reveal d1" href="../" target="_blank"><b>Site</b><span>thomaz-brito.github.io/CaseNorte</span><p>A PayLaw como um cliente a vê em 2035.</p></a>
-    <a class="reveal d2" href="../#proposta" target="_blank"><b>Simulador</b><span>/#proposta</span><p>Escolha um processo de exemplo ou digite um número e veja a proposta.</p></a>
-    <a class="reveal d3" href="https://github.com/thomaz-brito/CaseNorte" target="_blank"><b>Código e dados</b><span>github.com/thomaz-brito/CaseNorte</span><p>Modelo, coleta do Diário de Justiça e cálculos deste deck.</p></a>
+    <a class="reveal d1" href="../" target="_blank"><b>Website</b><span>thomaz-brito.github.io/CaseNorte</span><p>PayLaw as a claimant sees it in 2035 (in Portuguese).</p></a>
+    <a class="reveal d2" href="../#proposta" target="_blank"><b>Simulator</b><span>/#proposta</span><p>Pick a sample case or type a case number and get an offer.</p></a>
+    <a class="reveal d3" href="https://github.com/thomaz-brito/CaseNorte" target="_blank"><b>Code and data</b><span>github.com/thomaz-brito/CaseNorte</span><p>The model, the gazette data collection and every calculation in this deck.</p></a>
   </div>
 </section>
 
@@ -517,18 +526,18 @@ body:hover .deck-controls{opacity:1}
 const D = window.DECK || {};
 const get = (path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), D);
 const fmt = {
-  int: (v) => Math.round(v).toLocaleString('pt-BR'),
-  dec: (v) => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }),
-  dec2: (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+  int: (v) => Math.round(v).toLocaleString('en-US'),
+  dec: (v) => v.toLocaleString('en-US', { maximumFractionDigits: 1 }),
+  dec2: (v) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
   pct: (v) => Math.round(v * 100) + '%',
-  pctn: (v) => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%',
+  pctn: (v) => v.toLocaleString('en-US', { maximumFractionDigits: 1 }) + '%',
   txt: (v) => v,
 };
 document.querySelectorAll('[data-v]').forEach((el) => {
   const v = get(el.dataset.v);
   if (v != null) el.textContent = fmt[el.dataset.f || 'txt'](v);
 });
-const brl = (v) => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+const brl = (v) => 'R$ ' + Math.round(v).toLocaleString('en-US');
 
 /* ===========================================
    CHARTS (inline SVG, colors from the theme)
@@ -541,7 +550,7 @@ const charts = {
     s.forEach(([y, v], i) => {
       const x = 20 + i * bw, bh = (v / top) * h;
       o += `<rect x="${x + 6}" y="${h - bh}" width="${bw - 12}" height="${bh}" fill="${C.acc}"/>`;
-      if ([2018, 2020, 2025, 2035].includes(y)) o += `<text class="num" x="${x + bw / 2}" y="${h - bh - 14}" text-anchor="middle">${String(v).replace('.', ',')}</text>`;
+      if ([2018, 2020, 2025, 2035].includes(y)) o += `<text class="num" x="${x + bw / 2}" y="${h - bh - 14}" text-anchor="middle">${v}</text>`;
       if ([2018, 2020, 2025, 2030, 2035].includes(y)) o += `<text x="${x + bw / 2}" y="${h + 40}" text-anchor="middle">${y}</text>`;
     });
     return o + `<line x1="0" x2="${w}" y1="${h}" y2="${h}" stroke="${C.li}"/></svg>`;
@@ -554,10 +563,10 @@ const charts = {
     return `<svg width="${w}" height="${h + 50}" viewBox="0 0 ${w} ${h + 50}">
       <line x1="0" x2="${w}" y1="${Y(m)}" y2="${Y(m)}" stroke="${C.fg}" stroke-width="3" stroke-dasharray="10 8"/>
       <path d="${path}" fill="none" stroke="${C.acc}" stroke-width="5"/>
-      <text class="dk" x="${w}" y="${Y(m) - 14}" text-anchor="end">margem de uma causa de R$ 5 mil</text>
-      <text class="dk" x="6" y="${Y(pts[2015]) - 14}">custo de analisar uma causa</text>
+      <text class="dk" x="6" y="${Y(m) - 14}">margin on a BRL 5,000 claim</text>
+      <text class="dk" x="24" y="${Y(pts[2015]) + 4}">cost of analysing one claim</text>
       <line x1="0" x2="${w}" y1="${h}" y2="${h}" stroke="${C.li}"/>
-      <text x="0" y="${h + 40}">2015</text><text x="${w / 2}" y="${h + 40}" text-anchor="middle">2025</text><text x="${w}" y="${h + 40}" text-anchor="end">hoje</text></svg>`;
+      <text x="0" y="${h + 40}">2015</text><text x="${w / 2}" y="${h + 40}" text-anchor="middle">2025</text><text x="${w}" y="${h + 40}" text-anchor="end">today</text></svg>`;
   },
   spread() {
     // dispersion of the win rate of the same claim across court units: 2025 (measured when available) vs today
@@ -565,23 +574,23 @@ const charts = {
     const gauss = () => { let u = 0; for (let i = 0; i < 6; i++) u += rnd(); return u - 3; };
     const sp25 = D.measured.win_rate_spread_2025 || 0.30, sp35 = sp25 * D.premises.spread_2035_ratio, w = 760, h = 360;
     let o = `<svg width="${w}" height="${h + 50}" viewBox="0 0 ${w} ${h + 50}">`;
-    [['2025', sp25, 110], ['hoje', sp35, 270]].forEach(([lab, sp, y]) => {
+    [['2025', sp25, 110], ['today', sp35, 270]].forEach(([lab, sp, y]) => {
       o += `<text class="dk" x="0" y="${y + 6}">${lab}</text><line x1="110" x2="${w}" y1="${y}" y2="${y}" stroke="${C.li}"/>`;
       for (let i = 0; i < 26; i++) {
         const v = Math.min(0.98, Math.max(0.3, 0.78 + gauss() * sp / 2.4)), x = 110 + ((v - 0.3) / 0.7) * (w - 120);
         o += `<circle cx="${x}" cy="${y + (rnd() - 0.5) * 44}" r="9" fill="${C.acc}" opacity=".75"/>`;
       }
     });
-    return o + `<text x="110" y="${h + 40}">30%</text><text x="${w}" y="${h + 40}" text-anchor="end">100%</text><text x="${(110 + w) / 2}" y="${h + 40}" text-anchor="middle">taxa de vitória da mesma causa, por vara</text></svg>`;
+    return o + `<text x="110" y="${h + 40}">30%</text><text x="${w}" y="${h + 40}" text-anchor="end">100%</text><text x="${(110 + w) / 2}" y="${h + 40}" text-anchor="middle">win rate of the same claim, by court</text></svg>`;
   },
   waterfall() {
     const c = D.case, w = 1060, h = 520, max = 8300, bw = 190, gap = 60;
     const Y = (v) => h - (v / max) * (h - 40);
     const bars = [
-      ['Valor provável', 0, c.award, C.grey, brl(c.award)],
-      ['Chance de perder', c.ev, c.award, '#fff', '−' + brl(c.award - c.ev), true],
-      ['Tempo até pagar', c.offer, c.ev, '#fff', '−' + brl(c.ev - c.offer), true],
-      ['Oferta, por Pix hoje', 0, c.offer, C.acc, brl(c.offer)],
+      ['Likely award', 0, c.award, C.grey, brl(c.award)],
+      ['Odds of losing', c.ev, c.award, '#fff', '−' + brl(c.award - c.ev), true],
+      ['Time to payment', c.offer, c.ev, '#fff', '−' + brl(c.ev - c.offer), true],
+      ['Offer, by Pix today', 0, c.offer, C.acc, brl(c.offer)],
     ];
     let o = `<svg width="${w}" height="${h + 110}" viewBox="0 0 ${w} ${h + 110}">`;
     bars.forEach(([lab, a, b, fill, val, hatch], i) => {
@@ -591,24 +600,24 @@ const charts = {
       o += `<text class="num" x="${x + bw / 2}" y="${Y(b) - 14}" text-anchor="middle">${val}</text>`;
       o += `<text class="dk" x="${x + bw / 2}" y="${h + 36}" text-anchor="middle">${lab}</text>`;
     });
-    o += `<text x="${bw + gap + bw / 2}" y="${h + 66}" text-anchor="middle">${Math.round(c.p * 100)}% de chance</text>`;
-    o += `<text x="${2 * (bw + gap) + bw / 2}" y="${h + 66}" text-anchor="middle">${c.months} meses a ${Math.round(c.hurdle * 100)}% a.a.</text>`;
-    o += `<text x="${3 * (bw + gap) + bw / 2}" y="${h + 66}" text-anchor="middle">voo cancelado, TJSP</text>`;
+    o += `<text x="${bw + gap + bw / 2}" y="${h + 66}" text-anchor="middle">${Math.round(c.p * 100)}% odds of winning</text>`;
+    o += `<text x="${2 * (bw + gap) + bw / 2}" y="${h + 66}" text-anchor="middle">${c.months} months at ${Math.round(c.hurdle * 100)}% a year</text>`;
+    o += `<text x="${3 * (bw + gap) + bw / 2}" y="${h + 66}" text-anchor="middle">cancelled flight, São Paulo</text>`;
     return o + `<line x1="0" x2="${w}" y1="${h}" y2="${h}" stroke="${C.li}"/></svg>`;
   },
   matrix() {
     // x: typical ticket (log scale), y: time until the seller is paid. Positions estimated by PayLaw.
     const w = 1080, h = 600, L = 150, B = 60;
-    const X = (v) => L + ((Math.log10(v) - 3) / 4) * (w - L - 110), Y = (t) => 30 + t * (h - B - 60);
+    const X = (v) => L + ((Math.log10(v) - 3) / 4) * (w - L - 110), Y = (t) => (h - B - 30) - t * (h - B - 80);
     const pts = [
       ['PayLaw', 5e3, 0.04, true], ['Strategi', 3e4, 0.36], ['PX Ativos Judiciais', 7e4, 0.5],
-      ['Compradores de precatórios', 3e5, 0.64], ['Jive', 2e6, 0.8], ['Esperar a Justiça', 5e3, 0.95],
+      ['Precatório buyers', 3e5, 0.64], ['Jive', 2e6, 0.8], ['Waiting for the court', 5e3, 0.95],
     ];
     let o = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`;
     o += `<line x1="${L}" x2="${w - 20}" y1="${h - B}" y2="${h - B}" stroke="${C.fg}"/><line x1="${L}" x2="${L}" y1="20" y2="${h - B}" stroke="${C.fg}"/>`;
-    [['R$ 1 mil', 1e3], ['R$ 10 mil', 1e4], ['R$ 100 mil', 1e5], ['R$ 1 mi', 1e6], ['R$ 10 mi', 1e7]].forEach(([t, v]) => (o += `<text x="${X(v)}" y="${h - B + 34}" text-anchor="middle">${t}</text>`));
-    [['minutos', 0.04], ['semanas', 0.5], ['anos', 0.95]].forEach(([t, v]) => (o += `<text x="${L - 16}" y="${Y(v) + 6}" text-anchor="end">${t}</text>`));
-    o += `<text x="${(L + w) / 2}" y="${h - 2}" text-anchor="middle">tamanho típico da causa</text>`;
+    [['R$ 1k', 1e3], ['R$ 10k', 1e4], ['R$ 100k', 1e5], ['R$ 1M', 1e6], ['R$ 10M', 1e7]].forEach(([t, v]) => (o += `<text x="${X(v)}" y="${h - B + 34}" text-anchor="middle">${t}</text>`));
+    [['minutes', 0.04], ['weeks', 0.5], ['years', 0.95]].forEach(([t, v]) => (o += `<text x="${L - 16}" y="${Y(v) + 6}" text-anchor="end">${t}</text>`));
+    o += `<text x="${(L + w) / 2}" y="${h - 2}" text-anchor="middle">typical claim size</text>`;
     pts.forEach(([n, v, t, me]) => {
       const x = X(v), y = Y(t);
       o += me ? `<circle cx="${x}" cy="${y}" r="16" fill="${C.acc}"/><text class="num" x="${x + 28}" y="${y + 10}" fill="${C.acc}" style="fill:${C.acc}">${n}</text>`
@@ -624,9 +633,9 @@ const charts = {
     o += `<line x1="${L}" x2="${w - 20}" y1="${h - B}" y2="${h - B}" stroke="${C.fg}"/><line x1="${L}" x2="${L}" y1="10" y2="${h - B}" stroke="${C.fg}"/>`;
     D.calibration.forEach(([p, r]) => (o += `<circle cx="${X(p)}" cy="${Y(r)}" r="11" fill="${C.acc}"/>`));
     o += `<text x="${X(0.5)}" y="${h - 14}">50%</text><text x="${X(1)}" y="${h - 14}" text-anchor="end">100%</text>`;
-    o += `<text x="${(L + w) / 2}" y="${h - 14}" text-anchor="middle">chance prevista</text>`;
+    o += `<text x="${(L + w) / 2}" y="${h - 14}" text-anchor="middle">predicted odds</text>`;
     o += `<text x="${L - 12}" y="${Y(1) + 6}" text-anchor="end">100%</text><text x="${L - 12}" y="${Y(0.5)}" text-anchor="end">50%</text>`;
-    o += `<text class="dk" x="${L + 14}" y="30">vitória real</text>`;
+    o += `<text class="dk" x="${L + 14}" y="30">actual win rate</text>`;
     return o + '</svg>';
   },
   donut() {
@@ -638,20 +647,22 @@ const charts = {
       o += `<path d="M${p(a0, R)} A${R},${R} 0 ${big} 1 ${p(a1, R)} L${p(a1, r)} A${r},${r} 0 ${big} 0 ${p(a0, r)} Z" fill="${cols[i]}"/>`;
       a0 = a1;
     });
+    const f = D.ask, sub = f.fidc_mi * f.subordination;
+    document.querySelector('[data-fidc]').innerHTML = `<b>Why R$ ${sub}M into the fund?</b> Credit investors ask a new originator for ~${Math.round(f.subordination * 100)}% subordination. R$ ${sub}M of junior quota unlocks R$ ${f.fidc_mi - sub}M of senior money: a R$ ${f.fidc_mi}M FIDC that buys ~${Math.round(f.fidc_mi * 1000 / D.case.offer / 0.1) / 10}k claims a turn.`;
     document.querySelector('[data-legend]').innerHTML = use.map(([n, pct], i) => `<li><i style="background:${cols[i]}"></i><span>${n}</span><b>${pct}%</b></li>`).join('');
-    return o + `<text class="num" x="${cx}" y="${cy + 10}" text-anchor="middle">R$ ${D.ask.mi} mi</text></svg>`;
+    return o + `<text class="num" x="${cx}" y="${cy + 10}" text-anchor="middle">R$ ${D.ask.mi}M</text></svg>`;
   },
   proj() {
-    const rows = D.projections, w = 760, h = 520, max = 1200, bw = 90, gap = (w - rows.length * bw) / rows.length;
+    const rows = D.projections, w = 760, h = 520, max = Math.max(...D.projections.map((r) => r.deployed_mi)) * 1.1, bw = 90, gap = (w - rows.length * bw) / rows.length;
     let o = `<svg width="${w}" height="${h + 80}" viewBox="0 0 ${w} ${h + 80}">`;
     const Y = (v) => h - (v / max) * (h - 40);
     rows.forEach((r, i) => {
       const x = gap / 2 + i * (bw + gap);
       o += `<rect x="${x}" y="${Y(r.deployed_mi)}" width="${bw}" height="${h - Y(r.deployed_mi)}" fill="${C.acc}"/>`;
-      o += `<text class="num" x="${x + bw / 2}" y="${Y(r.deployed_mi) - 12}" text-anchor="middle" style="font-size:24px">${r.deployed_mi.toLocaleString('pt-BR')}</text>`;
+      o += `<text class="num" x="${x + bw / 2}" y="${Y(r.deployed_mi) - 12}" text-anchor="middle" style="font-size:24px">${r.deployed_mi.toLocaleString('en-US')}</text>`;
       o += `<text x="${x + bw / 2}" y="${h + 36}" text-anchor="middle">${r.year}</text>`;
     });
-    o += `<text x="0" y="${h + 72}">capital aplicado em causas por ano, R$ milhões</text>`;
+    o += `<text x="0" y="${h + 72}">capital deployed in claims per year, R$ millions</text>`;
     return o + `<line x1="0" x2="${w}" y1="${h}" y2="${h}" stroke="${C.li}"/></svg>`;
   },
 };
@@ -669,13 +680,13 @@ document.querySelectorAll('[data-chart]').forEach((el) => (el.innerHTML = charts
 // projections table and premises
 (() => {
   const rows = D.projections, t = document.querySelector('[data-table="proj"]');
-  const line = (label, key, cls = '') => `<tr class="${cls}"><td>${label}</td>${rows.map((r) => `<td>${r[key].toLocaleString('pt-BR')}</td>`).join('')}</tr>`;
-  t.innerHTML = `<tr><th>R$ milhões</th>${rows.map((r) => `<th>${r.year}</th>`).join('')}</tr>` +
-    line('Causas compradas (mil)', 'cases_k') + line('Capital aplicado', 'deployed_mi') + line('Receita (deságio)', 'revenue_mi') +
-    line('Após captação e perdas', 'net_interest_mi') + line('Despesas', 'opex_mi') + line('Resultado', 'result_mi', 'res');
+  const line = (label, key, cls = '') => `<tr class="${cls}"><td>${label}</td>${rows.map((r) => `<td>${r[key].toLocaleString('en-US')}</td>`).join('')}</tr>`;
+  t.innerHTML = `<tr><th>R$ millions</th>${rows.map((r) => `<th>${r.year}</th>`).join('')}</tr>` +
+    line('Claims bought (thousand)', 'cases_k') + line('Capital deployed', 'deployed_mi') + line('Revenue (discount)', 'revenue_mi') +
+    line('After funding cost and losses', 'net_interest_mi') + line('Operating expenses', 'opex_mi') + line('Net result', 'result_mi', 'res');
   document.querySelector('[data-prem]').textContent =
-    `Premissas: oferta média de R$ 5,4 mil por causa; prazo médio de ${D.case.months} meses; retorno de ${Math.round(D.case.hurdle * 100)}% ao ano sobre o capital aplicado; ` +
-    `captação via FIDC a 12–13,5% ao ano a partir de 2036; erro do modelo de 1% do capital aplicado; 2035 = piloto anualizado.`;
+    `Assumptions: average offer of R$ 4.7k per claim; average ${D.case.months} months to payment; ${Math.round(D.case.hurdle * 100)}% a year required return on capital deployed; ` +
+    `FIDC funding at 13–16% a year from 2036; model error of 2% of capital deployed; 2035 = annualised pilot.`;
 })();
 
 /* ===========================================

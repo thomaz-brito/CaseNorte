@@ -34,10 +34,10 @@ window.DECK = {
   "award": 7900,
   "p": 0.894,
   "months": 13,
-  "hurdle": 0.24,
+  "hurdle": 0.45,
   "ev": 7063,
-  "offer": 5590.0,
-  "gain": 1473.0
+  "offer": 4720.0,
+  "gain": 2343.0
  },
  "pilot": {
   "cases": 1240,
@@ -75,78 +75,80 @@ window.DECK = {
   "mi": 15,
   "use": [
    [
-    "Capital para as primeiras causas (primeira perda do FIDC)",
+    "Subordinated quota of the first FIDC",
     40
    ],
    [
-    "Tecnologia e dados",
+    "Technology and data",
     30
    ],
    [
-    "Originação com advogados",
+    "Origination with lawyers",
     18
    ],
    [
-    "Jurídico, regulatório e time",
+    "Legal, regulatory and team",
     12
    ]
   ],
-  "milestone": "15 mil causas com perda real a ±1 p.p. da prevista, para abrir um FIDC de R$ 150 milhões"
+  "fidc_mi": 30,
+  "subordination": 0.2,
+  "milestone": "6,000 cases in the first FIDC with realised loss within 1 p.p. of forecast: the case for a Series A and a BRL 120M FIDC"
  },
  "projections": [
   {
    "year": 2035,
    "cases_k": 2.4,
-   "deployed_mi": 13,
-   "revenue_mi": 3,
-   "net_interest_mi": 3,
+   "deployed_mi": 11,
+   "revenue_mi": 5,
+   "net_interest_mi": 5,
    "opex_mi": 9,
-   "result_mi": -6
+   "result_mi": -4
   },
   {
    "year": 2036,
-   "cases_k": 15,
-   "deployed_mi": 81,
-   "revenue_mi": 21,
+   "cases_k": 6,
+   "deployed_mi": 28,
+   "revenue_mi": 14,
    "net_interest_mi": 8,
-   "opex_mi": 24,
-   "result_mi": -16
+   "opex_mi": 16,
+   "result_mi": -8
   },
   {
    "year": 2037,
-   "cases_k": 42,
-   "deployed_mi": 227,
-   "revenue_mi": 59,
-   "net_interest_mi": 25,
-   "opex_mi": 38,
-   "result_mi": -13
+   "cases_k": 20,
+   "deployed_mi": 94,
+   "revenue_mi": 46,
+   "net_interest_mi": 29,
+   "opex_mi": 30,
+   "result_mi": -1
   },
   {
    "year": 2038,
-   "cases_k": 85,
-   "deployed_mi": 459,
-   "revenue_mi": 119,
-   "net_interest_mi": 53,
-   "opex_mi": 55,
-   "result_mi": -2
-  },
-  {
-   "year": 2039,
-   "cases_k": 140,
-   "deployed_mi": 756,
-   "revenue_mi": 197,
-   "net_interest_mi": 91,
-   "opex_mi": 72,
+   "cases_k": 45,
+   "deployed_mi": 212,
+   "revenue_mi": 103,
+   "net_interest_mi": 67,
+   "opex_mi": 48,
    "result_mi": 19
   },
   {
+   "year": 2039,
+   "cases_k": 80,
+   "deployed_mi": 376,
+   "revenue_mi": 183,
+   "net_interest_mi": 121,
+   "opex_mi": 66,
+   "result_mi": 55
+  },
+  {
    "year": 2040,
-   "cases_k": 210,
-   "deployed_mi": 1134,
-   "revenue_mi": 295,
-   "net_interest_mi": 136,
-   "opex_mi": 90,
-   "result_mi": 46
+   "cases_k": 130,
+   "deployed_mi": 611,
+   "revenue_mi": 298,
+   "net_interest_mi": 200,
+   "opex_mi": 85,
+   "result_mi": 115
   }
  ],
  "market": {
@@ -226,6 +228,6 @@ window.DECK = {
   ],
   "tam_bi": null,
   "sam_bi": null,
-  "som_mi": 256
+  "som_mi": 111
  }
 };

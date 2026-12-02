@@ -54,9 +54,9 @@ export function analyse(cnj) {
   });
   const max = Math.max(...hist);
   const medianBin = Math.min(n - 1, Math.floor(((median - lo) / (hi - lo)) * n));
-  // price: expected value discounted at a 24% a.a. required return over the median time
+  // price: expected value discounted at a 45% a.a. required return over the median time (see pitch/model.py for the benchmark)
   const ev = p * award;
-  const offer = round(ev / Math.pow(1.24, median / 12), 10);
+  const offer = round(ev / Math.pow(1.45, median / 12), 10);
   const peers = Math.round(lerp(1800, 9600, r()));
   return {
     cnj, court, defendant: def.name, claim, award, p: Math.round(p * 100), median,

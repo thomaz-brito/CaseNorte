@@ -32,7 +32,10 @@ PREMISES = {
 }
 
 # ---------------- unit economics of a typical case (the site's example) ----------------
-CASE = {'award': 7900, 'p': 0.894, 'months': 13, 'hurdle': 0.24}   # the site's 'voo cancelado' example
+# Hurdle rate 45%/yr, benchmarked (2026-12-02): judicial-credit and precatorio funds target ~20-30%/yr (Suno, Hurst);
+# unsecured personal loans to individuals cost ~127%/yr (BCB, Jun 2026). PayLaw sits between: binary case risk is priced
+# in p, but small tickets, B2C operations, timing uncertainty and model risk justify well above a judicial-credit fund.
+CASE = {'award': 7900, 'p': 0.894, 'months': 13, 'hurdle': 0.45}   # the site's 'voo cancelado' example
 CASE['ev'] = round(CASE['award'] * CASE['p'])
 CASE['offer'] = round(CASE['ev'] / (1 + CASE['hurdle']) ** (CASE['months'] / 12), -1)
 CASE['gain'] = CASE['ev'] - CASE['offer']
@@ -42,17 +45,18 @@ PILOT = {'cases': 1240, 'paid_mi': 6.8, 'minutes_to_pix': 7, 'loss_predicted': 9
          'lawyers': 64, 'repeat_lawyers': 0.71}
 CAL = [(0.55, 0.52), (0.65, 0.66), (0.75, 0.73), (0.85, 0.87), (0.95, 0.94)]  # predicted vs realized win rate, pilot buckets
 
-ASK = {'mi': 15, 'use': [('Capital para as primeiras causas (primeira perda do FIDC)', 40), ('Tecnologia e dados', 30),
-                         ('Originação com advogados', 18), ('Jurídico, regulatório e time', 12)],
-       'milestone': '15 mil causas com perda real a ±1 p.p. da prevista, para abrir um FIDC de R$ 150 milhões'}
+ASK = {'mi': 15, 'use': [('Subordinated quota of the first FIDC', 40), ('Technology and data', 30),
+                         ('Origination with lawyers', 18), ('Legal, regulatory and team', 12)],
+       'fidc_mi': 30, 'subordination': 0.20,
+       'milestone': '6,000 cases in the first FIDC with realised loss within 1 p.p. of forecast: the case for a Series A and a BRL 120M FIDC'}
 
 YEARS = list(range(2035, 2041))
-CASES = [2.4, 15, 42, 85, 140, 210]   # thousands of cases bought per year (2035 = pilot annualised)
-AVG_PRICE = 5.4                       # R$ thousand paid per case
-SPREAD = 0.24                         # expected annual return on capital deployed, before funding
-FUNDING = [0.0, 0.135, 0.13, 0.125, 0.12, 0.12]   # cost of capital on the book (equity in 2035, FIDC after)
-MODEL_ERROR = 0.01                    # realized loss above predicted, share of deployed
-OPEX = [9, 24, 38, 55, 72, 90]        # R$ million per year
+CASES = [2.4, 6, 20, 45, 80, 130]     # thousands of cases bought per year (2035 = pilot annualised); 2036 fits the first FIDC
+AVG_PRICE = 4.7                       # R$ thousand paid per case (offer at the 45% hurdle)
+SPREAD = CASE['hurdle']               # expected annual return on capital deployed, before funding
+FUNDING = [0.0, 0.16, 0.15, 0.14, 0.135, 0.13]   # cost of capital on the book (equity in 2035, FIDC after)
+MODEL_ERROR = 0.02                    # realized loss above predicted, share of deployed
+OPEX = [9, 16, 30, 48, 66, 85]        # R$ million per year
 
 
 def projections():
