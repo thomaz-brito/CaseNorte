@@ -131,23 +131,15 @@
       <p class="sim__lead">Digite o número ou escolha um exemplo. A análise roda na hora, e você vê o porquê de cada número.</p>
     </div>
     <div class="app" data-app>
-      <div class="app__bar"><span></span><span></span><span></span><p>app.paylaw.com.br/proposta</p></div>
-      <div class="app__body">
-        <aside class="app__side">
-          <form class="app__form" data-app-form autocomplete="off">
-            <label for="cnj2" class="ui-label">Número do processo</label>
-            <input id="cnj2" class="cnj__input cnj__input--app" inputmode="numeric" placeholder="0000000-00.0000.8.26.0000" data-cnj-input>
-            <button class="btn btn--accent btn--block" type="submit">Analisar</button>
-          </form>
-          <p class="ui-label app__ex">Exemplos</p>
-          <div class="examples" data-examples></div>
-        </aside>
-        <div class="app__main" data-result aria-live="polite">
-          <div class="empty" data-empty>
-            <p>Escolha um exemplo ao lado ou digite um número para ver a análise.</p>
-          </div>
+      <form class="app__top" data-app-form autocomplete="off">
+        <label for="cnj2" class="app__label">Número do processo</label>
+        <div class="app__field">
+          <input id="cnj2" inputmode="numeric" placeholder="0000000-00.0000.8.26.0000" data-cnj-input>
+          <button type="submit">Ver proposta</button>
         </div>
-      </div>
+        <p class="app__help">São 20 dígitos. Estão na mensagem do tribunal ou com o seu advogado.</p>
+      </form>
+      <div class="app__main" data-result aria-live="polite"></div>
     </div>
   </div>
 </section>

@@ -135,9 +135,28 @@ $$('[data-cnj-input]').forEach((inp) => inp.addEventListener('input', () => {
 }));
 
 /* ---------- live app ---------- */
-const exWrap = $('[data-examples]');
-exWrap.innerHTML = EXAMPLES.map((e, i) => `<button type="button" class="ex" data-ex="${i}"><b>${e.title}</b><span>${e.cnj}</span></button>`).join('');
 const result = $('[data-result]');
+// empty state: example processes as a list, and the four numbers the analysis will fill in
+const emptyHTML = () => `
+  <div class="pick">
+    <h3 class="pick__h">Ou abra um destes processos</h3>
+    <ul class="pick__rows">${EXAMPLES.map((e, i) => `
+      <li><button type="button" data-ex="${i}">
+        <span class="pick__case"><b>${e.title}</b><small>${e.against}</small></span>
+        <span class="pick__place">${e.place}</span>
+        <span class="pick__stage${e.won ? ' is-won' : ''}">${e.stage}</span>
+        <code>${e.cnj}</code>
+        <em>Abrir →</em>
+      </button></li>`).join('')}
+    </ul>
+  </div>
+  <dl class="ghost" aria-hidden="true">
+    <div><dt>Proposta</dt><dd>R$ —</dd></div>
+    <div><dt>Chance de êxito</dt><dd>— %</dd></div>
+    <div><dt>Pagamento esperado</dt><dd>— meses</dd></div>
+    <div><dt>Valor provável</dt><dd>R$ —</dd></div>
+  </dl>`;
+result.innerHTML = emptyHTML();
 const appInput = $('#cnj2');
 let running = null;
 
@@ -157,7 +176,8 @@ function render(a) {
       <li><b>${a.defendant}</b>${a.whyDefendant}</li>
       <li><b>Causas parecidas</b>${a.whyPeers}</li>
     </ul></div>
-  </div>`;
+  </div>
+  <p class="res__more">Testar outro: ${EXAMPLES.map((e, i) => `<button type="button" data-ex="${i}">${e.title}</button>`).join('')}<button type="button" data-reset>Voltar</button></p>`;
   if (reduce) {
     $$('[data-count]', result).forEach((el) => (el.textContent = brl(+el.dataset.count)));
     $$('[data-count-pct]', result).forEach((el) => (el.textContent = el.dataset.countPct));
@@ -180,7 +200,6 @@ function render(a) {
 function run(cnj) {
   if (running) running.kill();
   const a = analyse(cnj);
-  $$('.ex').forEach((b) => b.classList.toggle('is-on', b.dataset.cnj === cnj || EXAMPLES[b.dataset.ex].cnj === cnj));
   const lines = [`Buscando autos no ${a.court}`, `Lendo ${a.pages} páginas`, `Comparando com ${a.peers.toLocaleString('pt-BR')} causas parecidas`, `Medindo prazo de pagamento do réu`, 'Montando a proposta'];
   result.innerHTML = `<ul class="scan">${lines.map((l) => `<li>${l}</li>`).join('')}</ul>`;
   const items = $$('.scan li', result);
@@ -192,7 +211,14 @@ function run(cnj) {
   running.to({}, { duration: 0.35 });
 }
 
-exWrap.addEventListener('click', (e) => {
+result.addEventListener('click', (e) => {
+  if (e.target.closest('[data-reset]')) {
+    if (running) running.kill();
+    appInput.value = '';
+    result.innerHTML = emptyHTML();
+    if (!reduce) gsap.from($$('.pick__rows li, .ghost > div', result), { y: 12, opacity: 0, duration: 0.6, stagger: 0.05 });
+    return;
+  }
   const b = e.target.closest('[data-ex]');
   if (!b) return;
   appInput.value = EXAMPLES[b.dataset.ex].cnj;

@@ -2,9 +2,9 @@
 // Fiction for the 2035 launch page; the logic is the real one (expected value, time to payment, cost of money).
 
 export const EXAMPLES = [
-  { title: 'Voo cancelado · Aérea', cnj: '1042318-77.2034.8.26.0100', kind: 0 },
-  { title: 'Cobrança indevida · Banco', cnj: '0812044-31.2034.8.19.0001', kind: 1 },
-  { title: 'Linha bloqueada · Operadora', cnj: '5003927-08.2035.8.13.0024', kind: 2 },
+  { title: 'Voo cancelado', against: 'contra companhia aérea', place: 'Juizado Cível, São Paulo', stage: 'Aguardando audiência', won: false, cnj: '1042318-77.2034.8.26.0100', kind: 0 },
+  { title: 'Cobrança indevida', against: 'contra banco', place: 'Juizado Cível, Rio de Janeiro', stage: 'Aguardando sentença', won: false, cnj: '0812044-31.2034.8.19.0001', kind: 1 },
+  { title: 'Linha bloqueada', against: 'contra operadora', place: 'Juizado Cível, Belo Horizonte', stage: 'Sentença favorável', won: true, cnj: '5003927-08.2035.8.13.0024', kind: 2 },
 ];
 
 const COURTS = { '26': 'TJSP', '19': 'TJRJ', '13': 'TJMG', '05': 'TJBA', '16': 'TJPR', '21': 'TJRS', '07': 'TJDFT', '24': 'TJSC' };

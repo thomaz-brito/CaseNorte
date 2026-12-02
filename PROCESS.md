@@ -141,3 +141,9 @@
 - 2026-12-01 — Harvester ran for ~2h (00:03-01:58): every request to DataJud (TJRJ, first combo) failed with HTTP errors, 0
   records. Dropped as a source for the deadline; the index runs on Justiça em Números only, with the caveat that it is a
   stock/flow estimate, not a per-case median.
+- 2026-12-02 — Review round: clipped descender in the closing headline, notification copy trimmed, hero flow made
+  refresh-rate independent (it ran faster on a high-Hz desktop monitor) and slower. The proposal app looked empty before the
+  first analysis; three empty-state mockups (search-first, auto-run example, live market panel) → the human chose search-first
+  but said it still read as AI-made. Ran an anti-slop pass: dropped the fake browser chrome, pill tags, identical cards and
+  icon tiles; examples became a list of processes (case, court, stage, number) and the four result numbers show as dashes
+  until filled. Applied to the site.
