@@ -21,7 +21,8 @@ Quem ganha R$ 8 mil contra uma companhia aérea espera meses para ver o dinheiro
 - Visual: a linha do tempo de um processo real anonimizado (citação → sentença → trânsito → alvará).
 
 **3. Tamanho de mercado**
-- ~4 milhões de ações novas por ano nos Juizados Especiais (2025), crescendo ~9% ao ano desde 2020; projetado para 2035.
+- ~4 milhões de ações novas por ano nos Juizados Especiais (2025), ~2% ao ano desde 2018 (a queda de 2020 é a pandemia;
+  comparar com 2020 inflaria o crescimento); projetado para 2035 no mesmo ritmo (~4,85 milhões).
 - Parcela contra empresas grandes e recorrentes (bancos, aéreas, operadoras, varejo) e valor médio da condenação `[coleta]`.
 - TAM (todo o valor condenado por ano), SAM (contra réus grandes e solventes), SOM (o que a PayLaw compra nos primeiros
   anos).

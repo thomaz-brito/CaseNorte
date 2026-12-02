@@ -177,3 +177,7 @@
   pay for their own underwriting; AI along the path of judicial decisions makes outcomes and timing more deterministic),
   dropping "public data" as an edge since everyone has it; "why Norte" moved from the deck to the cover email; seed round;
   fictional team for now; real competitor names, checked before citing.
+- 2026-12-02 — Correction: the "+52% since 2020" growth figure quoted earlier compares against the 2020 pandemic trough.
+  2018-2025 is ~+13% (~2%/yr); the deck uses that pace. Style comparison: two inner slides (market; why now) rendered in
+  five styles (site identity, Signal, Swiss Modern, Cobalt Grid, Cartesian) for the human to choose; charts in "why now"
+  are illustrative shapes until the model and the Diário data are in.
