@@ -139,14 +139,14 @@ const result = $('[data-result]');
 // empty state: example processes as a list, and the four numbers the analysis will fill in
 const emptyHTML = () => `
   <div class="pick">
-    <h3 class="pick__h">Ou abra um destes processos</h3>
+    <h3 class="pick__h">Ou simule com algum destes processos</h3>
     <ul class="pick__rows">${EXAMPLES.map((e, i) => `
       <li><button type="button" data-ex="${i}">
         <span class="pick__case"><b>${e.title}</b><small>${e.against}</small></span>
         <span class="pick__place">${e.place}</span>
         <span class="pick__stage${e.won ? ' is-won' : ''}">${e.stage}</span>
         <code>${e.cnj}</code>
-        <em>Abrir →</em>
+        <em>Simular →</em>
       </button></li>`).join('')}
     </ul>
   </div>
