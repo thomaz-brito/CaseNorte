@@ -181,3 +181,9 @@
   2018-2025 is ~+13% (~2%/yr); the deck uses that pace. Style comparison: two inner slides (market; why now) rendered in
   five styles (site identity, Signal, Swiss Modern, Cobalt Grid, Cartesian) for the human to choose; charts in "why now"
   are illustrative shapes until the model and the Diário data are in.
+- 2026-12-02 — Deck v1 (`paylaw/public/deck/`, served at /deck/): 19 slides in the site's identity (dark cover and
+  dividers, white content), Norte's logo on the cover (recoloured for the dark background) and the PayLaw "P" on inner
+  slides; sections in Perfect Pitch order, data room per Roadshow ch. 7. Every number is bound to `deck-data.js`, generated
+  by `pitch/model.py` (basic viability model: unit economics of the site's example case, pilot, seed ask, 2035-2040
+  projections). Values that depend on the Diário sample show a dash until `data/djen/measured.json` exists. Real
+  competitors named from press coverage (PX Ativos Judiciais, Jive, Strategi); matrix positions are our estimate.
