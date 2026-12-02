@@ -102,7 +102,7 @@ p.body{font-size:26px;line-height:1.45;color:var(--muted)}
 .cover h1 em{font-style:normal;color:var(--acc)}
 .cover .sub{width:820px;font-size:34px;line-height:1.35;color:#c9d0da}
 .cover .for{position:absolute;left:120px;bottom:96px;display:flex;align-items:center;gap:26px;font-family:var(--mono);font-size:22px;color:var(--muted-d)}
-.cover .for img{height:84px}
+.cover .for img{height:110px}
 
 /* ===========================================
    DIVIDERS
@@ -311,21 +311,20 @@ body:hover .deck-controls{opacity:1}
 <section class="slide dark cover active">
   <div class="glow"></div>
   <svg class="bigmark" viewBox="0 0 245 260" aria-hidden="true">
-    <defs><clipPath id="counter"><path d="M0 76H124V45L186 100L124 150V128H0Z"/></clipPath></defs>
+    <defs><clipPath id="counter"><path d="M0 76H124V45L186 100L124 150V128H0Z"/></clipPath><linearGradient id="fadeg" x1="0" x2="190" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity="1"/><stop offset=".85" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient><mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="245" height="260"><rect x="0" y="0" width="245" height="260" fill="url(#fadeg)"/></mask></defs>
     <path class="pshape" d="M8 8H170C215 8 238 48 238 98C238 150 212 188 165 188H84V258H8V128H124V150L186 100L124 45V76H8Z"/>
-    <g class="streams" clip-path="url(#counter)">
+    <g clip-path="url(#counter)"><g class="streams" mask="url(#fade)">
       <line x1="-40" y1="84" x2="200" y2="84"/><line x1="-40" y1="92" x2="200" y2="92"/><line x1="-40" y1="100" x2="200" y2="100"/>
       <line x1="-40" y1="108" x2="200" y2="108"/><line x1="-40" y1="116" x2="200" y2="116"/><line x1="-40" y1="62" x2="200" y2="62"/>
       <line x1="-40" y1="138" x2="200" y2="138"/>
-    </g>
-    <circle class="tip" cx="184" cy="100" r="3"/>
+    </g></g>
   </svg>
   <img class="wordmark reveal d3" src="img/wordmark-light.png" alt="PayLaw">
   <div class="copy">
     <h1 class="reveal d2">Your lawsuit,<br><em>paid today.</em></h1>
     <p class="sub reveal d3">We buy small-claims court awards against large companies and pay the claimant by Pix in minutes.</p>
   </div>
-  <div class="for reveal d4"><span>Prepared for</span><img src="img/norte-arrow.png" alt="Norte"></div>
+  <div class="for reveal d4"><img src="img/norte-arrow.png" alt="Prepared for Norte"></div>
 </section>
 
 <!-- 02 PROBLEM -->
@@ -338,32 +337,6 @@ body:hover .deck-controls{opacity:1}
     <div class="reveal d3"><p class="big">R$ <span data-loan>—</span></p><p>in interest if she borrowed the same R$ 7,900 to cover the wait, at the average personal-loan rate</p></div>
     <div class="reveal d4"><p class="big">0</p><p>dates anyone can promise her. Not the court, not her lawyer, not the airline</p></div>
   </div>
-</section>
-
-<!-- 03 MARKET -->
-<section class="slide mkt">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Market</span><span data-page></span></div>
-  <h2 class="reveal">Almost 5 million lawsuits a year. <em>Almost nobody gets paid before the end.</em></h2>
-  <p class="lede reveal d1">New cases per year in Brazil's state small-claims courts (non-criminal), millions.</p>
-  <div class="chart svg reveal d2" data-chart="bars"></div>
-  <div class="side reveal d3">
-    <div class="row"><span class="lab">TAM · awards per year</span><b>R$ <span data-v="market.tam_bi" data-f="dec">—</span> bn</b><span class="d">every claim won in small-claims courts</span></div>
-    <div class="row"><span class="lab">SAM · against large, solvent defendants</span><b>R$ <span data-v="market.sam_bi" data-f="dec">—</span> bn</b><span class="d">banks, airlines, telecoms, retail</span></div>
-    <div class="row"><span class="lab">SOM · per year, 3 years after the round</span><b class="acc">R$ <span data-v="market.som_mi" data-f="int">—</span> M</b><span class="d">what PayLaw buys</span></div>
-  </div>
-</section>
-
-<!-- 04 WHY NOW -->
-<section class="slide why">
-  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Why now</span><span data-page></span></div>
-  <h2 class="reveal">A few years ago, small claims didn't pay for themselves. <em>Today they do.</em></h2>
-  <div class="col reveal d1" style="left:120px"><h3>Analysis became almost free</h3>
-    <p>Reading the record, checking the defendant and pricing the risk took hours of a lawyer: more than the margin on a small claim. Today it takes cents and seconds.</p>
-    <div class="svg" data-chart="cost"></div></div>
-  <div class="col reveal d2" style="left:1020px"><h3>Courts became more deterministic</h3>
-    <p>AI doesn't decide, but it sits along the whole path to a decision: triage, precedent search, drafting. Fewer human factors: same case, same outcome, same timing.</p>
-    <div class="svg" data-chart="spread"></div></div>
-  <p class="close reveal d3">When outcomes are predictable and analysis is cheap, a BRL 5,000 claim becomes an asset you can price and buy at scale.</p>
 </section>
 
 <!-- 05 DIVIDER: PRODUCT -->
@@ -385,6 +358,32 @@ body:hover .deck-controls{opacity:1}
   </ol>
   <figure class="shot reveal d2"><img src="img/app.jpg" alt="PayLaw offer for a case"></figure>
   <p class="note reveal d3">For lawyers: a dashboard with every case in the portfolio and the status of each offer. Live demo on slide 19.</p>
+</section>
+
+<!-- 04 WHY NOW -->
+<section class="slide why">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Why now</span><span data-page></span></div>
+  <h2 class="reveal">A few years ago, small claims didn't pay for themselves. <em>Today they do.</em></h2>
+  <div class="col reveal d1" style="left:120px"><h3>Analysis became almost free</h3>
+    <p>Reading the record, checking the defendant and pricing the risk took hours of a lawyer: more than the margin on a small claim. Today it takes cents and seconds.</p>
+    <div class="svg" data-chart="cost"></div></div>
+  <div class="col reveal d2" style="left:1020px"><h3>Courts became more deterministic</h3>
+    <p>AI doesn't decide, but it sits along the whole path to a decision: triage, precedent search, drafting. Fewer human factors: same case, same outcome, same timing.</p>
+    <div class="svg" data-chart="spread"></div></div>
+  <p class="close reveal d3">When outcomes are predictable and analysis is cheap, a BRL 5,000 claim becomes an asset you can price and buy at scale.</p>
+</section>
+
+<!-- 03 MARKET -->
+<section class="slide mkt">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Market</span><span data-page></span></div>
+  <h2 class="reveal">Almost 5 million lawsuits a year. <em>Almost nobody gets paid before the end.</em></h2>
+  <p class="lede reveal d1">New cases per year in Brazil's state small-claims courts (non-criminal), millions.</p>
+  <div class="chart svg reveal d2" data-chart="bars"></div>
+  <div class="side reveal d3">
+    <div class="row"><span class="lab">TAM · awards per year</span><b>R$ <span data-v="market.tam_bi" data-f="dec">—</span> bn</b><span class="d">every claim won in small-claims courts</span></div>
+    <div class="row"><span class="lab">SAM · against large, solvent defendants</span><b>R$ <span data-v="market.sam_bi" data-f="dec">—</span> bn</b><span class="d">banks, airlines, telecoms, retail</span></div>
+    <div class="row"><span class="lab">SOM · per year, 3 years after the round</span><b class="acc">R$ <span data-v="market.som_mi" data-f="int">—</span> M</b><span class="d">what PayLaw buys</span></div>
+  </div>
 </section>
 
 <!-- 07 BUSINESS MODEL -->
