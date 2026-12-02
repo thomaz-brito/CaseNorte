@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PayLaw · Seed 2035</title>
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* ===========================================
+   THEME TOKENS (the PayLaw site's identity)
+   Dark slides: cover and dividers. Light slides: content.
+   =========================================== */
+:root{
+  --ink:#0c0f14; --ink-2:#151a22; --paper:#ffffff; --paper-2:#f4f3ef; --line:#e3e1dc; --line-d:#2b323d;
+  --fg:#0c0f14; --muted:#5d636c; --muted-d:#9aa3ae; --acc:#2f5bff; --acc-soft:#e7ecff;
+  --display:'Schibsted Grotesk',sans-serif; --mono:'Geist Mono',monospace;
+  --stage-bg:#0c0f14; --slide-bg:#ffffff;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE (frontend-slides viewport-base.css, in full)
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ===========================================
+   BASE TYPOGRAPHY AND CHROME
+   =========================================== */
+.slide{font-family:var(--display);color:var(--fg)}
+.slide.dark{background:var(--ink);color:#fff}
+.chrome{position:absolute;left:120px;right:120px;top:72px;display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:20px;color:var(--muted)}
+.chrome .sec{display:flex;align-items:center;gap:16px}
+.chrome img{height:30px;width:auto}
+.dark .chrome{color:var(--muted-d)}
+h2{position:absolute;left:116px;top:140px;width:1560px;font-size:68px;line-height:1.05;letter-spacing:-.035em;font-weight:700}
+h2 em{font-style:normal;color:var(--acc)}
+.lede{position:absolute;left:120px;top:318px;width:1150px;font-size:28px;line-height:1.45;color:var(--muted)}
+.lab{font-family:var(--mono);font-size:19px;color:var(--muted)}
+.big{font-size:84px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.slide .big{color:var(--fg)}
+.dark .big{color:#fff}
+.big small{font-size:30px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:8px}
+.acc{color:var(--acc)}
+p.body{font-size:26px;line-height:1.45;color:var(--muted)}
+.svg text{font-family:var(--mono);font-size:19px;fill:var(--muted)}
+.svg text.dk{fill:var(--fg)}
+.svg text.num{font-family:var(--display);font-size:30px;font-weight:700;fill:var(--fg)}
+
+/* ===========================================
+   ANIMATION: one staggered entrance per slide
+   =========================================== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.slide.visible .reveal{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.18s}.d3{transition-delay:.28s}.d4{transition-delay:.38s}.d5{transition-delay:.48s}
+@media print{.reveal{opacity:1!important;transform:none!important}}
+
+/* ===========================================
+   01 COVER
+   =========================================== */
+.cover .photo{position:absolute;right:0;top:0;width:1000px;height:1080px;background:url('../img/hero-forum.jpg') 78% 50%/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
+.cover .logo{position:absolute;left:120px;top:96px;height:44px}
+.cover .copy{position:absolute;left:120px;top:250px;width:1000px;display:flex;flex-direction:column;gap:36px}
+.cover .kick{font-family:var(--mono);font-size:24px;color:#9fb3ff}
+.cover h1{margin-left:-4px;font-size:124px;line-height:.95;letter-spacing:-.045em;font-weight:700}
+.cover h1 em{font-style:normal;color:var(--acc)}
+.cover .sub{width:820px;font-size:34px;line-height:1.35;color:#c9d0da}
+.cover .for{position:absolute;left:120px;bottom:70px;display:flex;align-items:center;gap:26px;font-family:var(--mono);font-size:22px;color:var(--muted-d)}
+.cover .for img{height:176px;margin-bottom:-14px}
+
+/* ===========================================
+   DIVIDERS
+   =========================================== */
+.divider .num{position:absolute;left:120px;top:96px;font-family:var(--mono);font-size:24px;color:#9fb3ff}
+.divider h1{position:absolute;left:116px;bottom:150px;width:1000px;font-size:120px;line-height:.98;letter-spacing:-.045em;font-weight:700}
+.divider h1 em{font-style:normal;color:var(--acc)}
+.divider .photo{position:absolute;right:0;top:0;width:960px;height:1080px;background-size:cover;background-position:50% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%);mask-image:linear-gradient(90deg,transparent 0%,#000 40%)}
+.divider .list{position:absolute;right:120px;top:300px;width:620px;list-style:none;font-size:30px;color:#c9d0da}
+.divider .list li{padding:20px 0;border-top:1px solid var(--line-d);display:flex;gap:24px}
+.divider .list li span{font-family:var(--mono);font-size:20px;color:var(--muted-d);padding-top:8px;width:40px}
+
+/* ===========================================
+   02 PROBLEM
+   =========================================== */
+.prob .stats{position:absolute;left:120px;top:360px;width:640px;display:flex;flex-direction:column;gap:44px}
+.prob .stats .lab{margin-top:12px;font-size:20px;line-height:1.4}
+.prob .journey{position:absolute;left:880px;right:120px;top:370px}
+.prob .track{display:flex;height:74px;border-radius:10px;overflow:hidden;margin:26px 0 18px}
+.prob .track div{display:flex;align-items:center;padding:0 22px;font-size:22px;font-weight:600;color:#fff}
+.prob .track .t1{background:#9aa3ae}.prob .track .t2{background:var(--fg)}
+.prob .track .t3{background:var(--acc);flex:0 0 120px;justify-content:center}
+.prob .marks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:18px;color:var(--muted)}
+.prob .pains{list-style:none;margin-top:64px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+.prob .pains li{border-top:2px solid var(--fg);padding-top:18px;font-size:23px;line-height:1.4;color:var(--muted)}
+.prob .pains b{display:block;color:var(--fg);font-size:26px;margin-bottom:6px}
+.prob .aspirin{position:absolute;left:880px;right:120px;bottom:90px;font-size:24px;color:var(--muted);border-left:4px solid var(--acc);padding-left:22px}
+.prob .aspirin b{color:var(--fg)}
+
+/* ===========================================
+   03 MARKET
+   =========================================== */
+.mkt .chart{position:absolute;left:110px;top:400px}
+.mkt .side{position:absolute;right:120px;top:410px;width:560px}
+.row{border-top:1px solid var(--line);padding:20px 0 24px}
+.row .lab{display:block}
+.row b{display:block;font-size:62px;letter-spacing:-.035em;margin:6px 0 2px}
+.row span.d{font-size:22px;color:var(--muted)}
+
+/* ===========================================
+   04 WHY NOW
+   =========================================== */
+.why .col{position:absolute;top:310px;width:780px}
+.why h3{font-size:42px;letter-spacing:-.03em;margin-bottom:14px}
+.why .col p{font-size:24px;line-height:1.45;color:var(--muted);min-height:110px}
+.why .close{position:absolute;left:120px;right:120px;bottom:64px;font-size:25px;color:var(--fg);border-top:1px solid var(--line);padding-top:20px}
+
+/* ===========================================
+   06 SOLUTION
+   =========================================== */
+.sol .steps{position:absolute;left:120px;top:330px;width:700px;list-style:none;counter-reset:s}
+.sol .steps li{display:grid;grid-template-columns:70px 1fr;padding:22px 0;border-top:1px solid var(--line);font-size:25px;line-height:1.42;color:var(--muted)}
+.sol .steps li::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-size:20px;color:var(--acc);padding-top:6px}
+.sol .steps b{color:var(--fg)}
+.sol .shot{position:absolute;right:120px;top:300px;width:900px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(12,15,20,.45)}
+.sol .shot img{display:block;width:100%;max-height:none}
+.sol .note{position:absolute;right:120px;bottom:64px;width:900px;font-size:21px;color:var(--muted)}
+
+/* ===========================================
+   07 BUSINESS MODEL
+   =========================================== */
+.biz .wf{position:absolute;left:110px;top:330px}
+.biz .fund{position:absolute;right:120px;top:330px;width:560px}
+.biz .fund h3{font-size:36px;letter-spacing:-.03em;margin-bottom:18px}
+.biz .layer{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px;font-size:22px;line-height:1.4;color:var(--muted)}
+.biz .layer b{display:block;color:var(--fg);font-size:24px}
+.biz .layer.eq{background:var(--acc-soft);border-color:#c9d5ff}
+
+/* ===========================================
+   08 EDGE / 11 TRACTION KPIs
+   =========================================== */
+.kpis{position:absolute;left:120px;right:120px;top:350px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.kpi{border-top:2px solid var(--fg);padding-top:22px}
+.kpi .big{font-size:76px}
+.kpi p{font-size:22px;line-height:1.4;color:var(--muted);margin-top:14px}
+.edge .foot{position:absolute;left:120px;right:120px;top:700px;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.edge .foot p{font-size:25px;line-height:1.45;color:var(--muted)}
+.edge .foot b{color:var(--fg)}
+
+/* ===========================================
+   09 COMPETITION
+   =========================================== */
+.comp .mx{position:absolute;left:110px;top:300px}
+.comp .notes{position:absolute;right:120px;top:330px;width:520px;font-size:22px;line-height:1.45;color:var(--muted)}
+.comp .notes p{margin-bottom:22px}
+.comp .notes b{color:var(--fg)}
+
+/* ===========================================
+   10 TEAM
+   =========================================== */
+.team .people{position:absolute;left:120px;right:120px;top:360px;display:grid;grid-template-columns:repeat(3,1fr);gap:50px}
+.team .mono{width:120px;height:120px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-size:44px;font-weight:700;color:var(--acc);margin-bottom:28px}
+.team h3{font-size:38px;letter-spacing:-.03em}
+.team .role{font-family:var(--mono);font-size:20px;color:var(--acc);margin:8px 0 16px}
+.team p{font-size:23px;line-height:1.45;color:var(--muted)}
+.team .why{position:absolute;left:120px;right:120px;bottom:80px;font-size:25px;border-top:1px solid var(--line);padding-top:20px}
+
+/* ===========================================
+   11 TRACTION
+   =========================================== */
+.trac .kpis{top:300px}
+.trac .kpi .big{font-size:68px}
+.trac .cal{position:absolute;left:110px;top:560px}
+.trac .calnote{position:absolute;left:900px;right:120px;top:620px;font-size:25px;line-height:1.45;color:var(--muted)}
+.trac .calnote b{color:var(--fg)}
+
+/* ===========================================
+   12 FEEDBACK
+   =========================================== */
+.fb .nps{position:absolute;left:120px;top:340px}
+.fb .nps .big{font-size:200px;color:var(--acc)}
+.fb .quotes{position:absolute;left:760px;right:120px;top:340px;display:flex;flex-direction:column;gap:46px}
+.fb blockquote{font-size:36px;line-height:1.3;letter-spacing:-.015em;font-weight:500}
+.fb cite{display:block;margin-top:14px;font-style:normal;font-family:var(--mono);font-size:19px;color:var(--muted)}
+
+/* ===========================================
+   13 ASK
+   =========================================== */
+.ask .amount{position:absolute;left:120px;top:330px}
+.ask .amount .big{font-size:150px}
+.ask .amount p{font-size:26px;color:var(--muted);margin-top:16px;width:620px;line-height:1.45}
+.ask .donut{position:absolute;left:880px;top:300px}
+.ask .legend{position:absolute;left:1360px;right:120px;top:350px;list-style:none}
+.ask .legend li{display:grid;grid-template-columns:24px 1fr auto;gap:14px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font-size:22px;color:var(--muted)}
+.ask .legend i{width:16px;height:16px;border-radius:4px;display:block}
+.ask .legend b{color:var(--fg);font-size:26px}
+.ask .mile{position:absolute;left:120px;right:120px;bottom:80px;font-size:26px;border-left:4px solid var(--acc);padding-left:22px}
+
+/* ===========================================
+   15-18 DATA ROOM (denser reading slides)
+   =========================================== */
+.memo .cols{position:absolute;left:120px;right:120px;top:300px;display:grid;grid-template-columns:repeat(3,1fr);gap:56px}
+.memo h3,.qa h3{font-size:30px;letter-spacing:-.02em;margin-bottom:14px}
+.memo p,.memo li{font-size:22px;line-height:1.5;color:var(--muted)}
+.memo ul{list-style:none}
+.memo li{padding:10px 0;border-top:1px solid var(--line)}
+.memo li b{color:var(--fg)}
+.qa .grid{position:absolute;left:120px;right:120px;top:290px;display:grid;grid-template-columns:1fr 1fr;gap:44px 70px}
+.qa p{font-size:23px;line-height:1.5;color:var(--muted)}
+.qa .q{border-top:2px solid var(--fg);padding-top:18px}
+.proj .chart{position:absolute;left:110px;top:300px}
+.proj table{position:absolute;right:120px;top:320px;width:880px;border-collapse:collapse;font-size:21px}
+.proj th,.proj td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--line)}
+.proj th{font-family:var(--mono);font-size:18px;color:var(--muted);font-weight:400}
+.proj td:first-child,.proj th:first-child{text-align:left;color:var(--muted)}
+.proj tr.res td{font-weight:700;color:var(--fg);border-bottom:2px solid var(--fg)}
+.proj .prem{position:absolute;left:120px;right:120px;bottom:60px;font-size:20px;line-height:1.5;color:var(--muted)}
+.src table{position:absolute;left:120px;right:120px;top:270px;width:1680px;border-collapse:collapse;font-size:19px}
+.src th,.src td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+.src th{font-family:var(--mono);font-size:17px;color:var(--muted);font-weight:400}
+.src td:first-child{color:var(--fg);font-weight:600;width:330px}
+.tag{display:inline-block;font-family:var(--mono);font-size:15px;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.tag.m{background:#e3f6ee;color:#0b7a52}.tag.p{background:var(--acc-soft);color:var(--acc)}.tag.c{background:var(--paper-2);color:var(--muted)}
+.demo .links{position:absolute;left:120px;right:120px;top:330px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.demo a{display:block;color:inherit;text-decoration:none;border-top:2px solid var(--fg);padding-top:20px}
+.demo a b{display:block;font-size:34px;letter-spacing:-.02em}
+.demo a span{display:block;font-family:var(--mono);font-size:19px;color:var(--acc);margin:10px 0 14px;word-break:break-all}
+.demo a p{font-size:22px;line-height:1.45;color:var(--muted)}
+
+/* ===========================================
+   DECK CONTROLS (outside the stage)
+   =========================================== */
+.deck-controls{display:flex;gap:14px;align-items:center;font:500 14px/1 'Geist Mono',monospace;color:#9aa3ae;background:rgba(12,15,20,.72);padding:8px 14px;border-radius:99px;opacity:0;transition:opacity .3s}
+body:hover .deck-controls{opacity:1}
+.deck-controls button{all:unset;cursor:pointer;color:#fff;padding:2px 6px}
+.progress{position:fixed;left:0;bottom:0;height:3px;background:var(--acc);z-index:1001;transition:width .4s var(--ease)}
+</style>
+</head>
+<body>
+<div class="deck-viewport"><main class="deck-stage" id="deckStage">
+
+<!-- 01 COVER -->
+<section class="slide dark cover active">
+  <div class="photo"></div>
+  <img class="logo reveal" src="../img/logo-light.png" alt="PayLaw">
+  <div class="copy">
+    <p class="kick reveal d1">Rodada seed · São Paulo, 2035</p>
+    <h1 class="reveal d2">Seu processo vira <em>dinheiro hoje.</em></h1>
+    <p class="sub reveal d3">Compramos créditos de pequenas causas contra grandes empresas e pagamos por Pix em minutos.</p>
+  </div>
+  <div class="for reveal d4"><span>Para</span><img src="img/norte-light.png" alt="Norte"></div>
+</section>
+
+<!-- 02 PROBLEM -->
+<section class="slide prob">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">O problema</span><span data-page></span></div>
+  <h2 class="reveal">Ganhar a causa não é receber. <em>Entre um e outro, a vida não espera.</em></h2>
+  <div class="stats">
+    <div class="reveal d1"><p class="big"><span data-v="measured.months_sentence_to_pay" data-f="int">—</span><small>meses</small></p><p class="lab">entre a sentença favorável e o dinheiro na conta (mediana, Juizados cíveis)</p></div>
+    <div class="reveal d2"><p class="big"><span data-v="measured.months_filing_to_pay" data-f="int">—</span><small>meses</small></p><p class="lab">do primeiro dia do processo até o pagamento</p></div>
+  </div>
+  <div class="journey reveal d2">
+    <p class="lab">A vida de uma causa ganha</p>
+    <div class="track"><div class="t1" data-w="filing_to_sentence">até a sentença</div><div class="t2" data-w="sentence_to_pay">da sentença ao dinheiro</div><div class="t3">Pix</div></div>
+    <div class="marks"><span>ação</span><span>sentença: ganhou</span><span>alvará</span></div>
+    <ul class="pains">
+      <li><b>Dinheiro parado</b>Quem ganhou R$ 5 mil precisa dele agora, não daqui a um ano.</li>
+      <li><b>Prazo incerto</b>Ninguém sabe dizer quando o réu vai pagar.</li>
+      <li><b>Esperar custa caro</b>Enquanto isso, cartão rotativo e contas atrasadas.</li>
+    </ul>
+  </div>
+  <p class="aspirin reveal d3"><b>Aspirina, não vitamina:</b> a PayLaw resolve uma dor de quem já ganhou e não pode esperar.</p>
+</section>
+
+<!-- 03 MARKET -->
+<section class="slide mkt">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Mercado</span><span data-page></span></div>
+  <h2 class="reveal">Quase 5 milhões de ações por ano. <em>Quase ninguém recebe antes do fim.</em></h2>
+  <p class="lede reveal d1">Ações novas por ano nos Juizados Especiais estaduais (não criminais), em milhões.</p>
+  <div class="chart svg reveal d2" data-chart="bars"></div>
+  <div class="side reveal d3">
+    <div class="row"><span class="lab">TAM · valor condenado por ano</span><b>R$ <span data-v="market.tam_bi" data-f="dec">—</span> bi</b><span class="d">todas as causas ganhas nos Juizados</span></div>
+    <div class="row"><span class="lab">SAM · contra réus grandes e solventes</span><b>R$ <span data-v="market.sam_bi" data-f="dec">—</span> bi</b><span class="d">bancos, aéreas, operadoras, varejo</span></div>
+    <div class="row"><span class="lab">SOM · por ano, nos 3 anos após a rodada</span><b class="acc">R$ <span data-v="market.som_mi" data-f="int">—</span> mi</b><span class="d">o que a PayLaw compra</span></div>
+  </div>
+</section>
+
+<!-- 04 WHY NOW -->
+<section class="slide why">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Por que agora</span><span data-page></span></div>
+  <h2 class="reveal">Até poucos anos atrás, microcausa não pagava a conta. <em>Hoje, paga.</em></h2>
+  <div class="col reveal d1" style="left:120px"><h3>Analisar ficou quase de graça</h3>
+    <p>Ler os autos, checar o réu e precificar custava horas de advogado: mais do que a margem de uma causa pequena. Hoje custa centavos e segundos.</p>
+    <div class="svg" data-chart="cost"></div></div>
+  <div class="col reveal d2" style="left:1020px"><h3>A Justiça ficou mais determinística</h3>
+    <p>A IA não decide, mas está em todo o caminho da decisão: triagem, precedentes, minutas. Menos fator humano: o mesmo caso, o mesmo resultado e o mesmo prazo.</p>
+    <div class="svg" data-chart="spread"></div></div>
+  <p class="close reveal d3">Com resultado previsível e análise barata, um crédito de R$ 5 mil vira um ativo que dá para precificar e comprar em escala.</p>
+</section>
+
+<!-- 05 DIVIDER: PRODUCT -->
+<section class="slide dark divider">
+  <div class="photo" style="background-image:url('../img/promise.jpg')"></div>
+  <p class="num reveal">Como funciona</p>
+  <h1 class="reveal d1">Do número do processo ao Pix, <em>em minutos.</em></h1>
+</section>
+
+<!-- 06 SOLUTION -->
+<section class="slide sol">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">A solução</span><span data-page></span></div>
+  <h2 class="reveal">Uma proposta fixa, com o porquê de cada número.</h2>
+  <ol class="steps reveal d1">
+    <li><span><b>Você informa o número do processo.</b> Está na mensagem do tribunal.</span></li>
+    <li><span><b>Lemos os autos públicos e milhares de casos iguais:</b> chance de êxito, valor provável e quando o réu costuma pagar.</span></li>
+    <li><span><b>Você recebe a proposta</b> para todo o crédito, com cada número explicado.</span></li>
+    <li><span><b>Aceitou, recebe por Pix.</b> Se a causa for perdida depois, o prejuízo é nosso.</span></li>
+  </ol>
+  <figure class="shot reveal d2"><img src="img/app.jpg" alt="Proposta da PayLaw para um processo"></figure>
+  <p class="note reveal d3">Para advogados: painel com as causas da carteira e o status de cada proposta. Demonstração ao vivo no slide 19.</p>
+</section>
+
+<!-- 07 BUSINESS MODEL -->
+<section class="slide biz">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Como ganhamos dinheiro</span><span data-page></span></div>
+  <h2 class="reveal">Compramos com deságio. <em>Ganhamos o tempo e o risco que tiramos do cliente.</em></h2>
+  <div class="wf svg reveal d1" data-chart="waterfall"></div>
+  <div class="fund reveal d2">
+    <h3>Quem financia as causas</h3>
+    <div class="layer"><b>Investidores de crédito</b>Cotas seniores de um FIDC compram a carteira a partir da escala.</div>
+    <div class="layer eq"><b>Capital da PayLaw</b>Primeira perda do FIDC: o modelo erra, a PayLaw paga primeiro.</div>
+    <div class="layer"><b>Plataforma</b>Equity desta rodada: dados, tecnologia e originação.</div>
+    <p class="lab" style="margin-top:18px;line-height:1.5">Retorno esperado de <span data-v="case.hurdle" data-f="pct">—</span> ao ano sobre o capital aplicado, antes do custo de captação e já descontada a chance de perder.</p>
+  </div>
+</section>
+
+<!-- 08 EDGE -->
+<section class="slide edge">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Vantagem</span><span data-page></span></div>
+  <h2 class="reveal">Os dados públicos são de todos. <em>O custo de analisar e o histórico próprio, não.</em></h2>
+  <div class="kpis">
+    <div class="kpi reveal d1"><p class="big">R$ <span data-v="premises.analysis_cost.2035" data-f="dec2">—</span></p><p>para ler os autos, checar o réu e precificar uma causa</p></div>
+    <div class="kpi reveal d2"><p class="big"><span data-v="pilot.minutes_to_pix" data-f="int">—</span> min</p><p>do número do processo ao Pix, na mediana do piloto</p></div>
+    <div class="kpi reveal d3"><p class="big"><span data-v="pilot.cases" data-f="int">—</span></p><p>causas compradas com resultado acompanhado: cada pagamento recalibra o preço</p></div>
+    <div class="kpi reveal d4"><p class="big"><span data-v="pilot.lawyers" data-f="int">—</span></p><p>advogados parceiros trazendo causas; <span data-v="pilot.repeat_lawyers" data-f="pct">—</span> voltaram</p></div>
+  </div>
+  <div class="foot reveal d4">
+    <p><b>Quanto mais compramos, melhor precificamos.</b> Um concorrente novo começa sem o histórico de quanto e quando cada réu pagou de fato.</p>
+    <p><b>Quanto melhor precificamos, mais pagamos.</b> Oferta maior atrai mais causas e mais advogados: o ciclo se reforça.</p>
+  </div>
+</section>
+
+<!-- 09 COMPETITION -->
+<section class="slide comp">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Concorrência</span><span data-page></span></div>
+  <h2 class="reveal">Quem compra crédito judicial compra causa grande, <em>e devagar.</em></h2>
+  <div class="mx svg reveal d1" data-chart="matrix"></div>
+  <div class="notes reveal d2">
+    <p><b>Compradores de ativos judiciais</b> (PX Ativos Judiciais, Jive, Strategi) analisam caso a caso: o ticket precisa ser alto para pagar a análise.</p>
+    <p><b>Compradores de precatórios</b> atendem dívidas do governo, outro risco e outro prazo.</p>
+    <p><b>A alternativa real do cliente é esperar.</b> A PayLaw fica sozinha no canto da causa pequena e do dinheiro no mesmo dia.</p>
+  </div>
+</section>
+
+<!-- 10 TEAM -->
+<section class="slide team">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Time</span><span data-page></span></div>
+  <h2 class="reveal">Crédito, dados e Juizado: <em>as três coisas que a PayLaw precisa saber fazer.</em></h2>
+  <div class="people">
+    <div class="reveal d1"><div class="mono">M</div><h3>Marina</h3><p class="role">CEO</p><p>12 anos em crédito estruturado; montou e geriu FIDCs de recebíveis de varejo.</p></div>
+    <div class="reveal d2"><div class="mono">R</div><h3>Rafael</h3><p class="role">CTO</p><p>Dados e IA aplicados a processos judiciais; liderou a leitura automática de autos em uma lawtech.</p></div>
+    <div class="reveal d3"><div class="mono">J</div><h3>Júlia</h3><p class="role">Diretora jurídica</p><p>Advogada, 10 anos em Juizados Especiais cíveis; conhece por dentro o caminho de uma causa até o alvará.</p></div>
+  </div>
+  <p class="why reveal d4">Comprar microcausas é um negócio de crédito que depende de ler processos em escala: o time cobre as duas metades.</p>
+</section>
+
+<!-- 11 TRACTION -->
+<section class="slide trac">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Tração</span><span data-page></span></div>
+  <h2 class="reveal">Piloto de seis meses, <em>com capital próprio.</em></h2>
+  <div class="kpis">
+    <div class="kpi reveal d1"><p class="big"><span data-v="pilot.cases" data-f="int">—</span></p><p>causas compradas</p></div>
+    <div class="kpi reveal d2"><p class="big">R$ <span data-v="pilot.paid_mi" data-f="dec">—</span> mi</p><p>pagos aos clientes</p></div>
+    <div class="kpi reveal d3"><p class="big"><span data-v="pilot.minutes_to_pix" data-f="int">—</span> min</p><p>do número ao Pix (mediana)</p></div>
+    <div class="kpi reveal d4"><p class="big"><span data-v="pilot.loss_realized" data-f="pctn">—</span></p><p>de perda real, contra <span data-v="pilot.loss_predicted" data-f="pctn">—</span> prevista pelo modelo</p></div>
+  </div>
+  <div class="cal svg reveal d3" data-chart="calibration"></div>
+  <p class="calnote reveal d4"><b>O número que importa num comprador de crédito é o erro do modelo.</b> Em cada faixa de chance prevista, a taxa de vitória real ficou a poucos pontos do previsto. É isso que permite trazer investidores de crédito para o FIDC.</p>
+</section>
+
+<!-- 12 FEEDBACK -->
+<section class="slide fb">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Feedback</span><span data-page></span></div>
+  <h2 class="reveal">Clientes e advogados <em>voltam e indicam.</em></h2>
+  <div class="nps reveal d1"><p class="big"><span data-v="pilot.nps" data-f="int">—</span></p><p class="lab">NPS dos clientes do piloto</p></div>
+  <div class="quotes">
+    <div class="reveal d2"><blockquote>“Eu já tinha ganhado, só não sabia quando ia ver o dinheiro. Recebi no mesmo dia.”</blockquote><cite>Cliente, voo cancelado, Recife</cite></div>
+    <div class="reveal d3"><blockquote>“Meu cliente recebe na hora e o meu honorário vem junto. Mando todas as causas contra banco.”</blockquote><cite>Advogado parceiro, Belo Horizonte</cite></div>
+  </div>
+</section>
+
+<!-- 13 ASK -->
+<section class="slide ask">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">A rodada</span><span data-page></span></div>
+  <h2 class="reveal">Seed para provar o modelo em escala <em>e abrir o primeiro FIDC.</em></h2>
+  <div class="amount reveal d1"><p class="big">R$ <span data-v="ask.mi" data-f="int">—</span> mi</p><p>Equity, 18 meses de operação. A compra das causas depois desse marco vem de investidores de crédito, não de equity.</p></div>
+  <div class="donut svg reveal d2" data-chart="donut"></div>
+  <ul class="legend reveal d3" data-legend></ul>
+  <p class="mile reveal d4"><b>Marco:</b> <span data-v="ask.milestone" data-f="txt">—</span>.</p>
+</section>
+
+<!-- 14 DIVIDER: DATA ROOM -->
+<section class="slide dark divider">
+  <p class="num reveal">Data room</p>
+  <h1 class="reveal d1">Para quem quer <em>conferir as contas.</em></h1>
+  <ul class="list reveal d2">
+    <li><span>15</span>Memorando de investimento</li>
+    <li><span>16</span>Perguntas e respostas</li>
+    <li><span>17</span>Modelo e projeções 2035–2040</li>
+    <li><span>18</span>Fontes e premissas</li>
+    <li><span>19</span>Demonstração</li>
+  </ul>
+</section>
+
+<!-- 15 MEMO -->
+<section class="slide memo">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Memorando de investimento</span><span data-page></span></div>
+  <h2 class="reveal" style="font-size:56px">PayLaw em uma página.</h2>
+  <div class="cols">
+    <div class="reveal d1"><h3>Tese</h3><p>Milhões de pessoas ganham pequenas causas contra empresas grandes e esperam meses para receber. Quando analisar uma causa passa a custar centavos e o resultado da Justiça fica previsível, esses créditos viram um ativo que dá para precificar e comprar em escala. A PayLaw paga hoje e recebe quando o réu pagar.</p></div>
+    <div class="reveal d2"><h3>Por que vence</h3><ul>
+      <li><b>Custo de análise perto de zero:</b> causas de R$ 5 mil que nenhum comprador atende.</li>
+      <li><b>Histórico próprio:</b> cada causa paga melhora o preço da próxima.</li>
+      <li><b>Distribuição por advogados:</b> o advogado ganha com a antecipação e traz a carteira inteira.</li>
+      <li><b>Funding escalável:</b> FIDC com primeira perda da PayLaw.</li></ul></div>
+    <div class="reveal d3"><h3>Riscos e mitigantes</h3><ul>
+      <li><b>Jurídico (cessão no Juizado):</b> estrutura em que o cliente segue como autor; ver slide 16.</li>
+      <li><b>Modelo errar:</b> calibração por faixa, monitorada mês a mês; primeira perda é nossa.</li>
+      <li><b>Réu atrasar:</b> só réus grandes e solventes; prazo já no preço.</li>
+      <li><b>Juros altos:</b> custo do FIDC repassado na oferta.</li></ul></div>
+  </div>
+</section>
+
+<!-- 16 Q&A -->
+<section class="slide qa">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Perguntas e respostas</span><span data-page></span></div>
+  <h2 class="reveal" style="font-size:56px">O que um investidor pergunta primeiro.</h2>
+  <div class="grid">
+    <div class="q reveal d1"><h3>A cessão vale no Juizado?</h3><p>No Juizado, o autor precisa ser pessoa física. Por isso o cliente continua autor: a PayLaw compra o direito de receber o valor da condenação, com procuração e conta de pagamento vinculada, e comunica a cessão ao juízo na fase de cumprimento.</p></div>
+    <div class="q reveal d2"><h3>E se a pessoa perder a causa?</h3><p>O prejuízo é da PayLaw, e ela não deve nada. A chance de perder já está descontada na oferta; é por isso que o preço é menor que o valor provável.</p></div>
+    <div class="q reveal d3"><h3>E se o réu não pagar?</h3><p>Só compramos contra réus grandes e solventes, que pagam condenações de rotina. O risco real é o atraso, e o prazo de cada réu, por tribunal, já entra no preço.</p></div>
+    <div class="q reveal d4"><h3>Por que um banco não faz isso?</h3><p>Bancos estão entre os réus mais frequentes dessas causas. E causa de R$ 5 mil só fecha a conta com análise quase gratuita e um produto feito para a pessoa física.</p></div>
+  </div>
+</section>
+
+<!-- 17 PROJECTIONS -->
+<section class="slide proj">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Modelo e projeções</span><span data-page></span></div>
+  <h2 class="reveal" style="font-size:56px">Resultado positivo no quarto ano.</h2>
+  <div class="chart svg reveal d1" data-chart="proj"></div>
+  <table class="reveal d2" data-table="proj"></table>
+  <p class="prem reveal d3" data-prem></p>
+</section>
+
+<!-- 18 SOURCES -->
+<section class="slide src">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Fontes e premissas</span><span data-page></span></div>
+  <h2 class="reveal" style="font-size:56px">De onde vem cada número.</h2>
+  <table class="reveal d1">
+    <tr><th>Número</th><th>Tipo</th><th>Origem e premissa</th></tr>
+    <tr><td>Ações novas nos Juizados, 2018–2025</td><td><span class="tag m">medido até 2026</span></td><td>CNJ, Justiça em Números (base aberta de 23/06/2026), Juizados Especiais estaduais, casos novos não criminais.</td></tr>
+    <tr><td>Ações novas, 2026–2035</td><td><span class="tag p">projeção</span></td><td>Crescimento de ~2% ao ano, o ritmo de 2018–2025 (2020 caiu pela pandemia).</td></tr>
+    <tr><td>Taxa de vitória, valor da condenação, réus grandes, prazos</td><td><span class="tag m">medido até 2026</span></td><td>Amostra do Diário de Justiça Eletrônico Nacional: 27 tribunais estaduais, 2 dias úteis sorteados por mês em 12 meses; sentenças de Juizado lidas pelo texto; histórico completo de uma amostra de processos ganhos.</td></tr>
+    <tr><td>TAM e SAM</td><td><span class="tag p">projeção</span></td><td>Ações de 2035 × taxa de vitória × valor médio (medidos), × parcela contra réus grandes.</td></tr>
+    <tr><td>Custo de analisar uma causa; dispersão entre varas em 2035</td><td><span class="tag p">projeção</span></td><td>Premissas da tese: custo de leitura e checagem por IA cai duas ordens de grandeza até 2035; IA no caminho da decisão reduz a dispersão entre varas a um quarto.</td></tr>
+    <tr><td>Exemplo de causa (R$ 7.900, 89%, 13 meses)</td><td><span class="tag c">cenário 2035</span></td><td>O mesmo exemplo do simulador do site; oferta = valor esperado descontado a 24% ao ano pelo prazo.</td></tr>
+    <tr><td>Piloto, NPS, falas, time, rodada, projeções</td><td><span class="tag c">cenário 2035</span></td><td>Números da PayLaw na história de 2035, escolhidos para serem coerentes com as medidas e premissas acima.</td></tr>
+    <tr><td>Concorrentes</td><td><span class="tag m">medido até 2026</span></td><td>Empresas reais citadas na imprensa (NeoFeed, InfoMoney); posição na matriz estimada pela PayLaw.</td></tr>
+  </table>
+</section>
+
+<!-- 19 DEMO -->
+<section class="slide demo">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Demonstração</span><span data-page></span></div>
+  <h2 class="reveal" style="font-size:56px">Teste você mesmo.</h2>
+  <div class="links">
+    <a class="reveal d1" href="../" target="_blank"><b>Site</b><span>thomaz-brito.github.io/CaseNorte</span><p>A PayLaw como um cliente a vê em 2035.</p></a>
+    <a class="reveal d2" href="../#proposta" target="_blank"><b>Simulador</b><span>/#proposta</span><p>Escolha um processo de exemplo ou digite um número e veja a proposta.</p></a>
+    <a class="reveal d3" href="https://github.com/thomaz-brito/CaseNorte" target="_blank"><b>Código e dados</b><span>github.com/thomaz-brito/CaseNorte</span><p>Modelo, coleta do Diário de Justiça e cálculos deste deck.</p></a>
+  </div>
+</section>
+
+</main></div>
+<div class="deck-controls"><button data-prev>←</button><span data-count></span><button data-next>→</button></div>
+<div class="progress" data-progress></div>
+
+<script src="deck-data.js"></script>
+<script>
+/* ===========================================
+   DATA BINDING: numbers come from pitch/model.py (deck-data.js); a dash while a value is pending
+   =========================================== */
+const D = window.DECK || {};
+const get = (path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), D);
+const fmt = {
+  int: (v) => Math.round(v).toLocaleString('pt-BR'),
+  dec: (v) => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }),
+  dec2: (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+  pct: (v) => Math.round(v * 100) + '%',
+  pctn: (v) => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%',
+  txt: (v) => v,
+};
+document.querySelectorAll('[data-v]').forEach((el) => {
+  const v = get(el.dataset.v);
+  if (v != null) el.textContent = fmt[el.dataset.f || 'txt'](v);
+});
+const brl = (v) => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+
+/* ===========================================
+   CHARTS (inline SVG, colors from the theme)
+   =========================================== */
+const C = { fg: '#0c0f14', mu: '#5d636c', li: '#e3e1dc', acc: '#2f5bff', soft: '#e7ecff', grey: '#b9bec6' };
+const charts = {
+  bars() {
+    const s = D.market.series, w = 1000, h = 470, top = 5.7, bw = (w - 40) / s.length;
+    let o = `<svg width="${w}" height="${h + 60}" viewBox="0 0 ${w} ${h + 60}">`;
+    s.forEach(([y, v], i) => {
+      const x = 20 + i * bw, bh = (v / top) * h;
+      o += `<rect x="${x + 6}" y="${h - bh}" width="${bw - 12}" height="${bh}" fill="${C.acc}"/>`;
+      if ([2018, 2020, 2025, 2035].includes(y)) o += `<text class="num" x="${x + bw / 2}" y="${h - bh - 14}" text-anchor="middle">${String(v).replace('.', ',')}</text>`;
+      if ([2018, 2020, 2025, 2030, 2035].includes(y)) o += `<text x="${x + bw / 2}" y="${h + 40}" text-anchor="middle">${y}</text>`;
+    });
+    return o + `<line x1="0" x2="${w}" y1="${h}" y2="${h}" stroke="${C.li}"/></svg>`;
+  },
+  cost() {
+    const pts = D.premises.analysis_cost, yrs = Object.keys(pts).map(Number), w = 760, h = 360, max = 1300;
+    const X = (y) => ((y - 2015) / 20) * w, Y = (v) => h - (v / max) * (h - 20);
+    const path = yrs.map((y, i) => `${i ? 'L' : 'M'}${X(y)},${Y(pts[y])}`).join(' ');
+    const m = D.premises.margin_5k_case;
+    return `<svg width="${w}" height="${h + 50}" viewBox="0 0 ${w} ${h + 50}">
+      <line x1="0" x2="${w}" y1="${Y(m)}" y2="${Y(m)}" stroke="${C.fg}" stroke-width="3" stroke-dasharray="10 8"/>
+      <path d="${path}" fill="none" stroke="${C.acc}" stroke-width="5"/>
+      <text class="dk" x="${w}" y="${Y(m) - 14}" text-anchor="end">margem de uma causa de R$ 5 mil</text>
+      <text class="dk" x="6" y="${Y(pts[2015]) - 14}">custo de analisar uma causa</text>
+      <line x1="0" x2="${w}" y1="${h}" y2="${h}" stroke="${C.li}"/>
+      <text x="0" y="${h + 40}">2015</text><text x="${w / 2}" y="${h + 40}" text-anchor="middle">2025</text><text x="${w}" y="${h + 40}" text-anchor="end">hoje</text></svg>`;
+  },
+  spread() {
+    // dispersion of the win rate of the same claim across court units: 2025 (measured when available) vs today
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const gauss = () => { let u = 0; for (let i = 0; i < 6; i++) u += rnd(); return u - 3; };
+    const sp25 = D.measured.win_rate_spread_2025 || 0.30, sp35 = sp25 * D.premises.spread_2035_ratio, w = 760, h = 360;
+    let o = `<svg width="${w}" height="${h + 50}" viewBox="0 0 ${w} ${h + 50}">`;
+    [['2025', sp25, 110], ['hoje', sp35, 270]].forEach(([lab, sp, y]) => {
+      o += `<text class="dk" x="0" y="${y + 6}">${lab}</text><line x1="110" x2="${w}" y1="${y}" y2="${y}" stroke="${C.li}"/>`;
+      for (let i = 0; i < 26; i++) {
+        const v = Math.min(0.98, Math.max(0.3, 0.78 + gauss() * sp / 2.4)), x = 110 + ((v - 0.3) / 0.7) * (w - 120);
+        o += `<circle cx="${x}" cy="${y + (rnd() - 0.5) * 44}" r="9" fill="${C.acc}" opacity=".75"/>`;
+      }
+    });
+    return o + `<text x="110" y="${h + 40}">30%</text><text x="${w}" y="${h + 40}" text-anchor="end">100%</text><text x="${(110 + w) / 2}" y="${h + 40}" text-anchor="middle">taxa de vitória da mesma causa, por vara</text></svg>`;
+  },
+  waterfall() {
+    const c = D.case, w = 1060, h = 520, max = 8300, bw = 190, gap = 60;
+    const Y = (v) => h - (v / max) * (h - 40);
+    const bars = [
+      ['Valor provável', 0, c.award, C.grey, brl(c.award)],
+      ['Chance de perder', c.ev, c.award, '#fff', '−' + brl(c.award - c.ev), true],
+      ['Tempo até pagar', c.offer, c.ev, '#fff', '−' + brl(c.ev - c.offer), true],
+      ['Oferta, por Pix hoje', 0, c.offer, C.acc, brl(c.offer)],
+    ];
+    let o = `<svg width="${w}" height="${h + 110}" viewBox="0 0 ${w} ${h + 110}">`;
+    bars.forEach(([lab, a, b, fill, val, hatch], i) => {
+      const x = i * (bw + gap);
+      o += hatch ? `<rect x="${x}" y="${Y(b)}" width="${bw}" height="${Y(a) - Y(b)}" fill="${C.soft}" stroke="${C.acc}" stroke-dasharray="6 5"/>`
+                 : `<rect x="${x}" y="${Y(b)}" width="${bw}" height="${Y(a) - Y(b)}" fill="${fill}"/>`;
+      o += `<text class="num" x="${x + bw / 2}" y="${Y(b) - 14}" text-anchor="middle">${val}</text>`;
+      o += `<text class="dk" x="${x + bw / 2}" y="${h + 36}" text-anchor="middle">${lab}</text>`;
+    });
+    o += `<text x="${bw + gap + bw / 2}" y="${h + 66}" text-anchor="middle">${Math.round(c.p * 100)}% de chance</text>`;
+    o += `<text x="${2 * (bw + gap) + bw / 2}" y="${h + 66}" text-anchor="middle">${c.months} meses a ${Math.round(c.hurdle * 100)}% a.a.</text>`;
+    o += `<text x="${3 * (bw + gap) + bw / 2}" y="${h + 66}" text-anchor="middle">voo cancelado, TJSP</text>`;
+    return o + `<line x1="0" x2="${w}" y1="${h}" y2="${h}" stroke="${C.li}"/></svg>`;
+  },
+  matrix() {
+    // x: typical ticket (log scale), y: time until the seller is paid. Positions estimated by PayLaw.
+    const w = 1080, h = 600, L = 150, B = 60;
+    const X = (v) => L + ((Math.log10(v) - 3) / 4) * (w - L - 110), Y = (t) => 30 + t * (h - B - 60);
+    const pts = [
+      ['PayLaw', 5e3, 0.04, true], ['Strategi', 3e4, 0.36], ['PX Ativos Judiciais', 7e4, 0.5],
+      ['Compradores de precatórios', 3e5, 0.64], ['Jive', 2e6, 0.8], ['Esperar a Justiça', 5e3, 0.95],
+    ];
+    let o = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`;
+    o += `<line x1="${L}" x2="${w - 20}" y1="${h - B}" y2="${h - B}" stroke="${C.fg}"/><line x1="${L}" x2="${L}" y1="20" y2="${h - B}" stroke="${C.fg}"/>`;
+    [['R$ 1 mil', 1e3], ['R$ 10 mil', 1e4], ['R$ 100 mil', 1e5], ['R$ 1 mi', 1e6], ['R$ 10 mi', 1e7]].forEach(([t, v]) => (o += `<text x="${X(v)}" y="${h - B + 34}" text-anchor="middle">${t}</text>`));
+    [['minutos', 0.04], ['semanas', 0.5], ['anos', 0.95]].forEach(([t, v]) => (o += `<text x="${L - 16}" y="${Y(v) + 6}" text-anchor="end">${t}</text>`));
+    o += `<text x="${(L + w) / 2}" y="${h - 2}" text-anchor="middle">tamanho típico da causa</text>`;
+    pts.forEach(([n, v, t, me]) => {
+      const x = X(v), y = Y(t);
+      o += me ? `<circle cx="${x}" cy="${y}" r="16" fill="${C.acc}"/><text class="num" x="${x + 28}" y="${y + 10}" fill="${C.acc}" style="fill:${C.acc}">${n}</text>`
+              : `<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="${C.fg}" stroke-width="2.5"/><text class="dk" x="${x + 20}" y="${y + 7}">${n}</text>`;
+    });
+    return o + '</svg>';
+  },
+  calibration() {
+    const w = 700, h = 380, L = 70, B = 50;
+    const X = (v) => L + ((v - 0.5) / 0.5) * (w - L - 20), Y = (v) => h - B - ((v - 0.5) / 0.5) * (h - B - 20);
+    let o = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`;
+    o += `<line x1="${X(0.5)}" y1="${Y(0.5)}" x2="${X(1)}" y2="${Y(1)}" stroke="${C.grey}" stroke-dasharray="6 6"/>`;
+    o += `<line x1="${L}" x2="${w - 20}" y1="${h - B}" y2="${h - B}" stroke="${C.fg}"/><line x1="${L}" x2="${L}" y1="10" y2="${h - B}" stroke="${C.fg}"/>`;
+    D.calibration.forEach(([p, r]) => (o += `<circle cx="${X(p)}" cy="${Y(r)}" r="11" fill="${C.acc}"/>`));
+    o += `<text x="${X(0.5)}" y="${h - 14}">50%</text><text x="${X(1)}" y="${h - 14}" text-anchor="end">100%</text>`;
+    o += `<text x="${(L + w) / 2}" y="${h - 14}" text-anchor="middle">chance prevista</text>`;
+    o += `<text x="${L - 12}" y="${Y(1) + 6}" text-anchor="end">100%</text><text x="${L - 12}" y="${Y(0.5)}" text-anchor="end">50%</text>`;
+    o += `<text class="dk" x="${L + 14}" y="30">vitória real</text>`;
+    return o + '</svg>';
+  },
+  donut() {
+    const use = D.ask.use, cols = [C.acc, C.fg, '#7f95ff', C.grey], R = 200, r = 128, cx = 220, cy = 220;
+    let a0 = -Math.PI / 2, o = `<svg width="440" height="440" viewBox="0 0 440 440">`;
+    use.forEach(([, pct], i) => {
+      const a1 = a0 + (pct / 100) * Math.PI * 2, big = a1 - a0 > Math.PI ? 1 : 0;
+      const p = (a, rr) => `${cx + rr * Math.cos(a)},${cy + rr * Math.sin(a)}`;
+      o += `<path d="M${p(a0, R)} A${R},${R} 0 ${big} 1 ${p(a1, R)} L${p(a1, r)} A${r},${r} 0 ${big} 0 ${p(a0, r)} Z" fill="${cols[i]}"/>`;
+      a0 = a1;
+    });
+    document.querySelector('[data-legend]').innerHTML = use.map(([n, pct], i) => `<li><i style="background:${cols[i]}"></i><span>${n}</span><b>${pct}%</b></li>`).join('');
+    return o + `<text class="num" x="${cx}" y="${cy + 10}" text-anchor="middle">R$ ${D.ask.mi} mi</text></svg>`;
+  },
+  proj() {
+    const rows = D.projections, w = 760, h = 520, max = 1200, bw = 90, gap = (w - rows.length * bw) / rows.length;
+    let o = `<svg width="${w}" height="${h + 80}" viewBox="0 0 ${w} ${h + 80}">`;
+    const Y = (v) => h - (v / max) * (h - 40);
+    rows.forEach((r, i) => {
+      const x = gap / 2 + i * (bw + gap);
+      o += `<rect x="${x}" y="${Y(r.deployed_mi)}" width="${bw}" height="${h - Y(r.deployed_mi)}" fill="${C.acc}"/>`;
+      o += `<text class="num" x="${x + bw / 2}" y="${Y(r.deployed_mi) - 12}" text-anchor="middle" style="font-size:24px">${r.deployed_mi.toLocaleString('pt-BR')}</text>`;
+      o += `<text x="${x + bw / 2}" y="${h + 36}" text-anchor="middle">${r.year}</text>`;
+    });
+    o += `<text x="0" y="${h + 72}">capital aplicado em causas por ano, R$ milhões</text>`;
+    return o + `<line x1="0" x2="${w}" y1="${h}" y2="${h}" stroke="${C.li}"/></svg>`;
+  },
+};
+document.querySelectorAll('[data-chart]').forEach((el) => (el.innerHTML = charts[el.dataset.chart]()));
+
+// problem slide: journey proportions from the measured months
+(() => {
+  const s2p = D.measured.months_sentence_to_pay, f2p = D.measured.months_filing_to_pay;
+  if (s2p && f2p) {
+    document.querySelector('[data-w="filing_to_sentence"]').style.flex = String(f2p - s2p);
+    document.querySelector('[data-w="sentence_to_pay"]').style.flex = String(s2p);
+  } else document.querySelectorAll('[data-w]').forEach((el) => (el.style.flex = '1'));
+})();
+
+// projections table and premises
+(() => {
+  const rows = D.projections, t = document.querySelector('[data-table="proj"]');
+  const line = (label, key, cls = '') => `<tr class="${cls}"><td>${label}</td>${rows.map((r) => `<td>${r[key].toLocaleString('pt-BR')}</td>`).join('')}</tr>`;
+  t.innerHTML = `<tr><th>R$ milhões</th>${rows.map((r) => `<th>${r.year}</th>`).join('')}</tr>` +
+    line('Causas compradas (mil)', 'cases_k') + line('Capital aplicado', 'deployed_mi') + line('Receita (deságio)', 'revenue_mi') +
+    line('Após captação e perdas', 'net_interest_mi') + line('Despesas', 'opex_mi') + line('Resultado', 'result_mi', 'res');
+  document.querySelector('[data-prem]').textContent =
+    `Premissas: oferta média de R$ 5,4 mil por causa; prazo médio de ${D.case.months} meses; retorno de ${Math.round(D.case.hurdle * 100)}% ao ano sobre o capital aplicado; ` +
+    `captação via FIDC a 12–13,5% ao ano a partir de 2036; erro do modelo de 1% do capital aplicado; 2035 = piloto anualizado.`;
+})();
+
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   =========================================== */
+class SlidePresentation {
+  constructor() {
+    this.slides = [...document.querySelectorAll('.slide')];
+    this.stage = document.getElementById('deckStage');
+    this.n = this.slides.length;
+    this.slides.forEach((s, i) => s.querySelectorAll('[data-page]').forEach((p) => (p.textContent = String(i + 1).padStart(2, '0') + ' / ' + this.n)));
+    this.fit(); addEventListener('resize', () => this.fit());
+    addEventListener('keydown', (e) => {
+      if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); this.go(this.i + 1); }
+      if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.go(this.i - 1); }
+      if (e.key === 'Home') this.go(0);
+      if (e.key === 'End') this.go(this.n - 1);
+    });
+    let x0 = null;
+    addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) this.go(this.i + (dx < 0 ? 1 : -1)); x0 = null; });
+    let wheelLock = 0;
+    addEventListener('wheel', (e) => { if (Date.now() < wheelLock || Math.abs(e.deltaY) < 20) return; wheelLock = Date.now() + 700; this.go(this.i + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
+    document.querySelector('[data-prev]').onclick = () => this.go(this.i - 1);
+    document.querySelector('[data-next]').onclick = () => this.go(this.i + 1);
+    addEventListener('hashchange', () => this.go(this.fromHash(), false));
+    this.go(this.fromHash(), false);
+  }
+  fromHash() { const k = parseInt(location.hash.slice(1), 10); return isNaN(k) ? 0 : k - 1; }
+  fit() {
+    const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+    this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`;
+  }
+  go(i, push = true) {
+    this.i = Math.max(0, Math.min(i, this.n - 1));
+    this.slides.forEach((s, k) => { s.classList.toggle('active', k === this.i); s.classList.remove('visible'); });
+    requestAnimationFrame(() => requestAnimationFrame(() => this.slides[this.i].classList.add('visible')));
+    document.querySelector('[data-count]').textContent = `${this.i + 1} / ${this.n}`;
+    document.querySelector('[data-progress]').style.width = `${((this.i + 1) / this.n) * 100}%`;
+    if (push) history.replaceState(null, '', '#' + (this.i + 1));
+  }
+}
+new SlidePresentation();
+</script>
+</body>
+</html>
