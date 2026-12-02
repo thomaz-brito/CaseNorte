@@ -1,0 +1,813 @@
+{
+ "collected_rows": 240552,
+ "cases": 115144,
+ "outcomes": {
+  "win": 12203,
+  "loss": 23034,
+  "settlement": 12483,
+  "enforcement": 11574,
+  "dismissed": 32841,
+  "partial": 23009
+ },
+ "merit_rulings_vs_large_defendants": 22929,
+ "awards_with_amount": {
+  "large_defendants": 11185,
+  "all": 30030
+ },
+ "award_quantiles_large": [
+  1000,
+  2000,
+  3000,
+  3463,
+  4314,
+  5000,
+  6100,
+  8539,
+  12885
+ ],
+ "by_brand": [
+  {
+   "brand": "Bradesco",
+   "sector": "bank",
+   "cases": 7831,
+   "merit_rulings": 4621,
+   "win_rate": 0.556,
+   "median_award": 5000,
+   "awards_seen": 2129
+  },
+  {
+   "brand": "Latam",
+   "sector": "airline",
+   "cases": 2866,
+   "merit_rulings": 1768,
+   "win_rate": 0.759,
+   "median_award": 5000,
+   "awards_seen": 1289
+  },
+  {
+   "brand": "Azul",
+   "sector": "airline",
+   "cases": 2425,
+   "merit_rulings": 1719,
+   "win_rate": 0.729,
+   "median_award": 4090,
+   "awards_seen": 1185
+  },
+  {
+   "brand": "Itaú",
+   "sector": "bank",
+   "cases": 2107,
+   "merit_rulings": 1168,
+   "win_rate": 0.442,
+   "median_award": 5000,
+   "awards_seen": 428
+  },
+  {
+   "brand": "Banco do Brasil",
+   "sector": "bank",
+   "cases": 1996,
+   "merit_rulings": 1079,
+   "win_rate": 0.471,
+   "median_award": 5000,
+   "awards_seen": 402
+  },
+  {
+   "brand": "Gol",
+   "sector": "airline",
+   "cases": 1839,
+   "merit_rulings": 1013,
+   "win_rate": 0.76,
+   "median_award": 4476,
+   "awards_seen": 734
+  },
+  {
+   "brand": "Santander",
+   "sector": "bank",
+   "cases": 1672,
+   "merit_rulings": 959,
+   "win_rate": 0.45,
+   "median_award": 5801,
+   "awards_seen": 364
+  },
+  {
+   "brand": "Banco Pan",
+   "sector": "bank",
+   "cases": 1369,
+   "merit_rulings": 768,
+   "win_rate": 0.362,
+   "median_award": 5139,
+   "awards_seen": 223
+  },
+  {
+   "brand": "Vivo",
+   "sector": "telecom",
+   "cases": 1369,
+   "merit_rulings": 862,
+   "win_rate": 0.521,
+   "median_award": 3000,
+   "awards_seen": 343
+  },
+  {
+   "brand": "BMG",
+   "sector": "bank",
+   "cases": 1145,
+   "merit_rulings": 579,
+   "win_rate": 0.326,
+   "median_award": 4000,
+   "awards_seen": 134
+  },
+  {
+   "brand": "Claro",
+   "sector": "telecom",
+   "cases": 1136,
+   "merit_rulings": 499,
+   "win_rate": 0.581,
+   "median_award": 3000,
+   "awards_seen": 221
+  },
+  {
+   "brand": "Nubank",
+   "sector": "bank",
+   "cases": 954,
+   "merit_rulings": 571,
+   "win_rate": 0.399,
+   "median_award": 4955,
+   "awards_seen": 202
+  },
+  {
+   "brand": "Equatorial",
+   "sector": "utility",
+   "cases": 860,
+   "merit_rulings": 608,
+   "win_rate": 0.627,
+   "median_award": 3863,
+   "awards_seen": 327
+  },
+  {
+   "brand": "Agibank",
+   "sector": "bank",
+   "cases": 717,
+   "merit_rulings": 423,
+   "win_rate": 0.388,
+   "median_award": 4896,
+   "awards_seen": 136
+  },
+  {
+   "brand": "C6",
+   "sector": "bank",
+   "cases": 703,
+   "merit_rulings": 453,
+   "win_rate": 0.358,
+   "median_award": 4063,
+   "awards_seen": 141
+  },
+  {
+   "brand": "Enel",
+   "sector": "utility",
+   "cases": 656,
+   "merit_rulings": 338,
+   "win_rate": 0.74,
+   "median_award": 4490,
+   "awards_seen": 227
+  },
+  {
+   "brand": "Mercado Pago",
+   "sector": "bank",
+   "cases": 642,
+   "merit_rulings": 409,
+   "win_rate": 0.56,
+   "median_award": 4320,
+   "awards_seen": 206
+  },
+  {
+   "brand": "Unimed",
+   "sector": "health",
+   "cases": 616,
+   "merit_rulings": 337,
+   "win_rate": 0.662,
+   "median_award": 4794,
+   "awards_seen": 178
+  },
+  {
+   "brand": "Neoenergia",
+   "sector": "utility",
+   "cases": 599,
+   "merit_rulings": 373,
+   "win_rate": 0.694,
+   "median_award": 4000,
+   "awards_seen": 220
+  },
+  {
+   "brand": "Casas Bahia",
+   "sector": "retail",
+   "cases": 542,
+   "merit_rulings": 269,
+   "win_rate": 0.729,
+   "median_award": 3346,
+   "awards_seen": 175
+  },
+  {
+   "brand": "TIM",
+   "sector": "telecom",
+   "cases": 507,
+   "merit_rulings": 260,
+   "win_rate": 0.673,
+   "median_award": 2878,
+   "awards_seen": 135
+  },
+  {
+   "brand": "Uber",
+   "sector": "retail",
+   "cases": 482,
+   "merit_rulings": 311,
+   "win_rate": 0.309,
+   "median_award": 3500,
+   "awards_seen": 77
+  },
+  {
+   "brand": "Crefisa",
+   "sector": "bank",
+   "cases": 430,
+   "merit_rulings": 254,
+   "win_rate": 0.449,
+   "median_award": 4000,
+   "awards_seen": 86
+  },
+  {
+   "brand": "Magalu",
+   "sector": "retail",
+   "cases": 427,
+   "merit_rulings": 219,
+   "win_rate": 0.63,
+   "median_award": 3799,
+   "awards_seen": 120
+  },
+  {
+   "brand": "Light",
+   "sector": "utility",
+   "cases": 427,
+   "merit_rulings": 31,
+   "win_rate": 0.419,
+   "median_award": 3000,
+   "awards_seen": 13
+  },
+  {
+   "brand": "PicPay",
+   "sector": "bank",
+   "cases": 403,
+   "merit_rulings": 277,
+   "win_rate": 0.516,
+   "median_award": 3457,
+   "awards_seen": 122
+  },
+  {
+   "brand": "Energisa",
+   "sector": "utility",
+   "cases": 401,
+   "merit_rulings": 232,
+   "win_rate": 0.543,
+   "median_award": 4615,
+   "awards_seen": 99
+  },
+  {
+   "brand": "Amazon",
+   "sector": "retail",
+   "cases": 397,
+   "merit_rulings": 211,
+   "win_rate": 0.578,
+   "median_award": 2497,
+   "awards_seen": 96
+  },
+  {
+   "brand": "Samsung",
+   "sector": "retail",
+   "cases": 384,
+   "merit_rulings": 201,
+   "win_rate": 0.716,
+   "median_award": 4999,
+   "awards_seen": 123
+  },
+  {
+   "brand": "Mercado Livre",
+   "sector": "retail",
+   "cases": 371,
+   "merit_rulings": 218,
+   "win_rate": 0.661,
+   "median_award": 3000,
+   "awards_seen": 128
+  },
+  {
+   "brand": "Cemig",
+   "sector": "utility",
+   "cases": 348,
+   "merit_rulings": 260,
+   "win_rate": 0.45,
+   "median_award": 5000,
+   "awards_seen": 100
+  },
+  {
+   "brand": "Águas do Rio",
+   "sector": "utility",
+   "cases": 339,
+   "merit_rulings": 67,
+   "win_rate": 0.403,
+   "median_award": 5000,
+   "awards_seen": 22
+  },
+  {
+   "brand": "Decolar",
+   "sector": "travel",
+   "cases": 314,
+   "merit_rulings": 193,
+   "win_rate": 0.741,
+   "median_award": 4307,
+   "awards_seen": 135
+  },
+  {
+   "brand": "Oi",
+   "sector": "telecom",
+   "cases": 261,
+   "merit_rulings": 65,
+   "win_rate": 0.769,
+   "median_award": 3000,
+   "awards_seen": 44
+  },
+  {
+   "brand": "Sabesp",
+   "sector": "utility",
+   "cases": 236,
+   "merit_rulings": 175,
+   "win_rate": 0.789,
+   "median_award": 3399,
+   "awards_seen": 89
+  },
+  {
+   "brand": "Inter",
+   "sector": "bank",
+   "cases": 229,
+   "merit_rulings": 137,
+   "win_rate": 0.482,
+   "median_award": 6397,
+   "awards_seen": 60
+  },
+  {
+   "brand": "123milhas",
+   "sector": "travel",
+   "cases": 214,
+   "merit_rulings": 128,
+   "win_rate": 0.773,
+   "median_award": 3911,
+   "awards_seen": 91
+  },
+  {
+   "brand": "Copel",
+   "sector": "utility",
+   "cases": 192,
+   "merit_rulings": 37,
+   "win_rate": 0.297,
+   "median_award": 1007,
+   "awards_seen": 6
+  },
+  {
+   "brand": "Apple",
+   "sector": "retail",
+   "cases": 177,
+   "merit_rulings": 121,
+   "win_rate": 0.397,
+   "median_award": 3000,
+   "awards_seen": 42
+  },
+  {
+   "brand": "Safra",
+   "sector": "bank",
+   "cases": 154,
+   "merit_rulings": 93,
+   "win_rate": 0.441,
+   "median_award": 8244,
+   "awards_seen": 35
+  },
+  {
+   "brand": "iFood",
+   "sector": "retail",
+   "cases": 148,
+   "merit_rulings": 79,
+   "win_rate": 0.494,
+   "median_award": 2769,
+   "awards_seen": 28
+  },
+  {
+   "brand": "Carrefour",
+   "sector": "retail",
+   "cases": 137,
+   "merit_rulings": 74,
+   "win_rate": 0.527,
+   "median_award": 3187,
+   "awards_seen": 36
+  },
+  {
+   "brand": "Hapvida",
+   "sector": "health",
+   "cases": 129,
+   "merit_rulings": 78,
+   "win_rate": 0.718,
+   "median_award": 4200,
+   "awards_seen": 49
+  },
+  {
+   "brand": "Bradesco Saúde",
+   "sector": "health",
+   "cases": 120,
+   "merit_rulings": 72,
+   "win_rate": 0.75,
+   "median_award": 7253,
+   "awards_seen": 43
+  },
+  {
+   "brand": "Amil",
+   "sector": "health",
+   "cases": 113,
+   "merit_rulings": 45,
+   "win_rate": 0.689,
+   "median_award": 5000,
+   "awards_seen": 23
+  },
+  {
+   "brand": "Sky",
+   "sector": "telecom",
+   "cases": 102,
+   "merit_rulings": 58,
+   "win_rate": 0.69,
+   "median_award": 2145,
+   "awards_seen": 29
+  },
+  {
+   "brand": "Banrisul",
+   "sector": "bank",
+   "cases": 89,
+   "merit_rulings": 46,
+   "win_rate": 0.261,
+   "median_award": 5000,
+   "awards_seen": 11
+  },
+  {
+   "brand": "Americanas",
+   "sector": "retail",
+   "cases": 75,
+   "merit_rulings": 40,
+   "win_rate": 0.6,
+   "median_award": 2922,
+   "awards_seen": 24
+  },
+  {
+   "brand": "Olé",
+   "sector": "bank",
+   "cases": 57,
+   "merit_rulings": 32,
+   "win_rate": 0.375,
+   "median_award": 4000,
+   "awards_seen": 8
+  },
+  {
+   "brand": "EDP",
+   "sector": "utility",
+   "cases": 55,
+   "merit_rulings": 32,
+   "win_rate": 0.531,
+   "median_award": 5302,
+   "awards_seen": 11
+  }
+ ],
+ "by_sector": [
+  {
+   "sector": "bank",
+   "cases": 20590,
+   "merit_rulings": 11884,
+   "win_rate": 0.477,
+   "median_award": 5000,
+   "awards_seen": 4694
+  },
+  {
+   "sector": "airline",
+   "cases": 7130,
+   "merit_rulings": 4500,
+   "win_rate": 0.748,
+   "median_award": 4639,
+   "awards_seen": 3208
+  },
+  {
+   "sector": "utility",
+   "cases": 4131,
+   "merit_rulings": 2168,
+   "win_rate": 0.622,
+   "median_award": 4000,
+   "awards_seen": 1122
+  },
+  {
+   "sector": "telecom",
+   "cases": 3375,
+   "merit_rulings": 1744,
+   "win_rate": 0.576,
+   "median_award": 3000,
+   "awards_seen": 772
+  },
+  {
+   "sector": "retail",
+   "cases": 3195,
+   "merit_rulings": 1770,
+   "win_rate": 0.568,
+   "median_award": 3164,
+   "awards_seen": 863
+  },
+  {
+   "sector": "health",
+   "cases": 978,
+   "merit_rulings": 532,
+   "win_rate": 0.684,
+   "median_award": 5000,
+   "awards_seen": 293
+  },
+  {
+   "sector": "travel",
+   "cases": 551,
+   "merit_rulings": 331,
+   "win_rate": 0.752,
+   "median_award": 4090,
+   "awards_seen": 233
+  }
+ ],
+ "by_court_large_defendants": [
+  {
+   "court": "TJAM",
+   "cases": 6152,
+   "merit_rulings": 4182,
+   "win_rate": 0.485,
+   "median_award": 5000,
+   "awards_seen": 1834
+  },
+  {
+   "court": "TJRJ",
+   "cases": 4160,
+   "merit_rulings": 656,
+   "win_rate": 0.588,
+   "median_award": 4000,
+   "awards_seen": 345
+  },
+  {
+   "court": "TJMG",
+   "cases": 4106,
+   "merit_rulings": 2737,
+   "win_rate": 0.57,
+   "median_award": 5000,
+   "awards_seen": 1346
+  },
+  {
+   "court": "TJSP",
+   "cases": 3019,
+   "merit_rulings": 2218,
+   "win_rate": 0.656,
+   "median_award": 4580,
+   "awards_seen": 1161
+  },
+  {
+   "court": "TJBA",
+   "cases": 2705,
+   "merit_rulings": 1419,
+   "win_rate": 0.547,
+   "median_award": 4026,
+   "awards_seen": 650
+  },
+  {
+   "court": "TJPR",
+   "cases": 1785,
+   "merit_rulings": 469,
+   "win_rate": 0.595,
+   "median_award": 3065,
+   "awards_seen": 215
+  },
+  {
+   "court": "TJPA",
+   "cases": 1710,
+   "merit_rulings": 1071,
+   "win_rate": 0.516,
+   "median_award": 5000,
+   "awards_seen": 497
+  },
+  {
+   "court": "TJPI",
+   "cases": 1559,
+   "merit_rulings": 1048,
+   "win_rate": 0.42,
+   "median_award": 3000,
+   "awards_seen": 385
+  },
+  {
+   "court": "TJPE",
+   "cases": 1461,
+   "merit_rulings": 1102,
+   "win_rate": 0.546,
+   "median_award": 4000,
+   "awards_seen": 554
+  },
+  {
+   "court": "TJSC",
+   "cases": 1320,
+   "merit_rulings": 1028,
+   "win_rate": 0.619,
+   "median_award": 5000,
+   "awards_seen": 528
+  },
+  {
+   "court": "TJDFT",
+   "cases": 1301,
+   "merit_rulings": 768,
+   "win_rate": 0.523,
+   "median_award": 3425,
+   "awards_seen": 355
+  },
+  {
+   "court": "TJMT",
+   "cases": 1266,
+   "merit_rulings": 476,
+   "win_rate": 0.607,
+   "median_award": 5000,
+   "awards_seen": 233
+  },
+  {
+   "court": "TJGO",
+   "cases": 1192,
+   "merit_rulings": 848,
+   "win_rate": 0.63,
+   "median_award": 5127,
+   "awards_seen": 460
+  },
+  {
+   "court": "TJMA",
+   "cases": 1096,
+   "merit_rulings": 701,
+   "win_rate": 0.632,
+   "median_award": 3944,
+   "awards_seen": 410
+  },
+  {
+   "court": "TJCE",
+   "cases": 1063,
+   "merit_rulings": 445,
+   "win_rate": 0.578,
+   "median_award": 3506,
+   "awards_seen": 210
+  },
+  {
+   "court": "TJSE",
+   "cases": 1005,
+   "merit_rulings": 798,
+   "win_rate": 0.708,
+   "median_award": 3000,
+   "awards_seen": 440
+  },
+  {
+   "court": "TJAL",
+   "cases": 951,
+   "merit_rulings": 670,
+   "win_rate": 0.719,
+   "median_award": 3795,
+   "awards_seen": 441
+  },
+  {
+   "court": "TJRN",
+   "cases": 842,
+   "merit_rulings": 514,
+   "win_rate": 0.617,
+   "median_award": 3595,
+   "awards_seen": 271
+  },
+  {
+   "court": "TJMS",
+   "cases": 813,
+   "merit_rulings": 565,
+   "win_rate": 0.655,
+   "median_award": 5000,
+   "awards_seen": 333
+  },
+  {
+   "court": "TJES",
+   "cases": 619,
+   "merit_rulings": 225,
+   "win_rate": 0.511,
+   "median_award": 5000,
+   "awards_seen": 105
+  },
+  {
+   "court": "TJAP",
+   "cases": 388,
+   "merit_rulings": 293,
+   "win_rate": 0.546,
+   "median_award": 3564,
+   "awards_seen": 133
+  },
+  {
+   "court": "TJPB",
+   "cases": 386,
+   "merit_rulings": 166,
+   "win_rate": 0.488,
+   "median_award": 4000,
+   "awards_seen": 51
+  },
+  {
+   "court": "TJTO",
+   "cases": 343,
+   "merit_rulings": 209,
+   "win_rate": 0.512,
+   "median_award": 5056,
+   "awards_seen": 86
+  },
+  {
+   "court": "TJRO",
+   "cases": 223,
+   "merit_rulings": 108,
+   "win_rate": 0.472,
+   "median_award": 3223,
+   "awards_seen": 48
+  },
+  {
+   "court": "TJRR",
+   "cases": 197,
+   "merit_rulings": 163,
+   "win_rate": 0.509,
+   "median_award": 5000,
+   "awards_seen": 71
+  },
+  {
+   "court": "TJAC",
+   "cases": 49,
+   "merit_rulings": 34,
+   "win_rate": 0.706,
+   "median_award": 4328,
+   "awards_seen": 15
+  }
+ ],
+ "unit_dispersion": {
+  "bank": {
+   "units": 168,
+   "p25": 0.304,
+   "median": 0.472,
+   "p75": 0.617,
+   "iqr": 0.312,
+   "p10": 0.173,
+   "p90": 0.726
+  },
+  "airline": {
+   "units": 68,
+   "p25": 0.671,
+   "median": 0.8,
+   "p75": 0.891,
+   "iqr": 0.22,
+   "p10": 0.527,
+   "p90": 0.938
+  },
+  "telecom": {
+   "units": 16,
+   "p25": 0.276,
+   "median": 0.375,
+   "p75": 0.579,
+   "iqr": 0.303,
+   "p10": 0.099,
+   "p90": 0.758
+  },
+  "utility": {
+   "units": 14,
+   "p25": 0.459,
+   "median": 0.682,
+   "p75": 0.82,
+   "iqr": 0.361,
+   "p10": 0.036,
+   "p90": 1.0
+  }
+ },
+ "time": {
+  "followed_cases": 2000,
+  "paid_events": 387,
+  "max_follow_months": 11.1,
+  "paid_by_month": {
+   "1": 0.024,
+   "3": 0.098,
+   "6": 0.161,
+   "9": 0.207,
+   "12": 0.219
+  },
+  "km_median": null,
+  "exp_median": 26.3,
+  "median_months_first_notice_to_ruling": 4.0,
+  "median_months_ruling_to_final_judgment": 0.9
+ },
+ "measured": {
+  "win_rate": 0.567,
+  "avg_award": 6359,
+  "median_award": 4314,
+  "big_defendant_share": 0.369,
+  "win_share_of_rulings": 0.34,
+  "months_sentence_to_pay": 26.3,
+  "months_sentence_to_pay_method": "exponential fit (median beyond the observed window)",
+  "months_filing_to_pay": 30.4,
+  "win_rate_spread_2025": 0.307
+ }
+}

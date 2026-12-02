@@ -75,9 +75,9 @@ p.body{font-size:26px;line-height:1.45;color:var(--muted)}
 /* ===========================================
    01 COVER
    =========================================== */
-.cover .bigmark{position:absolute;right:90px;top:140px;width:780px;height:828px;max-width:none;max-height:none;overflow:visible}
-.cover .pshape{fill:var(--acc)}
-.cover .wordmark{position:absolute;left:1380px;top:812px;width:330px;height:auto;max-height:none}
+.cover .bigmark{position:absolute;right:150px;top:140px;width:700px;height:743px;max-width:none;max-height:none;overflow:visible}
+
+.cover .wordmark{position:absolute;left:120px;top:96px;width:200px;height:auto;max-height:none}
 /* motion: the mark lands, then thin streams of value keep flowing through the arrow */
 .cover .bigmark{opacity:0;transform:translateX(40px) scale(.97);transform-origin:70% 50%;transition:opacity 1.2s var(--ease),transform 1.4s var(--ease)}
 .cover.visible .bigmark{opacity:1;transform:none}
@@ -93,7 +93,11 @@ p.body{font-size:26px;line-height:1.45;color:var(--muted)}
 @keyframes tip{0%,100%{opacity:.35;r:2.4}50%{opacity:1;r:3.4}}
 @media (prefers-reduced-motion:reduce){.cover .streams line,.cover .tip{animation:none}}
 @media print{.cover .bigmark{opacity:1;transform:none}}
-.cover .glow{position:absolute;right:-10px;top:60px;width:980px;height:980px;border-radius:50%;background:radial-gradient(circle,rgba(47,91,255,.26),rgba(47,91,255,0) 65%)}
+.cover{background:linear-gradient(180deg,#0b1024 0%,#06080c 70%)}
+.cover .glow{display:none}
+.cover .beam{position:absolute;right:120px;top:-200px;width:900px;height:1100px;background:radial-gradient(ellipse at 50% 0%,rgba(159,179,255,.18),transparent 60%)}
+.cover .floor{position:absolute;left:860px;right:0;top:883px;height:1px;background:linear-gradient(90deg,transparent,rgba(159,179,255,.35) 60%,transparent)}
+.cover .reflect{position:absolute;right:150px;top:883px;width:700px;height:743px;max-width:none;max-height:none;transform:scaleY(-1);transform-origin:center;opacity:.16;-webkit-mask-image:linear-gradient(180deg,transparent 72%,#000);mask-image:linear-gradient(180deg,transparent 72%,#000)}
 .cover .photo{position:absolute;right:0;top:0;width:1000px;height:1080px;background:url('../img/hero-forum.jpg') 78% 50%/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
 .cover .logo{position:absolute;left:120px;top:96px;height:44px}
 .cover .copy{position:absolute;left:120px;top:230px;z-index:2;width:1000px;display:flex;flex-direction:column;gap:36px}
@@ -300,6 +304,19 @@ p.body{font-size:26px;line-height:1.45;color:var(--muted)}
 .slide p.big{color:var(--fg)}
 .dark p.big{color:#fff}
 .fb .nps p.big{color:var(--acc)}
+.dat .dat-l{position:absolute;left:120px;top:340px;width:780px}
+.dat .dat-r{position:absolute;left:1000px;right:120px;top:340px}
+.dat .srow{display:grid;grid-template-columns:150px 1fr 70px 110px;gap:16px;align-items:center;height:46px;font-size:21px}
+.dat .srow i{display:block;height:16px;border-radius:4px;background:var(--acc)}
+.dat .srow b{font-weight:700;text-align:right}.dat .srow em{font-style:normal;font-family:var(--mono);font-size:17px;color:var(--muted);text-align:right}
+.dat table{width:100%;border-collapse:collapse;font-size:19px;margin-top:8px}
+.dat td,.dat th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+.dat th{font-family:var(--mono);font-size:15px;color:var(--muted);font-weight:400}
+.dat td:first-child,.dat th:first-child{text-align:left}
+.dat .dat-f{position:absolute;left:120px;right:120px;top:770px;display:grid;grid-template-columns:repeat(3,1fr);gap:60px}
+.dat .dat-f>div{border-top:2px solid var(--fg);padding-top:16px}
+.dat .dat-f .big{font-size:64px}
+.dat .dat-f p:not(.big){font-size:21px;line-height:1.4;color:var(--muted);margin-top:8px}
 .deck-controls{display:flex;gap:14px;align-items:center;font:500 14px/1 'Geist Mono',monospace;color:#9aa3ae;background:rgba(12,15,20,.72);padding:8px 14px;border-radius:99px;opacity:0;transition:opacity .3s}
 body:hover .deck-controls{opacity:1}
 .deck-controls button{all:unset;cursor:pointer;color:#fff;padding:2px 6px}
@@ -311,16 +328,20 @@ body:hover .deck-controls{opacity:1}
 
 <!-- 01 COVER -->
 <section class="slide dark cover active">
+  <div class="beam"></div>
   <div class="glow"></div>
   <svg class="bigmark" viewBox="0 0 245 260" aria-hidden="true">
     <defs><clipPath id="counter"><path d="M0 76H124V45L186 100L124 150V128H0Z"/></clipPath><linearGradient id="fadeg" x1="0" x2="190" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity="1"/><stop offset=".85" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient><mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="245" height="260"><rect x="0" y="0" width="245" height="260" fill="url(#fadeg)"/></mask></defs>
-    <path class="pshape" d="M8 8H170C215 8 238 48 238 98C238 150 212 188 165 188H84V258H8V128H124V150L186 100L124 45V76H8Z"/>
+    <linearGradient id="pg" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#6b8cff"/><stop offset=".5" stop-color="#2f5bff"/><stop offset="1" stop-color="#1a37c9"/></linearGradient>
+    <path class="pshape" d="M8 8H170C215 8 238 48 238 98C238 150 212 188 165 188H84V258H8V128H124V150L186 100L124 45V76H8Z" fill="url(#pg)"/>
     <g clip-path="url(#counter)"><g class="streams" mask="url(#fade)">
       <line x1="-40" y1="84" x2="200" y2="84"/><line x1="-40" y1="92" x2="200" y2="92"/><line x1="-40" y1="100" x2="200" y2="100"/>
       <line x1="-40" y1="108" x2="200" y2="108"/><line x1="-40" y1="116" x2="200" y2="116"/><line x1="-40" y1="62" x2="200" y2="62"/>
       <line x1="-40" y1="138" x2="200" y2="138"/>
     </g></g>
   </svg>
+  <svg class="reflect" viewBox="0 0 245 260" aria-hidden="true"><path d="M8 8H170C215 8 238 48 238 98C238 150 212 188 165 188H84V258H8V128H124V150L186 100L124 45V76H8Z" fill="#2f5bff"/></svg>
+  <div class="floor"></div>
   <img class="wordmark reveal d3" src="img/wordmark-light.png" alt="PayLaw">
   <div class="copy">
     <h1 class="reveal d2">Your lawsuit,<br><em>paid today.</em></h1>
@@ -332,12 +353,12 @@ body:hover .deck-controls{opacity:1}
 <!-- 02 PROBLEM -->
 <section class="slide prob2">
   <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">The problem</span><span data-page></span></div>
-  <h2 class="reveal">She won R$ 7,900 against an airline. <em>The money takes <span data-months>14</span> months to arrive.</em></h2>
+  <h2 class="reveal">She won R$ 4,300 against her bank. <em>The money takes about <span data-months>26</span> months to arrive.</em></h2>
   <div class="gantt reveal d1" data-gantt></div>
   <div class="tri">
-    <div class="reveal d2"><p class="big"><span data-months>14</span><small>months</small></p><p>with a won case and nothing in hand: the median wait from ruling to cash in small-claims courts</p></div>
-    <div class="reveal d3"><p class="big">R$ <span data-loan>—</span></p><p>in interest if she borrowed the same R$ 7,900 to cover the wait, at the average personal-loan rate</p></div>
-    <div class="reveal d4"><p class="big">0</p><p>dates anyone can promise her. Not the court, not her lawyer, not the airline</p></div>
+    <div class="reveal d2"><p class="big"><span data-months>14</span><small>months</small></p><p>with a won case and nothing in hand: the typical wait from ruling to cash in small-claims courts</p></div>
+    <div class="reveal d3"><p class="big"><span data-paid12>—</span></p><p>of won claims had been paid one year after the ruling</p></div>
+    <div class="reveal d4"><p class="big">0</p><p>dates anyone can promise her. Not the court, not her lawyer, not the bank</p></div>
   </div>
 </section>
 
@@ -359,7 +380,7 @@ body:hover .deck-controls{opacity:1}
     <li><span><b>Accepted, paid by Pix.</b> If the case is lost later, the loss is ours.</span></li>
   </ol>
   <figure class="shot reveal d2"><img src="img/app.jpg" alt="PayLaw offer for a case"></figure>
-  <p class="note reveal d3">For lawyers: a dashboard with every case in the portfolio and the status of each offer. Live demo on slide 19.</p>
+  <p class="note reveal d3">For lawyers: a dashboard with every case in the portfolio and the status of each offer. Live demo on slide 20.</p>
 </section>
 
 <!-- 04 WHY NOW -->
@@ -485,8 +506,9 @@ body:hover .deck-controls{opacity:1}
     <li><span>15</span>Investment memo</li>
     <li><span>16</span>Questions and answers</li>
     <li><span>17</span>Model and projections 2035–2040</li>
-    <li><span>18</span>Sources and assumptions</li>
-    <li><span>19</span>Demo</li>
+    <li><span>18</span>The data: 115,000 cases</li>
+    <li><span>19</span>Sources and assumptions</li>
+    <li><span>20</span>Demo</li>
   </ol>
 </section>
 
@@ -530,6 +552,20 @@ body:hover .deck-controls{opacity:1}
   <p class="prem reveal d3" data-prem></p>
 </section>
 
+<!-- 18 THE DATA -->
+<section class="slide dat">
+  <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">The data</span><span data-page></span></div>
+  <h2 class="reveal" style="font-size:56px"><span data-v="sample.cases" data-f="int">—</span> small-claims cases, read one by one.</h2>
+  <p class="lede reveal d1" style="top:240px">A year of Brazil's national judicial gazette (DJEN): 27 state courts, 2 random business days a month. Each ruling classified from its own text.</p>
+  <div class="dat-l reveal d2"><p class="lab">Win rate against large defendants, by sector · median award</p><div data-sectors></div></div>
+  <div class="dat-r reveal d3"><p class="lab">Largest defendants in the sample</p><table data-brands></table></div>
+  <div class="dat-f reveal d4">
+    <div><p class="big"><span data-v="measured.win_rate" data-f="pct">—</span></p><p>of merit rulings against large companies favour the claimant</p></div>
+    <div><p class="big">R$ <span data-v="measured.median_award" data-f="int">—</span></p><p>median award when the claimant wins</p></div>
+    <div><p class="big"><span data-iqr>—</span></p><p>gap in win rate between the middle half of courts, same kind of defendant: the dispersion PayLaw prices</p></div>
+  </div>
+</section>
+
 <!-- 18 SOURCES -->
 <section class="slide src">
   <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">Sources and assumptions</span><span data-page></span></div>
@@ -538,8 +574,8 @@ body:hover .deck-controls{opacity:1}
     <tr><th>Number</th><th>Type</th><th>Source and assumption</th></tr>
     <tr><td>New small-claims cases, 2018–2025</td><td><span class="tag m">measured to 2026</span></td><td>CNJ, Justiça em Números (open data, 23 Jun 2026): state small-claims courts, new non-criminal cases.</td></tr>
     <tr><td>New cases, 2026–2035</td><td><span class="tag p">projection</span></td><td>~2% a year, the 2018–2025 pace (2020 dropped with the pandemic).</td></tr>
-    <tr><td>Win rate, award size, large defendants, timing</td><td><span class="tag m">measured to 2026</span></td><td>Sample of Brazil's national judicial gazette (DJEN): 27 state courts, 2 random business days a month over 12 months; small-claims rulings read from their text; full history of a sample of won cases.</td></tr>
-    <tr><td>TAM and SAM</td><td><span class="tag p">projection</span></td><td>2035 cases × win rate × average award (measured), × share against large defendants.</td></tr>
+    <tr><td>Win rate, award size, large defendants, timing</td><td><span class="tag m">measured to 2026</span></td><td>Brazil's national judicial gazette (DJEN), Dec 2025–Nov 2026: 240,552 publications, 115,144 civil small-claims cases in 27 state courts (2 random business days a month), each ruling classified from its text; 2,000 won cases followed to payment. Time to payment: few were paid within the window (22% in 12 months), so the median is an exponential fit, not observed.</td></tr>
+    <tr><td>TAM and SAM</td><td><span class="tag p">projection</span></td><td>2035 cases × share of rulings won (34%) × average award (R$ 6,359), all measured; SAM × share of wins against large defendants (37%).</td></tr>
     <tr><td>Analysis cost; dispersion across courts in 2035</td><td><span class="tag p">projection</span></td><td>Thesis assumptions: AI reading and checking cut the cost by two orders of magnitude by 2035; AI along the decision path cuts dispersion across courts to a quarter.</td></tr>
     <tr><td>Required return, 45% a year</td><td><span class="tag p">assumption</span></td><td>Benchmarks: judicial-credit and precatório funds target ~20–30% a year; unsecured personal loans ~127% a year (Central Bank of Brazil, Jun 2026).</td></tr>
     <tr><td>Pilot, NPS, quotes, team, round, projections</td><td><span class="tag c">2035 scenario</span></td><td>PayLaw's numbers in the 2035 story, chosen to be consistent with the measurements and assumptions above.</td></tr>
@@ -613,19 +649,22 @@ const charts = {
       <text x="0" y="${h + 40}">2015</text><text x="${w / 2}" y="${h + 40}" text-anchor="middle">2025</text><text x="${w}" y="${h + 40}" text-anchor="end">today</text></svg>`;
   },
   spread() {
-    // dispersion of the win rate of the same claim across court units: 2025 (measured when available) vs today
+    // win rate of claims against banks, one dot per court unit: 2025 from the gazette sample (quantiles), today compressed
     let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const gauss = () => { let u = 0; for (let i = 0; i < 6; i++) u += rnd(); return u - 3; };
-    const sp25 = D.measured.win_rate_spread_2025 || 0.30, sp35 = sp25 * D.premises.spread_2035_ratio, w = 760, h = 360;
+    const q = (D.sample && D.sample.dispersion && D.sample.dispersion.bank) || { p10: .17, p25: .3, median: .47, p75: .62, p90: .73 };
+    const pts = [[0.1, q.p10], [0.25, q.p25], [0.5, q.median], [0.75, q.p75], [0.9, q.p90]];
+    const inv = (u) => { if (u <= .1) return q.p10 - (0.1 - u) * 1.2; if (u >= .9) return q.p90 + (u - 0.9) * 1.2;
+      for (let k = 1; k < pts.length; k++) if (u <= pts[k][0]) { const [a, va] = pts[k - 1], [b, vb] = pts[k]; return va + (vb - va) * (u - a) / (b - a); } };
+    const r35 = D.premises.spread_2035_ratio, w = 760, h = 360, X = (v) => 110 + Math.min(1, Math.max(0, v)) * (w - 120);
     let o = `<svg width="${w}" height="${h + 50}" viewBox="0 0 ${w} ${h + 50}">`;
-    [['2025', sp25, 110], ['today', sp35, 270]].forEach(([lab, sp, y]) => {
+    [['2025', 1, 110], ['today', r35, 270]].forEach(([lab, k, y]) => {
       o += `<text class="dk" x="0" y="${y + 6}">${lab}</text><line x1="110" x2="${w}" y1="${y}" y2="${y}" stroke="${C.li}"/>`;
-      for (let i = 0; i < 26; i++) {
-        const v = Math.min(0.98, Math.max(0.3, 0.78 + gauss() * sp / 2.4)), x = 110 + ((v - 0.3) / 0.7) * (w - 120);
-        o += `<circle cx="${x}" cy="${y + (rnd() - 0.5) * 44}" r="9" fill="${C.acc}" opacity=".75"/>`;
+      for (let i = 0; i < 30; i++) {
+        const v = q.median + (inv((i + 0.5) / 30) - q.median) * k;
+        o += `<circle cx="${X(v)}" cy="${y + (rnd() - 0.5) * 44}" r="9" fill="${C.acc}" opacity=".7"/>`;
       }
     });
-    return o + `<text x="110" y="${h + 40}">30%</text><text x="${w}" y="${h + 40}" text-anchor="end">100%</text><text x="${(110 + w) / 2}" y="${h + 40}" text-anchor="middle">win rate of the same claim, by court</text></svg>`;
+    return o + `<text x="110" y="${h + 40}">0%</text><text x="${w}" y="${h + 40}" text-anchor="end">100%</text><text x="${(110 + w) / 2}" y="${h + 40}" text-anchor="middle">win rate against banks, one dot per court</text></svg>`;
   },
   waterfall() {
     const c = D.case, w = 1100, h = 520, max = 8300, bw = 190, gap = 70;
@@ -716,14 +755,23 @@ document.querySelectorAll('[data-chart]').forEach((el) => (el.innerHTML = charts
   document.querySelectorAll('[data-months]').forEach((el) => (el.textContent = m));
   const ev = { 0: ['Ruling: won', 'won'], 1: ['Appeal window', 'ev'], 3: ['Final judgment', 'ev'], 4: ['Enforcement', 'ev'], [m - 2]: ['Deposit in court', 'ev'], [m - 1]: ['Funds released', 'cash'] };
   // rows: label, start month, end month, kind (pin rows have start === end)
-  const rows = [['Ruling: she won', 0, 0, 'won'], ['Appeal window', 0, 0.5, ''], ['Final judgment', 0.5, 3, ''],
-    ['Enforcement', 3, m - 2, 'long'], ['Deposit and release', m - 2, m, ''], ['Money in her account', m, m, 'cash']];
+  const rows = [['Ruling: she won', 0, 0, 'won'], ['Appeal by the bank', 0.5, 9, ''], ['Final judgment', 9, 10, ''],
+    ['Enforcement', 10, m - 2, 'long'], ['Deposit and release', m - 2, m, ''], ['Money in her account', m, m, 'cash']];
   const X = (v) => (v / m) * 100;
   document.querySelector('[data-gantt]').innerHTML = rows.map(([lab, a, b, k]) => `<div class="g-row"><span>${lab}<small>${a === b ? 'month ' + a : (b - a >= 1 ? Math.round(b - a) + ' mo' : '2 wk')}</small></span><div class="g-track">${a === b
       ? `<i class="g-pin ${k}" style="left:${X(a)}%"></i>` : `<i class="g-bar ${k}" style="left:${X(a)}%;width:${X(b - a)}%"></i>`}</div></div>`).join('') +
-    `<div class="g-axis"><span></span><div class="g-ticks">${Array.from({ length: m + 1 }, (_, i) => `<i style="left:${X(i)}%">${i}</i>`).join('')}</div></div>`;
-  const loan = 7900 * (Math.pow(1 + D.premises.personal_loan_rate, m / 12) - 1);
-  document.querySelector('[data-loan]').textContent = (Math.round(loan / 100) * 100).toLocaleString('en-US');
+    `<div class="g-axis"><span></span><div class="g-ticks">${Array.from({ length: m + 1 }, (_, i) => i).filter((i) => i % 2 === 0 || i === m).map((i) => `<i style="left:${X(i)}%">${i}</i>`).join('')}</div></div>`;
+  const p12 = D.sample && D.sample.paid_by_month ? D.sample.paid_by_month['12'] : null;
+  document.querySelector('[data-paid12]').textContent = p12 == null ? '—' : Math.round(p12 * 100) + '%';
+})();
+// data slide: sector bars, top defendants, dispersion across courts
+(() => {
+  const S = D.sample; if (!S) return;
+  const names = { bank: 'Banks', airline: 'Airlines', utility: 'Utilities', telecom: 'Telecoms', retail: 'Retail', health: 'Health plans', travel: 'Travel' };
+  document.querySelector('[data-sectors]').innerHTML = S.sectors.map((x) => `<div class="srow"><span>${names[x.sector] || x.sector}</span><i style="width:${x.win_rate * 100}%"></i><b>${Math.round(x.win_rate * 100)}%</b><em>R$ ${x.median_award.toLocaleString('en-US')}</em></div>`).join('');
+  document.querySelector('[data-brands]').innerHTML = '<tr><th>Defendant</th><th>Cases</th><th>Win rate</th><th>Median award</th></tr>' +
+    S.brands.slice(0, 9).map((b) => `<tr><td>${b.brand}</td><td>${b.cases.toLocaleString('en-US')}</td><td>${Math.round(b.win_rate * 100)}%</td><td>R$ ${(b.median_award || 0).toLocaleString('en-US')}</td></tr>`).join('');
+  const iq = D.measured.win_rate_spread_2025; document.querySelector('[data-iqr]').textContent = iq ? Math.round(iq * 100) + ' p.p.' : '—';
 })();
 // (legacy) journey proportions
 (() => {

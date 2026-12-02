@@ -1,0 +1,11 @@
+{
+ "win_rate": 0.567,
+ "avg_award": 6359,
+ "median_award": 4314,
+ "big_defendant_share": 0.369,
+ "win_share_of_rulings": 0.34,
+ "months_sentence_to_pay": 26.3,
+ "months_sentence_to_pay_method": "exponential fit (median beyond the observed window)",
+ "months_filing_to_pay": 30.4,
+ "win_rate_spread_2025": 0.307
+}

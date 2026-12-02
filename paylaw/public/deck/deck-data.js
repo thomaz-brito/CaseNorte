@@ -11,12 +11,15 @@ window.DECK = {
    "2024": 3.77,
    "2025": 3.98
   },
-  "win_rate": null,
-  "avg_award": null,
-  "big_defendant_share": null,
-  "months_sentence_to_pay": null,
-  "months_filing_to_pay": null,
-  "win_rate_spread_2025": null
+  "win_rate": 0.567,
+  "avg_award": 6359,
+  "big_defendant_share": 0.369,
+  "months_sentence_to_pay": 26.3,
+  "months_filing_to_pay": 30.4,
+  "win_rate_spread_2025": 0.307,
+  "median_award": 4314,
+  "win_share_of_rulings": 0.34,
+  "months_sentence_to_pay_method": "exponential fit (median beyond the observed window)"
  },
  "premises": {
   "growth": 0.02,
@@ -228,8 +231,175 @@ window.DECK = {
     4.85
    ]
   ],
-  "tam_bi": null,
-  "sam_bi": null,
+  "tam_bi": 10.5,
+  "sam_bi": 3.9,
   "som_mi": 111
+ },
+ "sample": {
+  "cases": 115144,
+  "rows": 240552,
+  "merit_large": 22929,
+  "sectors": [
+   {
+    "sector": "bank",
+    "cases": 20590,
+    "win_rate": 0.477,
+    "median_award": 5000
+   },
+   {
+    "sector": "airline",
+    "cases": 7130,
+    "win_rate": 0.748,
+    "median_award": 4639
+   },
+   {
+    "sector": "utility",
+    "cases": 4131,
+    "win_rate": 0.622,
+    "median_award": 4000
+   },
+   {
+    "sector": "telecom",
+    "cases": 3375,
+    "win_rate": 0.576,
+    "median_award": 3000
+   },
+   {
+    "sector": "retail",
+    "cases": 3195,
+    "win_rate": 0.568,
+    "median_award": 3164
+   },
+   {
+    "sector": "health",
+    "cases": 978,
+    "win_rate": 0.684,
+    "median_award": 5000
+   },
+   {
+    "sector": "travel",
+    "cases": 551,
+    "win_rate": 0.752,
+    "median_award": 4090
+   }
+  ],
+  "brands": [
+   {
+    "brand": "Bradesco",
+    "sector": "bank",
+    "cases": 7831,
+    "win_rate": 0.556,
+    "median_award": 5000
+   },
+   {
+    "brand": "Latam",
+    "sector": "airline",
+    "cases": 2866,
+    "win_rate": 0.759,
+    "median_award": 5000
+   },
+   {
+    "brand": "Azul",
+    "sector": "airline",
+    "cases": 2425,
+    "win_rate": 0.729,
+    "median_award": 4090
+   },
+   {
+    "brand": "Itaú",
+    "sector": "bank",
+    "cases": 2107,
+    "win_rate": 0.442,
+    "median_award": 5000
+   },
+   {
+    "brand": "Banco do Brasil",
+    "sector": "bank",
+    "cases": 1996,
+    "win_rate": 0.471,
+    "median_award": 5000
+   },
+   {
+    "brand": "Gol",
+    "sector": "airline",
+    "cases": 1839,
+    "win_rate": 0.76,
+    "median_award": 4476
+   },
+   {
+    "brand": "Santander",
+    "sector": "bank",
+    "cases": 1672,
+    "win_rate": 0.45,
+    "median_award": 5801
+   },
+   {
+    "brand": "Banco Pan",
+    "sector": "bank",
+    "cases": 1369,
+    "win_rate": 0.362,
+    "median_award": 5139
+   },
+   {
+    "brand": "Vivo",
+    "sector": "telecom",
+    "cases": 1369,
+    "win_rate": 0.521,
+    "median_award": 3000
+   },
+   {
+    "brand": "BMG",
+    "sector": "bank",
+    "cases": 1145,
+    "win_rate": 0.326,
+    "median_award": 4000
+   }
+  ],
+  "dispersion": {
+   "bank": {
+    "units": 168,
+    "p25": 0.304,
+    "median": 0.472,
+    "p75": 0.617,
+    "iqr": 0.312,
+    "p10": 0.173,
+    "p90": 0.726
+   },
+   "airline": {
+    "units": 68,
+    "p25": 0.671,
+    "median": 0.8,
+    "p75": 0.891,
+    "iqr": 0.22,
+    "p10": 0.527,
+    "p90": 0.938
+   },
+   "telecom": {
+    "units": 16,
+    "p25": 0.276,
+    "median": 0.375,
+    "p75": 0.579,
+    "iqr": 0.303,
+    "p10": 0.099,
+    "p90": 0.758
+   },
+   "utility": {
+    "units": 14,
+    "p25": 0.459,
+    "median": 0.682,
+    "p75": 0.82,
+    "iqr": 0.361,
+    "p10": 0.036,
+    "p90": 1.0
+   }
+  },
+  "paid_by_month": {
+   "1": 0.024,
+   "3": 0.098,
+   "6": 0.161,
+   "9": 0.207,
+   "12": 0.219
+  },
+  "followed": 2000
  }
 };

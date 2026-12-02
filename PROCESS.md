@@ -206,3 +206,15 @@
   Problem slide's month boxes replaced by a Gantt-style wait (idea taken from the `timeline-creator` skill the human
   suggested; its HTML itself was generic, so only the pattern was used). Waterfall captions shortened; FIDC box removed
   from the round slide. Raw Diário files will be committed to this repo (the human's call: public court publications).
+- 2026-12-02 — Diário data in (via the author's Google Drive after the GitHub web upload stalled): 240,552 publications,
+  115,144 civil small-claims cases, 27 state courts, Dec 2025–Nov 2026, plus 2,000 won cases followed to payment.
+  `scripts/djen_analyse.py` classifies each ruling from its operative text (win / partial / loss / settlement /
+  dismissal / enforcement), matches defendants against ~60 large repeat companies, extracts the awarded amount and
+  measures time to payment (Kaplan-Meier, censored at the end of the window). Results (`data/djen_aggregates/`, raw stays
+  out of the repo): 57% of merit rulings against large companies favour the claimant (airlines 75%, banks 48%); median
+  award R$ 4,314 (mean R$ 6,359); 37% of wins are against large defendants; win rate against banks varies by 31 p.p.
+  between the 25th and 75th percentile court unit. Only 22% of won claims were paid within 12 months: the median is
+  beyond the window, so it is an exponential fit (~26 months), an upper-side estimate because not every payment is
+  published in the gazette. Deck updated: TAM R$ 10.5 bn / SAM R$ 3.9 bn from measured shares; problem slide uses the
+  measured wait; dispersion chart drawn from the measured quantiles; new data-room slide "The data". Cover: option 4
+  (lit mark on a horizon with a faint reflection). Open: the deck's worked example still assumes 13 months to payment.
