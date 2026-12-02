@@ -75,7 +75,7 @@ if (!reduce) {
 const ft = $('[data-mask]');
 ft.setAttribute('aria-label', ft.textContent.replace(/\s+/g, ' ').trim());
 ft.innerHTML = ft.innerHTML.split('<br>').map((l) => `<span class="mask-line" aria-hidden="true"><span>${l.trim()}</span></span>`).join('');
-if (!reduce) gsap.from('.mask-line > span', { yPercent: 105, duration: 1.2, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: ft, start: 'top 78%' } });
+if (!reduce) gsap.from('.mask-line > span', { yPercent: 120, duration: 1.2, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: ft, start: 'top 78%' } });
 
 /* ---------- story: pinned, scrubbed scenes ---------- */
 const steps = $$('[data-step]');

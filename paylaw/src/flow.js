@@ -9,7 +9,8 @@ export function startFlow(canvas, img, { reduce = false } = {}) {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   let W = 0, H = 0, dpr = 1, focus = { x: 0, y: 0 }, curves = [], parts = [];
-  let running = false, raf = 0, mx = 0, my = 0, tmx = 0, tmy = 0, time = 0;
+  let running = false, raf = 0, mx = 0, my = 0, tmx = 0, tmy = 0, time = 0, last = 0;
+  const SPEED = 0.6; // fraction of the original pace, tuned on a 60 Hz screen
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   // where the phone lands on screen, following object-fit: cover and the image's object-position
@@ -58,17 +59,20 @@ export function startFlow(canvas, img, { reduce = false } = {}) {
     return [x, y];
   }
 
-  function frame() {
-    time++;
-    mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
-    // fade old trails without painting a background
+  function frame(now) {
+    // k = how many 60 Hz frames elapsed, so speed does not depend on the monitor's refresh rate
+    const k = last ? Math.min((now - last) / (1000 / 60), 3) : 1;
+    last = now;
+    time += k;
+    mx += (tmx - mx) * 0.05 * k; my += (tmy - my) * 0.05 * k;
+    // fade old trails without painting a background (same trail length at any refresh rate)
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = 'rgba(0,0,0,0.14)';
+    ctx.fillStyle = `rgba(0,0,0,${1 - Math.pow(1 - 0.1, k)})`;
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
     for (const p of parts) {
       const cv = curves[p.c];
-      p.t += p.s * (0.6 + p.t * 1.4);
+      p.t += p.s * (0.6 + p.t * 1.4) * SPEED * k;
       if (p.t >= 0.985) { Object.assign(p, spawn(false)); continue; }
       const [x, y] = point(cv, p.t, mx * 90);
       if (p.px !== null) {
@@ -87,7 +91,7 @@ export function startFlow(canvas, img, { reduce = false } = {}) {
     raf = running ? requestAnimationFrame(frame) : 0;
   }
 
-  const play = () => { if (!running && !reduce) { running = true; raf = requestAnimationFrame(frame); } };
+  const play = () => { if (!running && !reduce) { running = true; last = 0; raf = requestAnimationFrame(frame); } };
   const stop = () => { running = false; cancelAnimationFrame(raf); };
 
   const init = () => { layout(); if (!reduce) play(); };

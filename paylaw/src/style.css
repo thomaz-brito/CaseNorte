@@ -243,7 +243,7 @@ button{font:inherit;cursor:pointer}
 .final::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:80%;background:radial-gradient(60% 60% at 50% 100%,rgba(47,91,255,.35),transparent 70%)}
 .final__in{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:40px}
 .final__title{font-size:clamp(52px,9.5vw,150px);line-height:.92;letter-spacing:-.05em;font-weight:700}
-.mask-line{display:block;overflow:hidden}
+.mask-line{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
 .mask-line>span{display:block}
 
 /* footer */
