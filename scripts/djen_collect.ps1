@@ -3,20 +3,20 @@
 # - class/document filters are ignored by the API, so Juizado Especial sentences are selected here, on the client;
 # - pages of up to 500 items work; ~17 quick calls trigger HTTP 429, so calls are paced and 429 waits and retries;
 # - numeroProcesso returns a process's full communication history (used for time to sentence and to payment).
-# Sample: all 27 state courts x 1 random business day per month over the last 12 months (fixed seed, reproducible).
+# Sample: all 27 state courts x 2 random business days per month over the last 12 months (fixed seed, reproducible).
 # Phase A: per court-day, communications containing "9.099" (the Small Claims Act, cited in almost every Juizado sentence),
 #          "JULGO" (any judgment) and "ACORDO" (settlements); keeps Juizado sentences with a head and the operative part.
-# Phase B: for a random sample of 500 winning sentences from the oldest 4 months, the full history of the process
+# Phase B: for a random sample of 2000 winning sentences from the oldest 6 months, the full history of the process
 #          (looking for res judicata, enforcement, deposit, release of funds = when the money is paid).
 # The API only answers Brazilian IP addresses. Windows PowerShell 5.1+. Resumable: run it again and it continues.
-# Usage: powershell -ExecutionPolicy Bypass -File .\djen_collect.ps1     (about 1 hour; output: djen_paylaw.zip)
-param([int]$Months = 12, [int]$TimelineSample = 500)
+# Pace adapts to the API: starts at ~1 call per 0.6 s, slows down on each 429, speeds up again after 40 clean calls.
+# Usage: powershell -ExecutionPolicy Bypass -File .\djen_collect.ps1     (about 2 hours; output: folder djen_enviar)
+param([int]$Months = 12, [int]$PerMonth = 2, [int]$TimelineSample = 2000)
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $base = 'https://comunicaapi.pje.jus.br/api/v1/comunicacao'
 $dir = Join-Path (Get-Location) 'djen_paylaw'
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
-$fSent = Join-Path $dir 'sentences.jsonl'
 $fCand = Join-Path $dir 'candidates.csv'
 $fTime = Join-Path $dir 'timelines.jsonl'
 $fDone = Join-Path $dir 'done.txt'
@@ -27,26 +27,33 @@ if (Test-Path $fDone) { Get-Content $fDone | ForEach-Object { $done[$_] = $true 
 
 $courts = 'TJAC', 'TJAL', 'TJAM', 'TJAP', 'TJBA', 'TJCE', 'TJDFT', 'TJES', 'TJGO', 'TJMA', 'TJMG', 'TJMS', 'TJMT', 'TJPA',
           'TJPB', 'TJPE', 'TJPI', 'TJPR', 'TJRJ', 'TJRN', 'TJRO', 'TJRR', 'TJRS', 'TJSC', 'TJSE', 'TJSP', 'TJTO'
-# query term -> max pages of 200
-$queries = [ordered]@{ '9.099' = 2; 'JULGO' = 1; 'ACORDO' = 1 }   # keeps the zip around 20 MB
-$PageSize = 200
+# query term -> max pages of 500 (the rate limit counts calls, not items, so big pages are free)
+$queries = [ordered]@{ '9.099' = 4; 'JULGO' = 2; 'ACORDO' = 1 }
+$PageSize = 500
 
 function Log($m) { $l = "{0} {1}" -f (Get-Date -Format 'HH:mm:ss'), $m; Write-Host $l; [IO.File]::AppendAllText($fLog, $l + "`r`n", $utf8) }
 function Append($path, $line) { [IO.File]::AppendAllText($path, $line + "`n", $utf8) }
 
 $script:last = [DateTime]::MinValue
+$script:gap = 600; $script:ok = 0
 function Call($params) {
   $qs = ($params.GetEnumerator() | ForEach-Object { "$($_.Key)=$([uri]::EscapeDataString([string]$_.Value))" }) -join '&'
-  $wait = 20
+  $wait = 15
   for ($try = 1; $try -le 8; $try++) {
-    $gap = 1100 - ((Get-Date) - $script:last).TotalMilliseconds   # at most ~1 call per 1.1 s
-    if ($gap -gt 0) { Start-Sleep -Milliseconds ([int]$gap) }
+    $g = $script:gap - ((Get-Date) - $script:last).TotalMilliseconds
+    if ($g -gt 0) { Start-Sleep -Milliseconds ([int]$g) }
     $script:last = Get-Date
-    try { return Invoke-RestMethod -Uri "$base`?$qs" -TimeoutSec 120 }
+    try {
+      $r = Invoke-RestMethod -Uri "$base`?$qs" -TimeoutSec 120
+      $script:ok++
+      if ($script:ok % 40 -eq 0) { $script:gap = [Math]::Max(300, [int]($script:gap * 0.9)) }
+      return $r
+    }
     catch {
       $msg = $_.Exception.Message
       if ($msg -match '\(400\)|\(404\)') { Log "  rejected ($msg): $qs"; return $null }
-      Log "  $msg -> waiting $wait s"; Start-Sleep -Seconds $wait; $wait = [Math]::Min($wait * 2, 300)
+      if ($msg -match '\(429\)') { $script:gap = [Math]::Min(5000, [int]($script:gap * 1.5)) }
+      Log "  $msg -> waiting $wait s (pace now 1 call per $($script:gap) ms)"; Start-Sleep -Seconds $wait; $wait = [Math]::Min($wait * 2, 300)
     }
   }
   Log "  gave up: $qs"; return $null
@@ -68,23 +75,28 @@ function Excerpt($t) {
   return $t.Substring(0, 500) + ' [...] ' + $t.Substring($from, $to - $from)
 }
 
-# one random business day per month, fixed seed
+# random business days per month, fixed seed
 $rng = New-Object System.Random 2035
 $today = (Get-Date).Date
 $days = @()
 for ($k = $Months; $k -ge 1; $k--) {
   $m0 = (New-Object DateTime $today.Year, $today.Month, 1).AddMonths(-$k)
   $n = [DateTime]::DaysInMonth($m0.Year, $m0.Month)
-  do { $d = $m0.AddDays($rng.Next(0, $n)) } while ($d.DayOfWeek -eq 'Saturday' -or $d.DayOfWeek -eq 'Sunday')
-  $days += $d
+  $picked = @()
+  while ($picked.Count -lt $PerMonth) {
+    $d = $m0.AddDays($rng.Next(0, $n))
+    if ($d.DayOfWeek -ne 'Saturday' -and $d.DayOfWeek -ne 'Sunday' -and $picked -notcontains $d) { $picked += $d }
+  }
+  $days += ($picked | Sort-Object)
 }
-$oldest = $days[0..3] | ForEach-Object { $_.ToString('yyyy-MM-dd') }
+$oldest = $days[0..(6 * $PerMonth - 1)] | ForEach-Object { $_.ToString('yyyy-MM-dd') }
 Log "Days sampled: $(($days | ForEach-Object { $_.ToString('yyyy-MM-dd') }) -join ', ')"
 
 # ---------------- phase A ----------------
 $total = $courts.Count * $days.Count; $i = 0
 foreach ($day in $days) {
   $ds = $day.ToString('yyyy-MM-dd')
+  $fSent = Join-Path $dir ("sentences-" + $day.ToString('yyyy-MM') + ".jsonl")
   foreach ($court in $courts) {
     $i++
     $key = "$court|$ds"
@@ -151,8 +163,13 @@ if (Test-Path $fCand) {
   }
 }
 
-$zip = Join-Path (Get-Location) 'djen_paylaw.zip'
-if (Test-Path $zip) { Remove-Item $zip }
-Compress-Archive -Path (Join-Path $dir '*') -DestinationPath $zip
-$mb = [Math]::Round((Get-Item $zip).Length / 1MB, 1)
-Log "Done. Send this file ($mb MB): $zip"
+# one zip per data file (one per month + timelines + log), so each upload stays small
+$send = Join-Path (Get-Location) 'djen_enviar'
+New-Item -ItemType Directory -Force -Path $send | Out-Null
+Get-ChildItem $dir -File | Where-Object { $_.Name -ne 'done.txt' } | ForEach-Object {
+  $z = Join-Path $send ($_.BaseName + '.zip')
+  if (Test-Path $z) { Remove-Item $z }
+  Compress-Archive -Path $_.FullName -DestinationPath $z
+}
+$mb = [Math]::Round(((Get-ChildItem $send -File | Measure-Object Length -Sum).Sum) / 1MB, 1)
+Log "Done. Send every file in this folder ($mb MB in total): $send"

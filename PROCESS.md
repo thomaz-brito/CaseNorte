@@ -159,3 +159,7 @@
   the arbitrary cut, rightly. New design (`scripts/djen_collect.ps1`): 27 state courts x 1 random business day per month for
   12 months; sentences found by their wording ("9.099", "JULGO", "ACORDO"), not by a list of companies; Juizado sentences
   kept client-side; then the full history of 500 random winning cases from the oldest months to measure time to payment.
+- 2026-12-02 — Larger sample before the first run: pages of 500 (the rate limit counts calls, not items), 2 random business
+  days per month, adaptive pace (backs off on 429, speeds up after clean calls), 2000 timelines from the oldest 6 months.
+  Raw publications name private individuals, so they stay out of the repository (`data/djen/` ignored); only aggregates
+  are published.
