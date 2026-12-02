@@ -28,14 +28,14 @@ Quem ganha R$ 8 mil contra uma companhia aérea espera meses para ver o dinheiro
   anos).
 
 **4. Por que agora**
-Antes, atender microcausa não pagava a conta; em 2035, paga.
+Até poucos anos atrás, atender microcausa não pagava a conta; hoje, paga.
 - **Analisar ficou quase de graça.** Ler os autos, checar o histórico do réu e de casos iguais, precificar o risco e
   validar documentos custava horas de um advogado: mais do que a margem numa causa de R$ 5 mil. Em 2035 custa centavos e
   segundos. Visual: custo de analisar uma causa, 2015 × 2025 × 2035, contra a margem que ela gera; a linha cruza.
 - **A Justiça ficou mais determinística.** A IA não decide, mas já está em todo o caminho da decisão: triagem, pesquisa de
   precedentes, minutas, conferência. Menos fatores humanos (pressa, cansaço, interpretação individual) → o mesmo caso tende
-  ao mesmo resultado e ao mesmo prazo. Visual: dispersão do resultado e do prazo de causas iguais entre varas, hoje
-  `[coleta]` e em 2035 (projeção).
+  ao mesmo resultado e ao mesmo prazo. Visual: dispersão do resultado e do prazo de causas iguais entre varas, 2025
+  `[coleta]` × hoje (2035). O deck fala de 2035: "hoje" é sempre 2035.
 - Juntas: quando o resultado é previsível e analisar é barato, um crédito de R$ 5 mil vira um ativo que dá para precificar
   e comprar em escala. Quem chega primeiro acumula o histórico de resultados próprios, que ninguém mais tem.
 
