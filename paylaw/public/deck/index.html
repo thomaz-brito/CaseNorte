@@ -75,9 +75,11 @@ p.body{font-size:26px;line-height:1.45;color:var(--muted)}
 /* ===========================================
    01 COVER
    =========================================== */
+.cover .bigmark{position:absolute;right:90px;top:140px;width:780px;height:828px;max-width:none;max-height:none;fill:var(--acc)}
+.cover .glow{position:absolute;right:-10px;top:60px;width:980px;height:980px;border-radius:50%;background:radial-gradient(circle,rgba(47,91,255,.26),rgba(47,91,255,0) 65%)}
 .cover .photo{position:absolute;right:0;top:0;width:1000px;height:1080px;background:url('../img/hero-forum.jpg') 78% 50%/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
 .cover .logo{position:absolute;left:120px;top:96px;height:44px}
-.cover .copy{position:absolute;left:120px;top:250px;width:1000px;display:flex;flex-direction:column;gap:36px}
+.cover .copy{position:absolute;left:120px;top:230px;z-index:2;width:1000px;display:flex;flex-direction:column;gap:36px}
 .cover .kick{font-family:var(--mono);font-size:24px;color:#9fb3ff}
 .cover h1{margin-left:-4px;font-size:124px;line-height:.95;letter-spacing:-.045em;font-weight:700}
 .cover h1 em{font-style:normal;color:var(--acc)}
@@ -102,6 +104,18 @@ p.body{font-size:26px;line-height:1.45;color:var(--muted)}
 /* ===========================================
    02 PROBLEM
    =========================================== */
+.prob2 h2{width:1600px}
+.prob2 .months{position:absolute;left:120px;right:120px;top:350px;display:flex;gap:8px}
+.prob2 .months div{flex:1;height:150px;border-radius:10px;background:var(--paper-2);position:relative;display:flex;align-items:flex-end;padding:14px;font-family:var(--mono);font-size:17px;color:var(--muted)}
+.prob2 .months div.ev{background:#dfe3ea}
+.prob2 .months div.won{background:var(--fg);color:#fff}
+.prob2 .months div.cash{background:var(--acc);color:#fff}
+.prob2 .months div b{position:absolute;left:14px;top:14px;right:10px;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.2;color:var(--fg)}
+.prob2 .months div.won b,.prob2 .months div.cash b{color:#fff}
+.prob2 .tri{position:absolute;left:120px;right:120px;top:600px;display:grid;grid-template-columns:repeat(3,1fr);gap:60px}
+.prob2 .tri>div{border-top:2px solid var(--fg);padding-top:22px}
+.prob2 .tri .big{font-size:96px}
+.prob2 .tri p:not(.big){font-size:24px;line-height:1.45;color:var(--muted);margin-top:14px}
 .prob .stats{position:absolute;left:120px;top:360px;width:640px;display:flex;flex-direction:column;gap:44px}
 .prob .stats .lab{margin-top:12px;font-size:20px;line-height:1.4}
 .prob .journey{position:absolute;left:880px;right:120px;top:370px}
@@ -266,33 +280,25 @@ body:hover .deck-controls{opacity:1}
 
 <!-- 01 COVER -->
 <section class="slide dark cover active">
-  <div class="photo"></div>
-  <img class="logo reveal" src="../img/logo-light.png" alt="PayLaw">
+  <div class="glow"></div>
+  <svg class="bigmark" viewBox="0 0 245 260" aria-hidden="true"><path d="M8 8H170C215 8 238 48 238 98C238 150 212 188 165 188H84V258H8V128H124V150L186 100L124 45V76H8Z"/></svg>
   <div class="copy">
-    <p class="kick reveal d1">Seed round · São Paulo, 2035</p>
-    <h1 class="reveal d2">Your lawsuit, <em>paid today.</em></h1>
+    <p class="kick reveal d1">PayLaw · Seed round · São Paulo, 2035</p>
+    <h1 class="reveal d2">Your lawsuit,<br><em>paid today.</em></h1>
     <p class="sub reveal d3">We buy small-claims court awards against large companies and pay the claimant by Pix in minutes.</p>
   </div>
   <div class="for reveal d4"><span>Prepared for</span><img src="img/norte-light.png" alt="Norte"></div>
 </section>
 
 <!-- 02 PROBLEM -->
-<section class="slide prob">
+<section class="slide prob2">
   <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">The problem</span><span data-page></span></div>
-  <h2 class="reveal">Winning the case is not getting paid. <em>And life doesn't wait in between.</em></h2>
-  <div class="stats">
-    <div class="reveal d1"><p class="big"><span data-v="measured.months_sentence_to_pay" data-f="int">—</span><small>months</small></p><p class="lab">from a favourable ruling to money in the account (median, civil small-claims courts)</p></div>
-    <div class="reveal d2"><p class="big"><span data-v="measured.months_filing_to_pay" data-f="int">—</span><small>months</small></p><p class="lab">from the first day of the lawsuit to payment</p></div>
-  </div>
-  <div class="journey reveal d2">
-    <p class="lab">The life of a winning claim</p>
-    <div class="track"><div class="t1" data-w="filing_to_sentence">until the ruling</div><div class="t2" data-w="sentence_to_pay">from ruling to cash</div><div class="t3">Pix</div></div>
-    <div class="marks"><span>filing</span><span>ruling: won</span><span>funds released</span></div>
-    <ul class="pains">
-      <li><b>Money on hold</b>Whoever won BRL 5,000 needs it now, not in a year.</li>
-      <li><b>No date</b>Nobody can say when the defendant will pay.</li>
-      <li><b>Waiting is expensive</b>Meanwhile: revolving credit card debt and late bills.</li>
-    </ul>
+  <h2 class="reveal">She won R$ 7,900 against an airline. <em>The money takes <span data-months>14</span> months to arrive.</em></h2>
+  <div class="months reveal d1" data-monthsbar></div>
+  <div class="tri">
+    <div class="reveal d2"><p class="big"><span data-months>14</span><small>months</small></p><p>with a won case and nothing in hand: the median wait from ruling to cash in small-claims courts</p></div>
+    <div class="reveal d3"><p class="big">R$ <span data-loan>—</span></p><p>in interest if she borrowed the same R$ 7,900 to cover the wait, at the average personal-loan rate</p></div>
+    <div class="reveal d4"><p class="big">0</p><p>dates anyone can promise her. Not the court, not her lawyer, not the airline</p></div>
   </div>
 </section>
 
@@ -351,7 +357,7 @@ body:hover .deck-controls{opacity:1}
   <div class="fund reveal d2">
     <h3>Who funds the claims</h3>
     <div class="layer"><b>Credit investors</b>Senior quotas of a receivables fund (FIDC) buy the book.</div>
-    <div class="layer eq"><b>PayLaw capital</b>Subordinated quota: if the model is wrong, PayLaw takes the first loss.</div>
+    <div class="layer eq"><b>PayLaw capital</b>Subordinated (junior) quota: invested in claims alongside the seniors, keeps the excess return and takes the first loss if the model is wrong.</div>
     <div class="layer"><b>Platform</b>Equity from this round: data, technology and origination.</div>
     <p class="lab" style="margin-top:18px;line-height:1.5">Required return of <span data-v="case.hurdle" data-f="pct">—</span> a year on capital deployed, net of the odds of losing: above judicial-credit funds (20–30%), well below unsecured personal loans (~127%).</p>
   </div>
@@ -426,7 +432,7 @@ body:hover .deck-controls{opacity:1}
 <section class="slide ask">
   <div class="chrome"><span class="sec"><img src="../img/logo-mark.png" alt="">The round</span><span data-page></span></div>
   <h2 class="reveal">A seed to prove the model at scale <em>and open the first fund.</em></h2>
-  <div class="amount reveal d1"><p class="big">R$ <span data-v="ask.mi" data-f="int">—</span>M</p><p>Equity for 18 months. The largest slice is not spent: it is the junior quota that unlocks the first FIDC.</p></div>
+  <div class="amount reveal d1"><p class="big">R$ <span data-v="ask.mi" data-f="int">—</span>M</p><p>Equity for 18 months. The largest slice is not spent: it goes into the first FIDC as its junior quota, buying claims and earning the excess return.</p></div>
   <div class="donut svg reveal d2" data-chart="donut"></div>
   <ul class="legend reveal d3" data-legend></ul>
   <div class="fidc reveal d4" data-fidc></div>
@@ -473,7 +479,7 @@ body:hover .deck-controls{opacity:1}
     <div class="q reveal d1"><h3>Does the assignment hold in small-claims courts?</h3><p>Only individuals can be plaintiffs there, so the claimant remains the plaintiff: PayLaw buys the right to receive the award, with a power of attorney and a linked payment account, and notifies the court at the enforcement stage.</p></div>
     <div class="q reveal d2"><h3>What if the claimant loses?</h3><p>The loss is PayLaw's; the claimant owes nothing. The odds of losing are already discounted in the offer, which is why it is below the likely award.</p></div>
     <div class="q reveal d3"><h3>What if the defendant doesn't pay?</h3><p>We only buy against large, solvent defendants that pay routine awards. The real risk is delay, and each defendant's timing, court by court, is in the price.</p></div>
-    <div class="q reveal d4"><h3>Can we read a case with just its number?</h3><p>Rulings, docket entries and parties are public. The full file (petition, evidence) needs a lawyer or the party: the claimant authorises access through the courts' portal, or the partner lawyer shares it.</p></div>
+    <div class="q reveal d4"><h3>Can a claim be priced from its number alone?</h3><p>After the ruling, yes: parties, docket and the full ruling (outcome and amount) are public. Before it, the petition and evidence sit in the file, open only to the parties and their lawyers, so those claims come through partner lawyers.</p></div>
   </div>
 </section>
 
@@ -620,7 +626,7 @@ const charts = {
     o += `<text x="${(L + w) / 2}" y="${h - 2}" text-anchor="middle">typical claim size</text>`;
     pts.forEach(([n, v, t, me]) => {
       const x = X(v), y = Y(t);
-      o += me ? `<circle cx="${x}" cy="${y}" r="16" fill="${C.acc}"/><text class="num" x="${x + 28}" y="${y + 10}" fill="${C.acc}" style="fill:${C.acc}">${n}</text>`
+      o += me ? `<circle cx="${x}" cy="${y}" r="16" fill="${C.acc}"/><image href="../img/logo-dark.png" x="${x + 30}" y="${y - 22}" height="44" width="196" preserveAspectRatio="xMinYMid meet"/>`
               : `<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="${C.fg}" stroke-width="2.5"/><text class="dk" x="${x + 20}" y="${y + 7}">${n}</text>`;
     });
     return o + '</svg>';
@@ -668,13 +674,23 @@ const charts = {
 };
 document.querySelectorAll('[data-chart]').forEach((el) => (el.innerHTML = charts[el.dataset.chart]()));
 
-// problem slide: journey proportions from the measured months
+// problem slide: one claimant's wait, month by month, and what borrowing would cost meanwhile
+(() => {
+  const m = Math.round(D.measured.months_sentence_to_pay || D.premises.story_months);
+  document.querySelectorAll('[data-months]').forEach((el) => (el.textContent = m));
+  const ev = { 0: ['Ruling: won', 'won'], 1: ['Appeal window', 'ev'], 3: ['Final judgment', 'ev'], 4: ['Enforcement', 'ev'], [m - 2]: ['Deposit in court', 'ev'], [m - 1]: ['Funds released', 'cash'] };
+  document.querySelector('[data-monthsbar]').innerHTML = Array.from({ length: m }, (_, i) =>
+    `<div class="${ev[i] ? ev[i][1] : ''}">${ev[i] ? `<b>${ev[i][0]}</b>` : ''}${i + 1}</div>`).join('');
+  const loan = 7900 * (Math.pow(1 + D.premises.personal_loan_rate, m / 12) - 1);
+  document.querySelector('[data-loan]').textContent = (Math.round(loan / 100) * 100).toLocaleString('en-US');
+})();
+// (legacy) journey proportions
 (() => {
   const s2p = D.measured.months_sentence_to_pay, f2p = D.measured.months_filing_to_pay;
   if (s2p && f2p) {
-    document.querySelector('[data-w="filing_to_sentence"]').style.flex = String(f2p - s2p);
-    document.querySelector('[data-w="sentence_to_pay"]').style.flex = String(s2p);
-  } else document.querySelectorAll('[data-w]').forEach((el) => (el.style.flex = '1'));
+    const a = document.querySelector('[data-w="filing_to_sentence"]'), b = document.querySelector('[data-w="sentence_to_pay"]');
+    if (a && b) { a.style.flex = String(f2p - s2p); b.style.flex = String(s2p); }
+  }
 })();
 
 // projections table and premises

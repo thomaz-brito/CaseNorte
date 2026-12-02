@@ -28,7 +28,9 @@ window.DECK = {
    "2030": 40,
    "2035": 1.5
   },
-  "margin_5k_case": 300
+  "margin_5k_case": 300,
+  "personal_loan_rate": 1.27,
+  "story_months": 14
  },
  "case": {
   "award": 7900,
