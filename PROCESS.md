@@ -152,3 +152,10 @@
   texts, parties and amounts) and the statistics panel downloads (times per court unit and subject). Both answer only to
   Brazilian IPs (CloudFront: "configured to block access from your country"), so they cannot be reached from the cloud
   container. Next: test from the author's machine in Brazil.
+- 2026-12-02 — DJEN probe run from the author's machine in Brazil (`scripts/djen_probe.ps1`). Findings: full-text search
+  works (`texto`; "JULGO PROCEDENTE" = 428 hits in TJRJ on one day); party name, court unit and medium filters work; class
+  and document-type filters are silently ignored; pages up to 500 items; ~17 rapid calls then HTTP 429; full history by
+  process number works. First collector (120 days, 10 companies chosen by me) dropped before running: the human objected to
+  the arbitrary cut, rightly. New design (`scripts/djen_collect.ps1`): 27 state courts x 1 random business day per month for
+  12 months; sentences found by their wording ("9.099", "JULGO", "ACORDO"), not by a list of companies; Juizado sentences
+  kept client-side; then the full history of 500 random winning cases from the oldest months to measure time to payment.
