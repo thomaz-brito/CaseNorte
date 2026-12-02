@@ -163,3 +163,12 @@
   days per month, adaptive pace (backs off on 429, speeds up after clean calls), 2000 timelines from the oldest 6 months.
   Raw publications name private individuals, so they stay out of the repository (`data/djen/` ignored); only aggregates
   are published.
+- 2026-12-02 — Fundraising material: a stand-alone deck addressed to Norte, following Norte's own guides ("Perfect Pitch",
+  "Roadshow"), with the data room inside it; set in 2035 like the site, using real data up to 2026 and projections for the
+  rest (projections are the case's point: they state our beliefs). Skill search with vercel-labs `find-skills` (the CLI
+  returned nothing because skills.sh was blocked; after allowing it, queried the registry API directly). Shortlist read
+  before choosing: anthropics `pitch-deck` (fills investment-banking PPTX templates: wrong job), `baoyu-slide-deck` (slides
+  as generated images: numbers drawn by an image model, and needs paid image generation), ui-ux-pro-max `slides` (thin),
+  lenny `fundraising` (overlaps Norte's guides). Chosen: `frontend-slides` (HTML 16:9 deck, PDF export) with the existing
+  `dataviz` and `no-ai-design-slop` skills for charts and review, and `startup-financial-modeling` as a checklist for the
+  projections (adapted: PayLaw is a receivables business, not SaaS).
