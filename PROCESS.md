@@ -228,3 +228,15 @@
   first script's payment pattern also matched "inadimplentes" (credit-blacklist language common in these rulings).
   Availability probe: 2024 coverage in DJEN is uneven (TJSP and TJRJ near zero before 2025), so this sample leans to the
   courts that published early (CE, MT, PR, RO, MA). Deck: the problem slide's 26 months is now the measured bank median.
+- 2026-12-03 — Real pricer (`paylaw/motor.html`, "O motor hoje"): type a process number and the page reads the case in the
+  DJEN straight from the visitor's browser (the author checked from Brazil: the API sends `Access-Control-Allow-Origin: *`;
+  it still answers Brazilian IPs only, 20 calls a minute). `src/pricer.js` ports the reading rules of `djen_analyse.py`
+  (ruling outcome, defendant and sector, award, appeal, final judgment, payment signs, Juizado check, claimant is a
+  company) and prices: award × chance of keeping the win × the sector's Kaplan-Meier payment curve conditional on the
+  months already elapsed, each month discounted at 45%/yr. Stated, unmeasured premises: 1 in 4 appeals reverses or cuts
+  the award; of the cases with no payment in the gazette after 36 months, half are treated as paid off the record.
+  It declines cases outside the thesis with the reason (not a Juizado, loss, already paid, no large defendant). When the
+  gazette cannot be reached it falls back to `public/motor/pricer-index.json` (5,639 won cases vs large defendants,
+  keyed by a truncated SHA-256 of the number, no numbers or names). Tested offline on 400 sample cases (two weeks after
+  the ruling the offer is ~60% of the award against airlines, ~41% against banks) and in Playwright with mocked responses.
+  Data built by `scripts/pricer_data.py`. Kept apart from the 2035 fiction: the site's own simulator is untouched.

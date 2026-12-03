@@ -1,2 +1,6 @@
 import { defineConfig } from 'vite';
-export default defineConfig({ base: './', build: { target: 'es2022', assetsDir: 'bundle' } });
+import { resolve } from 'path';
+export default defineConfig({
+  base: './',
+  build: { target: 'es2022', assetsDir: 'bundle', rollupOptions: { input: { main: resolve(__dirname, 'index.html'), motor: resolve(__dirname, 'motor.html') } } },
+});

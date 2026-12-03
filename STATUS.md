@@ -38,7 +38,7 @@ timing keys in `measured.json` (months_sentence_to_pay 21.7 large defendants; _b
 `python pitch/model.py`. Caveat: ~half of won cases show no payment in the gazette after 2 years; 2024 sample has little TJSP.
 
 ## Still open (in order)
-1. **Real pricer on the site** (`paylaw/src/model.js` is still a hash-seeded stand-in): win rate by sector/court, award distribution, and the Kaplan-Meier curves by sector from `older.json`.
+1. Real pricer: done 2026-12-03 (`paylaw/motor.html`, live DJEN from the visitor's browser, index fallback). Rebuild data with `python -I scripts/pricer_data.py`. To check from Brazil with a real number.
 2. **Video script (≤3 min)** from `PROCESS.md`: thesis search with AI judges → Raiz → friend's feedback (Matheus) → pivot to
    the human's own belief (EV / receivables) → PayLaw → data from the national gazette (API blocked abroad, ran on his PC).
 3. **AI tools list:** Claude Code (this agent; skills: frontend-slides, no-ai-design-slop, design-taste-frontend, dataviz,
