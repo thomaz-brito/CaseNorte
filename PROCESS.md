@@ -240,3 +240,9 @@
   keyed by a truncated SHA-256 of the number, no numbers or names). Tested offline on 400 sample cases (two weeks after
   the ruling the offer is ~60% of the award against airlines, ~41% against banks) and in Playwright with mocked responses.
   Data built by `scripts/pricer_data.py`. Kept apart from the 2035 fiction: the site's own simulator is untouched.
+- 2026-12-03 — The author typed a real labour-court number (…5.02.0088) into the 2035 simulator on the home page and got a
+  made-up R$ 5k offer: the fictional simulator priced any well-formed number. Fix: numbers filed up to 2026 now leave the
+  2035 story and open the real pricer with the number filled in; the pricer names the branch of justice when the 14th
+  digit is not 8 (state courts). Also new: the claimed value ("Valor da causa") is read from the publications and shown;
+  before a ruling the pricer uses the sector's median award, never more than what was asked (claims in Juizado are
+  usually inflated; the award is what gets paid).

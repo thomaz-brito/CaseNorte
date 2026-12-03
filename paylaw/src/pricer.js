@@ -16,7 +16,8 @@ export function parseCNJ(v) {
   const n = d.slice(0, 7), dv = d.slice(7, 9), year = d.slice(9, 13), j = d.slice(13, 14), tr = d.slice(14, 16), origin = d.slice(16, 20);
   const check = 98 - Number(BigInt(n + year + j + tr + origin + '00') % 97n);
   if (check !== Number(dv)) return { ok: false, why: 'Os dígitos verificadores não conferem. Confira o número.' };
-  if (j !== '8') return { ok: false, why: 'Este número não é da Justiça Estadual, onde ficam os Juizados Especiais Cíveis.' };
+  const BRANCH = { '1': 'do STF', '2': 'do CNJ', '3': 'do STJ', '4': 'da Justiça Federal', '5': 'da Justiça do Trabalho', '6': 'da Justiça Eleitoral', '7': 'da Justiça Militar da União', '9': 'da Justiça Militar estadual' };
+  if (j !== '8') return { ok: false, why: `Este número é ${BRANCH[j] || 'de outro ramo'} (o 14º dígito é ${j}). A PayLaw compra causas de Juizado Especial Cível, que ficam na Justiça Estadual (dígito 8).` };
   return { ok: true, digits: d, year: Number(year), court: COURTS[tr] || 'TJ' + tr, origin };
 }
 
@@ -32,6 +33,7 @@ const APPEAL = /RECURSO INOMINADO|TURMA RECURSAL/;
 const FINAL = /TRANSITO EM JULGADO|TRANSITOU EM JULGADO/;
 const NO_ASSETS = /ART\.?\s*53,?\s*§?\s*4|AUSENCIA DE BENS|BENS PASSIVEIS DE PENHORA|BENS PENHORAVEIS/;
 const MONEY = /R\$\s*([\d.]{1,9},\d{2})/g;
+const CLAIM = /VALOR DA CAUSA\s*:?\s*R\$\s*([\d.]{1,12},\d{2})/;
 const NOT_AWARD = /MULTA|LIMIT|ASTREINT|POR DIA|DIARIA|PREPARO|VALOR DA CAUSA|ALCADA|TETO|CUSTAS|HONORARIO|SALARIO/;
 const COMPANY = /\bLTDA\b|\bS\.?\s?A\.?$|\bS\/A\b|\bS\.A\.|\bEIRELI\b|\bME\b|\bEPP\b|\bCOMERCIO\b|\bSERVICOS\b/;
 
@@ -114,6 +116,8 @@ export function readCase(items) {
   r.final = after.find((e) => FINAL.test(e.t))?.date || null;
   r.paid = r.ruling ? after.find((e) => RELEASED.test(e.t))?.date || null : null;
   r.noAssets = ev.some((e) => NO_ASSETS.test(e.t));
+  const cm = ev.map((e) => e.t.match(CLAIM)).find(Boolean);
+  r.claim = cm ? parseFloat(cm[1].replace(/\./g, '').replace(',', '.')) : null;
   r.list = ev.map((e) => ({ date: e.date, doc: e.doc, cls: e.cls, unit: e.unit }));
   return r;
 }
@@ -154,8 +158,13 @@ export function price(c, D, today = new Date().toISOString().slice(0, 10)) {
     out.factors.push(['Chance de ganhar', `${pct(p)} · ${SECTOR_PT[c.sector]} ganha ${pct(sec.win_rate || D.win_rate_large)} das vezes no Juizado${adj !== 1 ? `; ${c.court} ajusta para ${pct(p)}` : ''}`]);
   }
   // 2. how much
-  const A = (won && c.ruling.award) || sec.median_award || 4314;
-  out.factors.push(['Valor', won && c.ruling.award ? `${brl(A)} na sentença` : `${brl(A)} · mediana das condenações contra ${SECTOR_PT[c.sector]}, sem sentença com valor ainda`]);
+  // the award in the ruling; without one, the sector's median award, never more than what was asked
+  const median = sec.median_award || 4314;
+  const A = (won && c.ruling.award) || (c.claim ? Math.min(c.claim, median) : median);
+  const asked = c.claim ? `pedido de ${brl(c.claim)}; ` : '';
+  out.factors.push(['Valor', won && c.ruling.award ? `${asked}${brl(A)} de condenação na sentença`
+    : c.claim && c.claim < median ? `${asked}vale o pedido, abaixo da mediana do setor`
+    : `${asked}${brl(A)}, a mediana das condenações contra ${SECTOR_PT[c.sector]}${c.claim ? ' (no Juizado o valor concedido costuma ficar bem abaixo do pedido)' : ''}`]);
   // 3. when: Kaplan-Meier "not yet paid" curve of the sector, conditional on the time already elapsed
   const e = won ? Math.max(0, Math.min(35, Math.floor(monthsBetween(c.ruling.date, today)))) : 0;
   const lead = won ? 0 : D.months_notice_to_ruling;   // months still to wait for the ruling

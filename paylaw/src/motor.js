@@ -32,6 +32,10 @@ $('#ask').addEventListener('submit', async (e) => {
   } finally { $('#go').disabled = false; }
 });
 
+// arriving from the 2035 site with a real number: fill it in and run
+const qs = new URLSearchParams(location.search).get('cnj');
+if (qs) { const el = $('#cnj'); el.value = qs; el.dispatchEvent(new Event('input')); $('#ask').requestSubmit(); }
+
 // a case from the sample, priced as if it were two weeks after the ruling (no process number shown)
 $('#example').addEventListener('click', async () => {
   const [Dv, I] = await Promise.all([data(), index()]);

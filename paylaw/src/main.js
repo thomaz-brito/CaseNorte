@@ -197,7 +197,15 @@ function render(a) {
   gsap.from($$('.hist i', result), { scaleY: 0, duration: 0.9, stagger: 0.025, ease: 'power3.out' });
 }
 
+// a real-world number (filed up to 2026) goes to the real pricer; the 2035 story only prices 2035 numbers
+function realElsewhere(v) {
+  const d = v.replace(/\D/g, '');
+  if (d.length === 20 && Number(d.slice(9, 13)) <= 2026) { window.location.href = './motor.html?cnj=' + d; return true; }
+  return false;
+}
+
 function run(cnj) {
+  if (realElsewhere(cnj)) return;
   if (running) running.kill();
   const a = analyse(cnj);
   const lines = [`Buscando autos no ${a.court}`, `Lendo ${a.pages} páginas`, `Comparando com ${a.peers.toLocaleString('pt-BR')} causas parecidas`, `Medindo prazo de pagamento do réu`, 'Montando a proposta'];
@@ -247,6 +255,7 @@ heroForm.addEventListener('submit', (e) => {
     heroInput.focus();
     return;
   }
+  if (realElsewhere(heroInput.value)) return;
   appInput.value = heroInput.value;
   scrollToEl($('#proposta'));
   setTimeout(() => run(heroInput.value), 900);
