@@ -253,3 +253,11 @@
   with a blue dot, "simulação · 2035" in grey). The unmeasured premises and the "no payment recorded" share are no
   longer written on the page (premises stay in the deck's data room). `motor.html` stays as the method page, linked
   from the footer.
+- 2026-12-03 — Thesis sharpened while writing the video script. The author objected to "analysis becomes almost free in
+  2035": AI already reads a case file, records and precedent well in 2026. What keeps small claims unprofitable is the
+  fixed cost around the reading, nearly the same for BRL 4,000 or BRL 1 million: case files spread over dozens of court
+  systems (our own pricer can read only the national gazette), a lawyer reviewing before money moves, and following each
+  claim until payment. The 2035 bet: integrated courts with accessible files, AI trusted to buy without human review,
+  automated follow-up; more predictable courts second. Deck aligned: Why now ("The cost per claim collapsed"), Edge KPI
+  and headline, memo, competition and data-room rows. Same premise values in `pitch/model.py`, now meaning the all-in
+  cost per claim.

@@ -27,7 +27,7 @@ if os.path.exists(MEASURED_FILE):
 PREMISES = {
     'growth': 0.02,          # new cases grow ~2%/yr, the 2018-2025 pace
     'spread_2035_ratio': 0.25,   # AI along the decision path cuts unit-to-unit dispersion to a quarter
-    'analysis_cost': {2015: 1200, 2020: 900, 2025: 500, 2030: 40, 2035: 1.5},  # R$ to read, check and price one case
+    'analysis_cost': {2015: 1200, 2020: 900, 2025: 500, 2030: 40, 2035: 1.5},  # R$ all-in per case: access the file, price it, buy it, follow it to payment
     'margin_5k_case': 300,
     'personal_loan_rate': 1.27,   # unsecured personal loan, fraction per year (BCB, Jun 2026)
     'story_months': 14,           # months from ruling to cash in the slide-2 story (replaced by the measured median)   # R$ expected margin on a R$ 5k claim after funding cost (from the unit economics below)
