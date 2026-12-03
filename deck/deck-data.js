@@ -14,12 +14,17 @@ window.DECK = {
   "win_rate": 0.567,
   "avg_award": 6359,
   "big_defendant_share": 0.369,
-  "months_sentence_to_pay": 26.3,
-  "months_filing_to_pay": 30.4,
+  "months_sentence_to_pay": 21.7,
+  "months_filing_to_pay": 25.7,
   "win_rate_spread_2025": 0.307,
   "median_award": 4314,
   "win_share_of_rulings": 0.34,
-  "months_sentence_to_pay_method": "exponential fit (median beyond the observed window)"
+  "months_sentence_to_pay_method": "Kaplan-Meier median, won cases vs large defendants, rulings Jan 2024-Jun 2025 followed to Dec 2026",
+  "months_sentence_to_pay_bank": 26.1,
+  "months_sentence_to_pay_airline": 4.6,
+  "paid_12m_large": 0.43,
+  "paid_12m_bank": 0.367,
+  "paid_12m_airline": 0.665
  },
  "premises": {
   "growth": 0.02,
@@ -400,6 +405,49 @@ window.DECK = {
    "9": 0.207,
    "12": 0.219
   },
-  "followed": 2000
+  "followed": 2000,
+  "older": {
+   "followed": 3006,
+   "appeal_share": 0.36,
+   "large": {
+    "cases": 976,
+    "paid": 497,
+    "median_months": 21.7,
+    "p25_months": 4.5,
+    "paid_by_month": {
+     "6": 0.298,
+     "12": 0.43,
+     "18": 0.483,
+     "24": 0.507,
+     "30": 0.519
+    }
+   },
+   "bank": {
+    "cases": 362,
+    "paid": 179,
+    "median_months": 26.1,
+    "p25_months": 7.4,
+    "paid_by_month": {
+     "6": 0.21,
+     "12": 0.367,
+     "18": 0.451,
+     "24": 0.493,
+     "30": 0.516
+    }
+   },
+   "airline": {
+    "cases": 239,
+    "paid": 168,
+    "median_months": 4.6,
+    "p25_months": 1.8,
+    "paid_by_month": {
+     "6": 0.552,
+     "12": 0.665,
+     "18": 0.686,
+     "24": 0.7,
+     "30": 0.706
+    }
+   }
+  }
  }
 };
