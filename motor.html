@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayLaw · O motor, com dados reais de 2026</title>
+<meta name="description" content="Digite o número de um processo de Juizado Especial Cível: a página lê o Diário de Justiça Eletrônico Nacional e calcula a oferta com curvas medidas em 115 mil processos.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="./img/favicon.png" type="image/png">
+  <script type="module" crossorigin src="./bundle/motor-DsoTvfdm.js"></script>
+  <link rel="modulepreload" crossorigin href="./bundle/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="stylesheet" crossorigin href="./bundle/motor-uobnI9DD.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="./" aria-label="PayLaw, voltar ao site"><img src="./img/logo-light.png" alt="PayLaw" width="106" height="24"></a>
+    <span class="top__tag">Fora da ficção: roda hoje, com dados de 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>O motor, com dados reais</h1>
+    <p>O site mostra a PayLaw em 2035. Esta página roda agora: lê o processo no Diário de Justiça Eletrônico Nacional, direto do seu navegador, e calcula a oferta com as curvas medidas em 115 mil processos de Juizado.</p>
+  </section>
+
+  <form class="ask" id="ask" autocomplete="off">
+    <label for="cnj">Número do processo</label>
+    <div class="ask__row">
+      <input id="cnj" name="cnj" inputmode="numeric" placeholder="0000000-00.0000.8.00.0000" maxlength="25" aria-describedby="ask-hint">
+      <button class="btn" type="submit" id="go">Precificar</button>
+    </div>
+    <p class="ask__hint" id="ask-hint">Processo de Juizado Especial Cível contra uma grande empresa. Sem número à mão? <button type="button" class="link" id="example">Ver um caso da amostra</button></p>
+  </form>
+
+  <section class="result" id="result" aria-live="polite" hidden></section>
+
+  <section class="how">
+    <h2>Como o número sai</h2>
+    <ol class="steps">
+      <li><b>Lê o número.</b> O número CNJ traz tribunal, ano e vara de origem; os dígitos verificadores são conferidos.</li>
+      <li><b>Busca as publicações.</b> A API pública do Diário (DJEN) devolve tudo o que saiu sobre o processo. Ela só responde a conexões do Brasil; se não responder, a página usa um índice com 5,6 mil casos da amostra.</li>
+      <li><b>Lê o processo.</b> As mesmas regras da análise da amostra: resultado da sentença, réu e setor, valor da condenação, recurso, trânsito em julgado e sinais de pagamento.</li>
+      <li><b>Calcula.</b> Valor × chance de manter a vitória × curva de pagamento do setor, cada mês descontado a 45% ao ano.</li>
+    </ol>
+    <div class="fine" id="fine"></div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <a href="./">Voltar ao site</a> · <a href="./deck/">Deck e data room</a> · <a href="https://github.com/thomaz-brito/CaseNorte">Código e dados agregados</a>
+</div></footer>
+
+</body>
+</html>
