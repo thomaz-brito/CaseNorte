@@ -17,3 +17,4 @@ data/datajud/*.state
 
 # raw court publications contain names of private individuals: never commit them, only aggregates
 data/djen/
+data/djen_old/

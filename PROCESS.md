@@ -218,3 +218,13 @@
   published in the gazette. Deck updated: TAM R$ 10.5 bn / SAM R$ 3.9 bn from measured shares; problem slide uses the
   measured wait; dispersion chart drawn from the measured quantiles; new data-room slide "The data". Cover: option 4
   (lit mark on a horizon with a faint reflection). Open: the deck's worked example still assumes 13 months to payment.
+- 2026-12-03 — Second Diário collection in (author's machine → Google Drive): 27,598 won rulings from Jan 2024–Jun 2025 and
+  the full gazette history of 3,006 of them (167 per month), followed to Dec 2026, so every case has 17–35 months of
+  follow-up. `scripts/djen_analyse_older.py` → `data/djen_aggregates/older.json`. Time to payment is now **measured**
+  (Kaplan-Meier), not extrapolated: median 21.7 months against large defendants, 26.1 against banks, 4.6 against airlines;
+  43% of claims against large defendants paid within 12 months (banks 37%, airlines 67%); 36% of won cases see an appeal.
+  What the data also shows: the curve flattens near 50% after ~2 years, so about half the won cases never show a payment
+  in the gazette (paid off the record, or not at all); the medians are upper-side estimates. Bug found and avoided: the
+  first script's payment pattern also matched "inadimplentes" (credit-blacklist language common in these rulings).
+  Availability probe: 2024 coverage in DJEN is uneven (TJSP and TJRJ near zero before 2025), so this sample leans to the
+  courts that published early (CE, MT, PR, RO, MA). Deck: the problem slide's 26 months is now the measured bank median.

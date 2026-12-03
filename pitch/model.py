@@ -85,6 +85,17 @@ def market():
     return out
 
 
+def _older():
+    """Second Diário collection (rulings Jan 2024-Jun 2025 followed to Dec 2026): Kaplan-Meier time to payment."""
+    path = os.path.join(ROOT, 'data', 'djen_aggregates', 'older.json')
+    if not os.path.exists(path):
+        return None
+    o = json.load(open(path))
+    pick = lambda x: {k: x[k] for k in ('cases', 'paid', 'median_months', 'p25_months', 'paid_by_month')} if x else None
+    return {'followed': o['followed_cases'], 'appeal_share': o['appeal_share'], 'large': pick(o['large_defendants']),
+            'bank': pick(o['by_sector'].get('bank')), 'airline': pick(o['by_sector'].get('airline'))}
+
+
 def sample():
     """Compact tables from the Diário sample for the data-room slide (aggregates only)."""
     path = os.path.join(ROOT, 'data', 'djen_aggregates', 'summary.json')
@@ -94,7 +105,8 @@ def sample():
     return {'cases': s['cases'], 'rows': s['collected_rows'], 'merit_large': s['merit_rulings_vs_large_defendants'],
             'sectors': [{k: x[k] for k in ('sector', 'cases', 'win_rate', 'median_award')} for x in s['by_sector']],
             'brands': [{k: x[k] for k in ('brand', 'sector', 'cases', 'win_rate', 'median_award')} for x in s['by_brand'][:10]],
-            'dispersion': s['unit_dispersion'], 'paid_by_month': s['time']['paid_by_month'], 'followed': s['time']['followed_cases']}
+            'dispersion': s['unit_dispersion'], 'paid_by_month': s['time']['paid_by_month'], 'followed': s['time']['followed_cases'],
+            'older': _older()}
 
 
 def main():

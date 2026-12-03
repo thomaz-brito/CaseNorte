@@ -32,23 +32,13 @@ favour the claimant (airlines 75%, banks 48%); median award R$ 4,314 (mean R$ 6,
 months → median time ruling→payment **~26 months is an exponential extrapolation** (follow-up window too short).
 TAM R$ 10.5 bn = 4.85M cases (2035) × 34% × R$ 6,359; SAM R$ 3.9 bn = TAM × 36.9%.
 
-## IN PROGRESS: second collection (older rulings) — the next session's first job
-- The human is running `scripts/djen_older.ps1` (started 2026-12-02 night, ~1.5 h): won rulings Jan 2024–Jun 2025 +
-  full history of up to 3,000 of them, so the median time to payment can be **measured**, not extrapolated.
-- He will upload the folder `djen_antigos_enviar` to Google Drive and share it by link. Files: `won_rulings.zip`
-  (jsonl: date, court, unitId, process, parties, text), `timelines_old.zip` (jsonl: process, rulingDate, court,
-  events[{date, doc, cls, unit, hits[], text}]), `availability.zip` (csv probe: does DJEN have 2024 data per court/month?),
-  `log.zip`. Check availability first: if 2024 coverage is thin, say so and use only the months that have data.
-- To do: extend `djen_analyse.py` (or a new `djen_analyse_older.py`) to compute the Kaplan-Meier median ruling→payment
-  from `timelines_old` (payment = first event after the ruling with alvará / levantamento / satisfação da obrigação /
-  art. 924 / extinção pelo pagamento / depósito judicial; also measure appeal delay via "recurso inominado"/"turma
-  recursal" and time to "trânsito em julgado"); by sector if the sample allows. Write `months_sentence_to_pay` into
-  measured.json, rerun model, update the deck's problem slide (it reads the value automatically), sources row and
-  PROCESS.md. If the measured median differs a lot from 26, tell the human; the deck's worked example keeps 13 months
-  (his decision: airline in São Paulo, faster than the median; explained in the sources slide).
+## Done 2026-12-03: second collection (older rulings)
+Raw in `data/djen_old/` (git-ignored). `python -I scripts/djen_analyse_older.py` → `data/djen_aggregates/older.json` and the
+timing keys in `measured.json` (months_sentence_to_pay 21.7 large defendants; _bank 26.1; _airline 4.6; paid_12m_*), then
+`python pitch/model.py`. Caveat: ~half of won cases show no payment in the gazette after 2 years; 2024 sample has little TJSP.
 
 ## Still open (in order)
-1. Second collection analysis (above).
+1. **Real pricer on the site** (`paylaw/src/model.js` is still a hash-seeded stand-in): win rate by sector/court, award distribution, and the Kaplan-Meier curves by sector from `older.json`.
 2. **Video script (≤3 min)** from `PROCESS.md`: thesis search with AI judges → Raiz → friend's feedback (Matheus) → pivot to
    the human's own belief (EV / receivables) → PayLaw → data from the national gazette (API blocked abroad, ran on his PC).
 3. **AI tools list:** Claude Code (this agent; skills: frontend-slides, no-ai-design-slop, design-taste-frontend, dataviz,
