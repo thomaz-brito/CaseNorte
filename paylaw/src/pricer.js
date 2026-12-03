@@ -147,7 +147,7 @@ export function price(c, D, today = new Date().toISOString().slice(0, 10)) {
   if (won) {
     p = c.final ? 1 : 1 - (c.appeal ? 1 : D.appeal_share) * P.reversal_if_appealed;
     out.factors.push(['Sentença', `${c.ruling.outcome === 'partial' ? 'procedente em parte' : 'procedente'}, ${fmtDate(c.ruling.date)}`]);
-    out.factors.push(['Chance de manter', `${pct(p)} · ${c.final ? 'transitou em julgado' : c.appeal ? 'há recurso; premissa: 1 em 4 recursos reverte ou reduz' : `${pct(D.appeal_share)} das sentenças têm recurso (medido); premissa: 1 em 4 reverte`}`]);
+    out.factors.push(['Chance de manter', `${pct(p)} · ${c.final ? 'transitou em julgado' : c.appeal ? 'há recurso pendente' : `${pct(D.appeal_share)} das sentenças têm recurso`}`]);
   } else {
     const adj = courtRate && courtRate.merit_rulings >= 200 ? Math.min(1.15, Math.max(0.85, courtRate.win_rate / D.win_rate_large)) : 1;
     p = Math.min(0.95, (sec.win_rate || D.win_rate_large) * adj);
@@ -171,7 +171,7 @@ export function price(c, D, today = new Date().toISOString().slice(0, 10)) {
   pv += residual * P.unregistered_paid * disc(36 - e + P.unregistered_lag + lead);
   const ev = A * p * (mass + residual * P.unregistered_paid);
   const offer = Math.max(0, Math.round((A * p * pv) / 10) * 10);
-  out.factors.push(['Prazo', `${curveKey === 'large' ? 'grandes empresas' : SECTOR_PT[curveKey]}: ${pct((S0 - S[Math.min(36, e + 12)]) / S0)} pagam nos próximos 12 meses${won && e > 0 ? ` (já se passaram ${e} meses da sentença)` : ''}; ${pct(residual)} dos casos nessa situação seguem sem pagamento registrado ao fim da janela medida (36 meses da sentença), metade tratada como paga fora do Diário`]);
+  out.factors.push(['Prazo', `${curveKey === 'large' ? 'grandes empresas' : SECTOR_PT[curveKey]}: ${pct((S0 - S[Math.min(36, e + 12)]) / S0)} pagam nos próximos 12 meses${won && e > 0 ? ` (já se passaram ${e} meses da sentença)` : ''}; ${pct(residual)} dos casos nessa situação seguem sem pagamento registrado ao fim da janela medida (36 meses da sentença)`]);
   out.factors.push(['Custo do dinheiro', `${Math.round(P.hurdle * 100)}% ao ano, descontado mês a mês`]);
   Object.assign(out, { offer, award: A, p, ev: Math.round(ev), medianMonths: medianAt, residual, curve: S.slice(e).map((s) => s / S0), curveKey, elapsed: e, lead, won });
   return out;

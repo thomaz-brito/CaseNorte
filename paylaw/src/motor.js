@@ -99,8 +99,6 @@ function drawCurve(r) {
 
 // method and premises, from the data file
 data().then((Dv) => {
-  const P = Dv.premises;
   $('#fine').innerHTML = `<p><b>Fontes.</b> Taxas de vitória e valores: ${esc(Dv.sources.rates)}. Prazos: ${esc(Dv.sources.curves)}.</p>
-  <p><b>Premissas que não são medidas.</b> ${Math.round(P.reversal_if_appealed * 100)}% dos recursos revertem ou reduzem a condenação; dos casos sem pagamento registrado após 36 meses, ${Math.round(P.unregistered_paid * 100)}% são tratados como pagos fora do Diário ${P.unregistered_lag} meses depois e o resto como perda; retorno exigido de ${Math.round(P.hurdle * 100)}% ao ano.</p>
   <p><b>Limites.</b> Lê só o que é publicado no Diário. Em 2024, São Paulo e Rio quase não publicavam nele, então as curvas pesam mais outros estados. A oferta é indicativa e não é proposta de compra.</p>`;
 });
