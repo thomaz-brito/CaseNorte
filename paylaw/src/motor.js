@@ -62,12 +62,12 @@ function render(c, r, hit, Dv) {
       <div class="kv">
         <div><b>${pct(r.p)}</b><span>${r.won ? 'chance de manter a vitória' : 'chance de ganhar'}</span></div>
         <div><b>${r.medianMonths ? Math.round(r.medianMonths) + ' meses' : '—'}</b><span>metade de quem recebe, recebe até aí</span></div>
-        <div><b>${pct(r.residual)}</b><span>sem pagamento registrado em 3 anos (setor)</span></div>
+        <div><b>${pct(r.paid12)}</b><span>dos casos assim recebem em até 12 meses</span></div>
       </div>
     </div>
     <div>
-      <div class="fig" id="fig" role="img" aria-label="Chance de já ter recebido, mês a mês"></div>
-      <p class="cap">Chance de já ter recebido, mês a mês, para ${r.curveKey === 'large' ? 'grandes empresas' : SECTOR_PT[r.curveKey]} (Kaplan-Meier, ${Dv.curve_cases[r.curveKey]} casos acompanhados).</p>
+      <div class="fig" id="fig" role="img" aria-label="Pagamentos registrados no Diário, mês a mês"></div>
+      <p class="cap">Pagamentos registrados no Diário, mês a mês, para ${r.curveKey === 'large' ? 'grandes empresas' : SECTOR_PT[r.curveKey]} (Kaplan-Meier, ${Dv.curve_cases[r.curveKey]} casos acompanhados).</p>
     </div>
   </div>
   <ul class="factors">${r.factors.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ul>
