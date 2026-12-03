@@ -2,7 +2,8 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { startFlow } from './flow.js';
-import { analyse, EXAMPLES, formatCNJ, isCNJ, brl } from './model.js';
+import { analyse, EXAMPLES, formatCNJ, isCNJ } from './model.js';
+import { parseCNJ, readCase, fromIndex, price, lookup, brl, fmtDate, SECTOR_PT } from './pricer.js';
 
 gsap.registerPlugin(ScrollTrigger);
 gsap.defaults({ ease: 'power3.out', duration: 0.9 });
@@ -134,21 +135,46 @@ $$('[data-cnj-input]').forEach((inp) => inp.addEventListener('input', () => {
   if (pos === inp.value.length) inp.setSelectionRange(pos, pos);
 }));
 
-/* ---------- live app ---------- */
+/* ---------- live app: the real pricer (DJEN read in the browser + measured curves) ---------- */
 const result = $('[data-result]');
-// empty state: example processes as a list, and the four numbers the analysis will fill in
-const emptyHTML = () => `
-  <div class="pick">
-    <h3 class="pick__h">Ou simule com algum destes processos</h3>
-    <ul class="pick__rows">${EXAMPLES.map((e, i) => `
+let DATA = null, INDEX = null;
+const loadData = () => DATA || (DATA = fetch('./motor/pricer-data.json').then((r) => r.json()));
+const loadIndex = () => INDEX || (INDEX = fetch('./motor/pricer-index.json').then((r) => r.json()));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const SECTOR_TITLE = { airline: 'Contra companhia aérea', bank: 'Contra banco', utility: 'Contra distribuidora', telecom: 'Contra operadora', retail: 'Contra varejista' };
+
+// three real won cases from the sample (no process number shown), priced as if two weeks after the ruling
+let SAMPLES = null;
+async function samples() {
+  if (SAMPLES) return SAMPLES;
+  const I = await loadIndex();
+  const keys = Object.keys(I).sort();
+  SAMPLES = ['airline', 'bank', 'utility'].map((s) => {
+    const k = keys.find((k) => { const f = I[k]; return f.s === s && f.tl && !f.p && f.a >= 2500 && f.a <= 9000 && f.o === 'win'; });
+    return k && I[k];
+  }).filter(Boolean);
+  return SAMPLES;
+}
+const sampleRow = (f, i) => `
+      <li><button type="button" data-sample="${i}">
+        <span class="pick__case"><b>${SECTOR_TITLE[f.s]}</b><small>${esc(f.b)}</small></span>
+        <span class="pick__place">Juizado Cível, ${esc(f.c)}</span>
+        <span class="pick__stage is-won">Sentença favorável</span>
+        <code><span class="kind kind--real">dado real · 2026</span></code>
+        <em>Simular →</em>
+      </button></li>`;
+const fakeRow = (e, i) => `
       <li><button type="button" data-ex="${i}">
         <span class="pick__case"><b>${e.title}</b><small>${e.against}</small></span>
         <span class="pick__place">${e.place}</span>
         <span class="pick__stage${e.won ? ' is-won' : ''}">${e.stage}</span>
-        <code>${e.cnj}</code>
+        <code><span class="kind">simulação · 2035</span></code>
         <em>Simular →</em>
-      </button></li>`).join('')}
-    </ul>
+      </button></li>`;
+const emptyHTML = (S = []) => `
+  <div class="pick">
+    <h3 class="pick__h">Ou escolha um caso</h3>
+    <ul class="pick__rows">${S.map(sampleRow).join('')}${EXAMPLES.map(fakeRow).join('')}</ul>
   </div>
   <dl class="ghost" aria-hidden="true">
     <div><dt>Proposta</dt><dd>R$ —</dd></div>
@@ -157,15 +183,102 @@ const emptyHTML = () => `
     <div><dt>Valor provável</dt><dd>R$ —</dd></div>
   </dl>`;
 result.innerHTML = emptyHTML();
+samples().then((S) => { if (result.querySelector('.pick')) result.innerHTML = emptyHTML(S); }).catch(() => {});
 const appInput = $('#cnj2');
 let running = null;
 
-function render(a) {
+function render(c, r, hit) {
+  const src = hit.source === 'live' ? `Processo lido agora no Diário de Justiça (${hit.items.length} publicações)`
+    : hit.source === 'index' ? 'Processo da nossa amostra do Diário de Justiça' : `Caso real da amostra, calculado como no dia ${fmtDate(hit.asOf)}, duas semanas após a sentença`;
+  const more = `<p class="res__more">${esc(src)}; curvas medidas em 2024 a 2026. <a href="./motor.html">Como o número sai</a><button type="button" data-reset>Voltar</button></p>`;
+  if (r.stop) {
+    result.innerHTML = `<div class="res"><div class="card why"><p class="ui-label">Não compramos este processo</p><p class="stopmsg">${esc(r.stop)}</p>
+      <p class="ui-label" style="margin-top:10px">${esc([c.court, c.unit, c.brand].filter(Boolean).join(' · '))}</p></div></div>${more}`;
+    return;
+  }
+  const n = r.curve.length - 1;
+  const dens = Array.from({ length: n }, (_, i) => Math.max(0, r.curve[i] - r.curve[i + 1]));
+  const max = Math.max(...dens, 1e-9);
+  const medBin = Math.max(0, Math.min(n - 1, Math.round((r.medianMonths || 1) - r.lead) - 1));
+  const hist = dens.map((h, i) => `<i class="${i === medBin ? 'med' : ''}" style="height:${Math.max(4, (h / max) * 100)}%"></i>`).join('');
+  const who = `${c.brand} · ${SECTOR_PT[c.sector]}`;
+  result.innerHTML = `
+  <div class="res">
+    <div class="card card--offer">
+      <div><p class="ui-label">Proposta pelo crédito, hoje <span class="kind kind--real">dado real · 2026</span></p><p class="big" data-count="${r.offer}">${brl(0)}</p></div>
+      <button class="btn btn--accent" type="button" data-accept>Aceitar e receber por Pix</button>
+    </div>
+    <div class="card"><p class="ui-label">${r.won ? 'Chance de manter a vitória' : 'Chance de êxito'}</p><p class="big"><span data-count-pct="${Math.round(r.p * 100)}">0</span><small>%</small></p><div class="bar-meter"><span data-meter="${Math.round(r.p * 100)}"></span></div></div>
+    <div class="card"><p class="ui-label">${r.won && c.ruling.award ? 'Condenação na sentença' : 'Valor provável da condenação'}</p><p class="big" data-count="${r.award}">${brl(0)}</p>${c.claim ? `<p class="ui-label" style="margin-top:10px">pedido: ${brl(c.claim)}</p>` : ''}</div>
+    <div class="card"><p class="ui-label">Quando o dinheiro deve cair</p><div class="hist">${hist}</div><div class="axis"><span>${Math.round(r.lead)} m</span><span>mediana ${r.medianMonths ? Math.round(r.medianMonths) : '—'} m</span><span>${Math.round(n + r.lead)} m</span></div></div>
+    <div class="card why"><p class="ui-label">Por que esse número</p><ul>
+      ${r.factors.map(([k, v]) => `<li><b>${esc(k)}</b>${esc(v)}</li>`).join('')}
+      <li><b>Réu</b>${esc(who)}${c.unit ? ', ' + esc(c.unit) : ''}</li>
+    </ul></div>
+  </div>${more}`;
+  if (reduce) {
+    $$('[data-count]', result).forEach((el) => (el.textContent = brl(+el.dataset.count)));
+    $$('[data-count-pct]', result).forEach((el) => (el.textContent = el.dataset.countPct));
+    $$('[data-meter]', result).forEach((el) => (el.style.transform = `scaleX(${el.dataset.meter / 100})`));
+    return;
+  }
+  gsap.from($$('.card', result), { y: 24, opacity: 0, duration: 0.8, stagger: 0.07 });
+  $$('[data-count]', result).forEach((el) => {
+    const o = { v: 0 };
+    gsap.to(o, { v: +el.dataset.count, duration: 1.6, ease: 'expo.out', onUpdate: () => (el.textContent = brl(o.v)) });
+  });
+  $$('[data-count-pct]', result).forEach((el) => {
+    const o = { v: 0 };
+    gsap.to(o, { v: +el.dataset.countPct, duration: 1.4, ease: 'expo.out', onUpdate: () => (el.textContent = Math.round(o.v)) });
+  });
+  $$('[data-meter]', result).forEach((el) => gsap.fromTo(el, { scaleX: 0 }, { scaleX: el.dataset.meter / 100, duration: 1.4, ease: 'expo.out' }));
+  gsap.from($$('.hist i', result), { scaleY: 0, duration: 0.9, stagger: 0.02, ease: 'power3.out' });
+}
+
+function scan(lines) {
+  result.innerHTML = `<ul class="scan">${lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
+  const items = $$('.scan li', result);
+  if (reduce) { items.forEach((li) => { li.style.opacity = 1; li.classList.add('done'); }); return Promise.resolve(); }
+  return new Promise((done) => {
+    running = gsap.timeline({ onComplete: done });
+    items.forEach((li, i) => running.to(li, { opacity: 1, duration: 0.3 }, i * 0.4).call(() => li.classList.add('done'), null, i * 0.4 + 0.35));
+    running.to({}, { duration: 0.3 });
+  });
+}
+
+async function run(value) {
+  if (running) running.kill();
+  const v = parseCNJ(value);
+  if (!v.ok) {
+    result.innerHTML = `<div class="res"><div class="card why"><p class="ui-label">Confira o número</p><p class="stopmsg">${esc(v.why)}</p></div></div><p class="res__more"><button type="button" data-reset>Voltar</button></p>`;
+    return;
+  }
+  const work = Promise.all([loadData(), lookup(v.digits, { index: loadIndex })]);
+  await scan([`Consultando o Diário de Justiça (${v.court})`, 'Lendo as publicações do processo', 'Identificando sentença, réu e valor', 'Aplicando a curva de pagamento do setor', 'Montando a proposta']);
+  try {
+    const [D, hit] = await work;
+    if (hit.source === 'none') {
+      result.innerHTML = `<div class="res"><div class="card why"><p class="ui-label">Não conseguimos consultar o Diário agora</p><p class="stopmsg">${hit.error === 'rate' ? 'O Diário limita 20 consultas por minuto. Tente de novo em instantes.' : 'O Diário de Justiça só responde a conexões do Brasil, e este processo não está na nossa amostra.'}</p></div></div><p class="res__more"><button type="button" data-reset>Voltar</button></p>`;
+      return;
+    }
+    if (hit.source === 'live' && !hit.items.length) {
+      result.innerHTML = `<div class="res"><div class="card why"><p class="ui-label">Nada publicado</p><p class="stopmsg">O Diário de Justiça não tem publicações para este número. Processos que correm só em sistemas locais não aparecem nele.</p></div></div><p class="res__more"><button type="button" data-reset>Voltar</button></p>`;
+      return;
+    }
+    const c = hit.source === 'live' ? readCase(hit.items) : fromIndex(hit.entry);
+    render(c, price(c, D), hit);
+  } catch (err) {
+    result.innerHTML = `<div class="res"><div class="card why"><p class="ui-label">Algo falhou</p><p class="stopmsg">${esc(err.message)}</p></div></div>`;
+  }
+}
+
+
+function renderFake(a) {
   const hist = a.hist.map((h, i) => `<i class="${i === a.medianBin ? 'med' : ''}" style="height:${Math.max(4, h * 100)}%"></i>`).join('');
   result.innerHTML = `
   <div class="res">
     <div class="card card--offer">
-      <div><p class="ui-label">Proposta para ${a.shareLabel} do crédito</p><p class="big" data-count="${a.offer}">${brl(0)}</p></div>
+      <div><p class="ui-label">Proposta para ${a.shareLabel} do crédito <span class="kind">simulação · 2035</span></p><p class="big" data-count="${a.offer}">${brl(0)}</p></div>
       <button class="btn btn--accent" type="button" data-accept>Aceitar e receber por Pix</button>
     </div>
     <div class="card"><p class="ui-label">Chance de êxito</p><p class="big"><span data-count-pct="${a.p}">0</span><small>%</small></p><div class="bar-meter"><span data-meter="${a.p}"></span></div></div>
@@ -177,7 +290,7 @@ function render(a) {
       <li><b>Causas parecidas</b>${a.whyPeers}</li>
     </ul></div>
   </div>
-  <p class="res__more">Testar outro: ${EXAMPLES.map((e, i) => `<button type="button" data-ex="${i}">${e.title}</button>`).join('')}<button type="button" data-reset>Voltar</button></p>`;
+  <p class="res__more">Exemplo fictício da PayLaw em 2035, para mostrar o produto. Digite um número real para ver o cálculo com dados de verdade.<button type="button" data-reset>Voltar</button></p>`;
   if (reduce) {
     $$('[data-count]', result).forEach((el) => (el.textContent = brl(+el.dataset.count)));
     $$('[data-count-pct]', result).forEach((el) => (el.textContent = el.dataset.countPct));
@@ -197,40 +310,34 @@ function render(a) {
   gsap.from($$('.hist i', result), { scaleY: 0, duration: 0.9, stagger: 0.025, ease: 'power3.out' });
 }
 
-// a real-world number (filed up to 2026) goes to the real pricer; the 2035 story only prices 2035 numbers
-function realElsewhere(v) {
-  const d = v.replace(/\D/g, '');
-  if (d.length === 20 && Number(d.slice(9, 13)) <= 2026) { window.location.href = './motor.html?cnj=' + d; return true; }
-  return false;
-}
-
-function run(cnj) {
-  if (realElsewhere(cnj)) return;
+function runFake(cnj) {
   if (running) running.kill();
   const a = analyse(cnj);
-  const lines = [`Buscando autos no ${a.court}`, `Lendo ${a.pages} páginas`, `Comparando com ${a.peers.toLocaleString('pt-BR')} causas parecidas`, `Medindo prazo de pagamento do réu`, 'Montando a proposta'];
-  result.innerHTML = `<ul class="scan">${lines.map((l) => `<li>${l}</li>`).join('')}</ul>`;
-  const items = $$('.scan li', result);
-  if (reduce) { render(a); return; }
-  running = gsap.timeline({ onComplete: () => render(a) });
-  items.forEach((li, i) => {
-    running.to(li, { opacity: 1, duration: 0.3 }, i * 0.45).call(() => li.classList.add('done'), null, i * 0.45 + 0.4);
-  });
-  running.to({}, { duration: 0.35 });
+  scan([`Buscando autos no ${a.court}`, `Lendo ${a.pages} páginas`, `Comparando com ${a.peers.toLocaleString('pt-BR')} causas parecidas`, 'Medindo prazo de pagamento do réu', 'Montando a proposta']).then(() => renderFake(a));
+}
+
+async function runSample(i) {
+  if (running) running.kill();
+  const [D, S] = await Promise.all([loadData(), samples()]);
+  const f = S[i]; if (!f) return;
+  await scan(['Abrindo um caso real da amostra', 'Lendo a sentença', 'Aplicando a curva de pagamento do setor', 'Montando a proposta']);
+  const asOf = new Date(new Date(f.d).getTime() + 15 * 864e5).toISOString().slice(0, 10);
+  const c = fromIndex(f);
+  render(c, price(c, D, asOf), { source: 'sample', asOf });
 }
 
 result.addEventListener('click', (e) => {
   if (e.target.closest('[data-reset]')) {
     if (running) running.kill();
     appInput.value = '';
-    result.innerHTML = emptyHTML();
+    result.innerHTML = emptyHTML(SAMPLES || []);
     if (!reduce) gsap.from($$('.pick__rows li, .ghost > div', result), { y: 12, opacity: 0, duration: 0.6, stagger: 0.05 });
     return;
   }
-  const b = e.target.closest('[data-ex]');
-  if (!b) return;
-  appInput.value = EXAMPLES[b.dataset.ex].cnj;
-  run(appInput.value);
+  const b = e.target.closest('[data-sample]');
+  if (b) { appInput.value = ''; runSample(+b.dataset.sample); return; }
+  const x = e.target.closest('[data-ex]');
+  if (x) { appInput.value = EXAMPLES[x.dataset.ex].cnj; runFake(EXAMPLES[x.dataset.ex].cnj); }
 });
 $('[data-app-form]').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -255,21 +362,17 @@ heroForm.addEventListener('submit', (e) => {
     heroInput.focus();
     return;
   }
-  if (realElsewhere(heroInput.value)) return;
   appInput.value = heroInput.value;
   scrollToEl($('#proposta'));
   setTimeout(() => run(heroInput.value), 900);
 });
 $('[data-example]').addEventListener('click', () => {
-  heroInput.value = '';
-  const target = EXAMPLES[0].cnj;
-  let i = 0;
-  const t = setInterval(() => {
-    heroInput.value = target.slice(0, ++i);
-    if (i >= target.length) clearInterval(t);
-  }, reduce ? 0 : 28);
+  scrollToEl($('#proposta'));
+  setTimeout(() => runSample(0), 900);
 });
-
+// arriving with ?cnj= (old links to the separate pricer page)
+const qcnj = new URLSearchParams(location.search).get('cnj');
+if (qcnj) { appInput.value = formatCNJ(qcnj); setTimeout(() => { scrollToEl($('#proposta')); run(qcnj); }, 600); }
 /* ---------- lawyers board: live rows ---------- */
 const board = $('[data-board]');
 const rows = [

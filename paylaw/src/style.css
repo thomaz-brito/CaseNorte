@@ -398,3 +398,10 @@ button{font:inherit;cursor:pointer}
   .ghost dd{font-size:26px}
 }
 .card--offer .btn{border-radius:10px;box-shadow:none}
+.stopmsg{font-size:18px;line-height:1.45;color:#fff;margin:0;max-width:62ch}
+.res__more a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.kind{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-family:var(--mono);font-size:11px;color:#8b93a0;letter-spacing:.02em;white-space:nowrap;vertical-align:1px}
+.kind::before{content:"";width:5px;height:5px;border-radius:50%;background:#6b7480}
+.kind--real{color:#aab8ff}
+.kind--real::before{background:var(--accent)}
+.pick__rows code .kind{margin-left:0}

@@ -239,10 +239,17 @@
   gazette cannot be reached it falls back to `public/motor/pricer-index.json` (5,639 won cases vs large defendants,
   keyed by a truncated SHA-256 of the number, no numbers or names). Tested offline on 400 sample cases (two weeks after
   the ruling the offer is ~60% of the award against airlines, ~41% against banks) and in Playwright with mocked responses.
-  Data built by `scripts/pricer_data.py`. Kept apart from the 2035 fiction: the site's own simulator is untouched.
+  Data built by `scripts/pricer_data.py`. Kept apart from the 2035 fiction: the site's own simulator is untouched. (Superseded the same day, below.)
 - 2026-12-03 — The author typed a real labour-court number (…5.02.0088) into the 2035 simulator on the home page and got a
   made-up R$ 5k offer: the fictional simulator priced any well-formed number. Fix: numbers filed up to 2026 now leave the
   2035 story and open the real pricer with the number filled in; the pricer names the branch of justice when the 14th
   digit is not 8 (state courts). Also new: the claimed value ("Valor da causa") is read from the publications and shown;
   before a ruling the pricer uses the sector's median award, never more than what was asked (claims in Juizado are
   usually inflated; the award is what gets paid).
+- 2026-12-03 — The author did not like leaving the site for real cases. The real engine now runs inside the home page's
+  "Simular" section: a typed number is read in the DJEN and priced there, with the same cards as the 2035 examples.
+  The case list mixes three real won cases from the sample (airline, bank, utility; priced as of two weeks after the
+  ruling, no numbers shown) with the three fictional 2035 examples; a small mono tag tells them apart ("dado real · 2026"
+  with a blue dot, "simulação · 2035" in grey). The unmeasured premises and the "no payment recorded" share are no
+  longer written on the page (premises stay in the deck's data room). `motor.html` stays as the method page, linked
+  from the footer.
